@@ -1,0 +1,14 @@
+# .forceignore v2
+# Files listed here are ignored by Salesforce CLI source commands.
+# More information: https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_exclude_source.htm
+
+package.xml
+
+# Profiles are org-specific. This project uses permission sets instead.
+**/profiles/**
+
+# LWC / Jest files are not used in this Admin portfolio.
+**/jsconfig.json
+**/.eslintrc.json
+**/__tests__/**
+**/tsconfig.json

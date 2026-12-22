@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Notes_For_Follow_Up</fullName>
+    <active>true</active>
+    <description>Stops a follow-up visit from being saved without an explanation.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Visit_Status__c, 'Follow-Up Needed'), ISBLANK(Notes__c))</errorConditionFormula>
+    <errorDisplayField>Notes__c</errorDisplayField>
+    <errorMessage>Notes are required when Visit Status is Follow-Up Needed.</errorMessage>
+</ValidationRule>

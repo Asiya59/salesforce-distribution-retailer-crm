@@ -1,0 +1,16 @@
+External_Id__c,Account_External_Id__c,Visit_Date__c,Visit_Status__c,Display_Compliance_Score__c,Notes__c
+RSV-EXT-2001,FPF-1001,2026-11-03,Completed,92,Endcap looked full and dairy set matched the planogram.
+RSV-EXT-2002,FPF-1002,2026-11-04,Completed,88,Produce display was clean. Asked for a second weekend demo.
+RSV-EXT-2003,FPF-1003,2026-11-05,Follow-Up Needed,61,Two dairy facings were empty. Store manager asked for a Friday replenishment check.
+RSV-EXT-2004,FPF-1004,2026-11-06,Scheduled,,Visit booked with the assistant manager for the holiday reset.
+RSV-EXT-2005,FPF-1005,2026-11-07,Completed,95,Frozen set was fully stocked and priced correctly.
+RSV-EXT-2006,FPF-1006,2026-11-10,Follow-Up Needed,54,Beverage cooler tags were missing. Need a follow-up with the night crew lead.
+RSV-EXT-2007,FPF-1007,2026-11-11,Completed,84,Dry goods aisle was reset after the weekend promotion.
+RSV-EXT-2008,FPF-1008,2026-11-12,Scheduled,,First visit for the new bronze account. Confirm receiving hours.
+RSV-EXT-2009,FPF-1009,2026-11-13,Completed,79,Small format store. Backstock was tight but shelf was acceptable.
+RSV-EXT-2010,FPF-1010,2026-11-14,Follow-Up Needed,67,Produce misters were off. Store asked FreshPath to confirm the service vendor.
+RSV-EXT-2011,FPF-1011,2026-11-17,Completed,90,Gold account visit. Display contest materials were in place.
+RSV-EXT-2012,FPF-1012,2026-11-18,Completed,86,Food hall sampling table was approved for next Thursday.
+RSV-EXT-2013,FPF-1013,2026-11-19,Scheduled,,West region ride-with scheduled with the district manager.
+RSV-EXT-2014,FPF-1014,2026-11-20,Follow-Up Needed,49,Corner market had damaged frozen cases. Need a credit review and restock.
+RSV-EXT-2015,FPF-1015,2026-11-21,Completed,81,Riverbend completed the weekly audit with no safety issues.

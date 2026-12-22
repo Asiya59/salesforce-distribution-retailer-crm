@@ -1,0 +1,9 @@
+# FreshPath Foods sample Retail Store Visit insert mapping
+# Import accounts first. This mapping uses the Account External Id relationship.
+# Left side = CSV column, right side = Salesforce field API name
+External_Id__c=External_Id__c
+Account_External_Id__c=Account__r\:External_Id__c
+Visit_Date__c=Visit_Date__c
+Visit_Status__c=Visit_Status__c
+Display_Compliance_Score__c=Display_Compliance_Score__c
+Notes__c=Notes__c
