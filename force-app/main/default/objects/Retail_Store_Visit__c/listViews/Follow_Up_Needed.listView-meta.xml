@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Follow_Up_Needed</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Visit_Date__c</columns>
+    <columns>Display_Compliance_Score__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Visit_Status__c</field>
+        <operation>equals</operation>
+        <value>Follow-Up Needed</value>
+    </filters>
+    <label>Follow-Up Needed</label>
+</ListView>

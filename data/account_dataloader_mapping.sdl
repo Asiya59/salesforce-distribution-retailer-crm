@@ -1,0 +1,15 @@
+# FreshPath Foods sample Account insert mapping
+# Left side = CSV column, right side = Salesforce field API name
+# Use this file in Data Loader after choosing Insert and Account.
+External_Id__c=External_Id__c
+Name=Name
+Phone=Phone
+BillingStreet=BillingStreet
+BillingCity=BillingCity
+BillingState=BillingState
+BillingPostalCode=BillingPostalCode
+Industry=Industry
+Distributor_Tier__c=Distributor_Tier__c
+Distribution_Region__c=Distribution_Region__c
+Active_Retail_Locations__c=Active_Retail_Locations__c
+Credit_Limit__c=Credit_Limit__c
