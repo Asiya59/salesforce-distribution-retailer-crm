@@ -2,6 +2,18 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+
+- Lightning app `FreshPath Distribution CRM` with Home, Accounts, Opportunities, Retail Store Visits, Product Order Requests, Tasks, Reports, and Dashboards
+- Application visibility for `FreshPath Distribution CRM` on `Distribution_CRM_Admin` and `Field_Sales_Rep_Access`
+- Opportunity validation rule `Require_Target_Shelf_Date_At_Proposal` that requires Target Shelf Date at Proposal/Price Quote, Negotiation/Review, and Closed Won
+- Screen Flow `Log_Retail_Store_Visit` that lets a user pick a fictional FreshPath account, enter visit details, create a `Retail_Store_Visit__c` record, and show a confirmation screen
+- Product Order Request validation rule `Require_Delivery_Date_When_Submitted` that requires Requested Delivery Date when Request Status is Submitted or Approved
+- Fictional `data/sample_order_requests.csv` with 6 FreshPath Foods order requests and `data/order_request_dataloader_mapping.sdl`
+- UAT cases for the Opportunity validation rule, Screen Flow, Lightning app, and Product Order Request validation rule
+
 ## [0.1.1] - 2026-12-22
 
 ### Added

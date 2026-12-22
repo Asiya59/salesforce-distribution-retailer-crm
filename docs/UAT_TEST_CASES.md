@@ -63,6 +63,50 @@ Use a second test user if the Developer Edition org has one. If only one user is
 | UAT-22 | Store visit CSV inserts 15 rows | Insert `data/sample_store_visits.csv` into Retail Store Visit using `data/store_visit_dataloader_mapping.sdl`. | Success file shows 15 records. Each visit is linked to the matching Account. | |
 | UAT-23 | Follow-up sample visits create Tasks | After the visit import, open Accounts for visits with status Follow-Up Needed. | Each of those Accounts has a follow-up Task if the flow was Active during import. | |
 
+## 7. Opportunity Target Shelf Date validation
+
+Use a fictional Account such as Harbor & Vine Markets. Required Opportunity fields such as Name, Close Date, and Stage must be filled on every save.
+
+| ID | Test case | Steps | Expected result | Result |
+| --- | --- | --- | --- | --- |
+| UAT-24 | Proposal without Target Shelf Date is blocked | Create an Opportunity, set Stage to Proposal/Price Quote, leave Target Shelf Date blank, and save. | Save fails. Error says Target Shelf Date is required once an Opportunity reaches Proposal/Price Quote or later. The error appears on Target Shelf Date. | |
+| UAT-25 | Negotiation without Target Shelf Date is blocked | Set Stage to Negotiation/Review, leave Target Shelf Date blank, and save. | Save fails with the same Target Shelf Date error. | |
+| UAT-26 | Closed Won without Target Shelf Date is blocked | Set Stage to Closed Won, leave Target Shelf Date blank, and save. | Save fails with the same Target Shelf Date error. | |
+| UAT-27 | Proposal with Target Shelf Date saves | Set Stage to Proposal/Price Quote, enter a Target Shelf Date, and save. | Opportunity saves successfully. | |
+| UAT-28 | Early stage can omit Target Shelf Date | Create an Opportunity in Qualification or Needs Analysis and leave Target Shelf Date blank. | Opportunity saves successfully. | |
+
+## 8. Screen Flow: Log Retail Store Visit
+
+Confirm the flow `Log Retail Store Visit` is Active. Launch it from Setup > Flows, or from a Flow action after it is added to a page.
+
+| ID | Test case | Steps | Expected result | Result |
+| --- | --- | --- | --- | --- |
+| UAT-29 | Account picklist lists fictional FreshPath accounts | Start `Log Retail Store Visit` and open the Account picklist. | Accounts with External Id values such as FPF-1001 through FPF-1015 appear, ordered by Name. | |
+| UAT-30 | Required visit fields are enforced | Leave Account, Visit Date, or Visit Status blank and try to continue. | The flow stays on Enter Store Visit Details until Account, Visit Date, and Visit Status are filled. | |
+| UAT-31 | Completed visit is created | Pick Harbor & Vine Markets, enter a Visit Date, set Visit Status to Completed, enter a score of 90, add notes, and finish. | A Retail Store Visit is created with Account, Visit Date, Visit Status, Display Compliance Score, and Notes. The confirmation screen says the visit was logged. | |
+| UAT-32 | Follow-Up Needed visit still requires notes | Repeat UAT-31 with Visit Status Follow-Up Needed and blank notes. | Save fails because Notes are required when Visit Status is Follow-Up Needed. | |
+| UAT-33 | Follow-Up Needed visit with notes creates a Task | Repeat UAT-32 and enter notes. | The visit saves, the confirmation screen appears, and a follow-up Task is created for the Account owner. | |
+| UAT-34 | Visit Status choices match the object picklist | Open Visit Status on the first screen. | The choices are Scheduled, Completed, and Follow-Up Needed. | |
+
+## 9. FreshPath Distribution CRM Lightning App
+
+| ID | Test case | Steps | Expected result | Result |
+| --- | --- | --- | --- | --- |
+| UAT-35 | App appears for the admin permission set | Assign `Distribution_CRM_Admin`, open the App Launcher, and search for FreshPath Distribution CRM. | The Lightning app is visible. | |
+| UAT-36 | App navigation tabs | Open FreshPath Distribution CRM. | Navigation shows Home, Accounts, Opportunities, Retail Store Visits, Product Order Requests, Tasks, Reports, and Dashboards. | |
+| UAT-37 | App appears for Field Sales | Assign `Field_Sales_Rep_Access` and open the App Launcher. | FreshPath Distribution CRM is visible. | |
+| UAT-38 | App works on desktop and mobile form factors | Open the app in Lightning Experience and in the Salesforce mobile app if available. | The app is available for Large and Small form factors. | |
+
+## 10. Product Order Request validation and sample data
+
+| ID | Test case | Steps | Expected result | Result |
+| --- | --- | --- | --- | --- |
+| UAT-39 | Submitted without delivery date is blocked | Create a Product Order Request, set Request Status to Submitted, leave Requested Delivery Date blank, and save. | Save fails. Error says Requested Delivery Date is required when Request Status is Submitted or Approved. | |
+| UAT-40 | Approved without delivery date is blocked | Set Request Status to Approved, leave Requested Delivery Date blank, and save. | Save fails with the same Requested Delivery Date error. | |
+| UAT-41 | Submitted with delivery date saves | Set Request Status to Submitted, enter Requested Delivery Date, and save. | The order request saves successfully. | |
+| UAT-42 | Draft can omit delivery date | Create a Product Order Request with Request Status Draft and no Requested Delivery Date. | The order request saves successfully. | |
+| UAT-43 | Sample order request CSV inserts 6 rows | Insert `data/sample_order_requests.csv` into Product Order Request using `data/order_request_dataloader_mapping.sdl`. | Success file shows 6 records. Each request is linked to the matching fictional Account External Id. | |
+
 ## Sign-off
 
 | Role | Name | Date | Notes |

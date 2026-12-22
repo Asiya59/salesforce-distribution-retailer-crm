@@ -42,6 +42,8 @@ FreshPath field sales reps visit retail stores, check display compliance, and fo
 - Custom objects and relationship modeling, including master-detail and lookup
 - Validation rules for data quality
 - Record-triggered Flow automation
+- Screen Flow automation for logging retail store visits
+- Custom Lightning app navigation
 - Permission sets and least-privilege field access
 - Page layouts, tabs, and list views
 - Data Loader CSV import and field mapping
@@ -61,9 +63,13 @@ sfdx-project.json         Salesforce DX project file
 - Account fields: Distributor Tier, Distribution Region, Active Retail Locations, Credit Limit, External Id
 - Account validation: region is required when a distributor tier is selected
 - Opportunity fields: Program Type, Estimated Weekly Volume, Target Shelf Date
+- Opportunity validation: Target Shelf Date is required at Proposal/Price Quote or later
 - `Retail_Store_Visit__c` with a master-detail relationship to Account
 - `Product_Order_Request__c` with a lookup to Account
+- Product Order Request validation: Requested Delivery Date is required when status is Submitted or Approved
 - Record-triggered flow `Retail_Store_Visit_Follow_Up_Task`
+- Screen Flow `Log_Retail_Store_Visit`
+- Lightning app `FreshPath Distribution CRM`
 - Permission sets `Distribution_CRM_Admin` and `Field_Sales_Rep_Access`
 - Page layout for Retail Store Visit
 
@@ -89,10 +95,12 @@ sf project deploy start --source-dir force-app --target-org freshpath-dev
 sf org assign permset --name Distribution_CRM_Admin --target-org freshpath-dev
 ```
 
-6. In Setup, open Flows and confirm **Retail Store Visit Follow Up Task** is Active. If it is inactive after deploy, activate it.
-7. Import sample data with Data Loader:
+6. In Setup, open Flows and confirm **Retail Store Visit Follow Up Task** and **Log Retail Store Visit** are Active. If either is inactive after deploy, activate it.
+7. Open the App Launcher and switch to **FreshPath Distribution CRM**.
+8. Import sample data with Data Loader:
    - Insert `data/sample_retail_accounts.csv` into Account using `data/account_dataloader_mapping.sdl`
    - Insert `data/sample_store_visits.csv` into Retail Store Visit using `data/store_visit_dataloader_mapping.sdl`
+   - Insert `data/sample_order_requests.csv` into Product Order Request using `data/order_request_dataloader_mapping.sdl`
 
 After each later change in the org, retrieve the metadata and commit it:
 

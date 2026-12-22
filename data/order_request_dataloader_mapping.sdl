@@ -1,0 +1,9 @@
+# FreshPath Foods sample Product Order Request insert mapping
+# Import accounts first. This mapping uses the Account External Id relationship.
+# Left side = CSV column, right side = Salesforce field API name
+Account_External_Id__c=Account__r\:External_Id__c
+Product_Category__c=Product_Category__c
+Requested_Quantity__c=Requested_Quantity__c
+Requested_Delivery_Date__c=Requested_Delivery_Date__c
+Request_Status__c=Request_Status__c
+Notes__c=Notes__c
