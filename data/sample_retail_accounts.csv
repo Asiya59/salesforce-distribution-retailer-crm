@@ -1,16 +1,16 @@
-External_Id__c,Name,Phone,BillingStreet,BillingCity,BillingState,BillingPostalCode,Industry,Distributor_Tier__c,Distribution_Region__c,Active_Retail_Locations__c,Credit_Limit__c
-FPF-1001,Harbor & Vine Markets,404-555-0101,120 Peachtree Market St,Atlanta,GA,30303,Grocery Retail,Gold,Southeast,18,250000
-FPF-1002,Lakeside Grocers Cooperative,312-555-0102,88 Lake Shore Ave,Chicago,IL,60601,Grocery Retail,Gold,Midwest,22,275000
-FPF-1003,Pinecrest Family Foods,617-555-0103,45 Pinecrest Rd,Boston,MA,02108,Grocery Retail,Silver,Northeast,9,120000
-FPF-1004,Red Oak Neighborhood Market,704-555-0104,310 Red Oak Ln,Charlotte,NC,28202,Grocery Retail,Silver,Southeast,7,95000
-FPF-1005,Blue Heron Fresh Mart,206-555-0105,77 Harbor Way,Seattle,WA,98101,Grocery Retail,Gold,West,14,210000
-FPF-1006,Copper Kettle Grocers,215-555-0106,19 Market Square,Philadelphia,PA,19106,Grocery Retail,Bronze,Northeast,4,45000
-FPF-1007,Maple Street Market,612-555-0107,502 Maple St,Minneapolis,MN,55401,Grocery Retail,Silver,Midwest,8,110000
-FPF-1008,Southbank Foods,904-555-0108,260 Riverwalk Blvd,Jacksonville,FL,32202,Grocery Retail,Bronze,Southeast,5,50000
-FPF-1009,Northline Superette,216-555-0109,41 Northline Ave,Cleveland,OH,44114,Grocery Retail,Bronze,Midwest,3,35000
-FPF-1010,Cedar Hollow Market,503-555-0110,15 Cedar Hollow Dr,Portland,OR,97204,Grocery Retail,Silver,West,6,90000
-FPF-1011,Willow Creek Grocery,615-555-0111,900 Willow Creek Pike,Nashville,TN,37203,Grocery Retail,Gold,Southeast,16,230000
-FPF-1012,Ironbridge Food Hall,412-555-0112,28 Ironbridge Plaza,Pittsburgh,PA,15222,Grocery Retail,Silver,Northeast,11,140000
-FPF-1013,Sunfield Retail Grocers,602-555-0113,640 Sunfield Rd,Phoenix,AZ,85004,Grocery Retail,Gold,West,19,260000
-FPF-1014,Eastgate Corner Market,804-555-0114,12 Eastgate St,Richmond,VA,23219,Grocery Retail,Bronze,Southeast,2,25000
-FPF-1015,Riverbend Provisions,314-555-0115,333 Riverbend Ave,St. Louis,MO,63101,Grocery Retail,Silver,Midwest,10,130000
+External_Id__c,Name,Phone,BillingStreet,BillingCity,BillingState,BillingPostalCode,BillingCountry,Industry,Distributor_Tier__c,Distribution_Region__c,Active_Retail_Locations__c,Credit_Limit__c
+FPF-1001,Harbor & Vine Markets,404-555-0101,120 Peachtree Market St,Atlanta,Georgia,30303,United States,Grocery Retail,Gold,Southeast,18,250000
+FPF-1002,Lakeside Grocers Cooperative,312-555-0102,88 Lake Shore Ave,Chicago,Illinois,60601,United States,Grocery Retail,Gold,Midwest,22,275000
+FPF-1003,Pinecrest Family Foods,617-555-0103,45 Pinecrest Rd,Boston,Massachusetts,02108,United States,Grocery Retail,Silver,Northeast,9,120000
+FPF-1004,Red Oak Neighborhood Market,704-555-0104,310 Red Oak Ln,Charlotte,North Carolina,28202,United States,Grocery Retail,Silver,Southeast,7,95000
+FPF-1005,Blue Heron Fresh Mart,206-555-0105,77 Harbor Way,Seattle,Washington,98101,United States,Grocery Retail,Gold,West,14,210000
+FPF-1006,Copper Kettle Grocers,215-555-0106,19 Market Square,Philadelphia,Pennsylvania,19106,United States,Grocery Retail,Bronze,Northeast,4,45000
+FPF-1007,Maple Street Market,612-555-0107,502 Maple St,Minneapolis,Minnesota,55401,United States,Grocery Retail,Silver,Midwest,8,110000
+FPF-1008,Southbank Foods,904-555-0108,260 Riverwalk Blvd,Jacksonville,Florida,32202,United States,Grocery Retail,Bronze,Southeast,5,50000
+FPF-1009,Northline Superette,216-555-0109,41 Northline Ave,Cleveland,Ohio,44114,United States,Grocery Retail,Bronze,Midwest,3,35000
+FPF-1010,Cedar Hollow Market,503-555-0110,15 Cedar Hollow Dr,Portland,Oregon,97204,United States,Grocery Retail,Silver,West,6,90000
+FPF-1011,Willow Creek Grocery,615-555-0111,900 Willow Creek Pike,Nashville,Tennessee,37203,United States,Grocery Retail,Gold,Southeast,16,230000
+FPF-1012,Ironbridge Food Hall,412-555-0112,28 Ironbridge Plaza,Pittsburgh,Pennsylvania,15222,United States,Grocery Retail,Silver,Northeast,11,140000
+FPF-1013,Sunfield Retail Grocers,602-555-0113,640 Sunfield Rd,Phoenix,Arizona,85004,United States,Grocery Retail,Gold,West,19,260000
+FPF-1014,Eastgate Corner Market,804-555-0114,12 Eastgate St,Richmond,Virginia,23219,United States,Grocery Retail,Bronze,Southeast,2,25000
+FPF-1015,Riverbend Provisions,314-555-0115,333 Riverbend Ave,St. Louis,Missouri,63101,United States,Grocery Retail,Silver,Midwest,10,130000

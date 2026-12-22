@@ -4,6 +4,34 @@ This repository is a Salesforce Administrator portfolio project for a fictional 
 
 All names, accounts, and sample records are fictional. This project does not contain real employer, customer, or confidential data.
 
+## Live Salesforce Developer Edition Org
+
+This project was deployed and verified in a Salesforce Developer Edition org:
+
+`https://orgfarm-2a64b882bb-dev-ed.develop.my.salesforce.com`
+
+Verified deployment summary:
+
+- 34/34 metadata components deployed via Salesforce CLI (`@salesforce/cli`, API v61.0)
+- `Distribution_CRM_Admin` permission set assigned
+- 15/15 fictional `FreshPath Foods` retail Accounts upserted via Bulk API 2.0 (`External_Id__c`)
+- 15/15 `Retail_Store_Visit__c` records upserted via Bulk API 2.0 (`External_Id__c`)
+- 4 high-priority Follow-Up Tasks (`"Follow up on retail store visit"`) automatically created by the active Record-Triggered Flow `Retail_Store_Visit_Follow_Up_Task` for the 4 visits marked `Follow-Up Needed` (Pinecrest Family Foods, Copper Kettle Grocers, Cedar Hollow Market, Eastgate Corner Market)
+
+Salesforce Developer Edition orgs require org login, so the live records are not publicly viewable. All metadata, data model docs, sample CSVs, and UAT test cases are directly browsable in this repository.
+
+![All 15 loaded Retail Store Visits in Salesforce Lightning](docs/screenshots/01-retail-store-visits-list.png)
+
+*All 15 loaded Retail Store Visits in Salesforce Lightning*
+
+![Retail Store Visit RSV-00013 for Eastgate Corner Market marked Follow-Up Needed](docs/screenshots/02-store-visit-record.png)
+
+*Retail Store Visit `RSV-00013` for Eastgate Corner Market marked `Follow-Up Needed`*
+
+![Active Record-Triggered Flow Retail Store Visit Follow Up Task in Flow Builder](docs/screenshots/03-flow-builder-followup-task.png)
+
+*Active Record-Triggered Flow `Retail Store Visit Follow Up Task` in Flow Builder*
+
 ## Business scenario
 
 FreshPath field sales reps visit retail stores, check display compliance, and follow up when a store needs attention. Sales managers need a clear view of account tier, region, credit limit, and open follow-up work. Salesforce Admins support that process with Sales Cloud configuration, validation, automation, security, and data loads.
@@ -81,7 +109,7 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 
 ## Screenshots
 
-Add org screenshots to [`docs/screenshots/`](docs/screenshots/) as the build progresses. Suggested first captures are the Account distributor fields, the Retail Store Visit layout, the follow-up Task created by Flow, and the Data Loader success file.
+Live org screenshots are in [`docs/screenshots/`](docs/screenshots/) and shown in the Live Salesforce Developer Edition Org section above. Additional captures can be added as the build progresses.
 
 ## License and data note
 
