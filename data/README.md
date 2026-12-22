@@ -9,6 +9,8 @@ All records in this folder are fictional. They were created for Data Loader prac
 - `account_dataloader_mapping.sdl` — Data Loader field mapping for the account file
 - `store_visit_dataloader_mapping.sdl` — Data Loader field mapping for the visit file
 
+`sample_retail_accounts.csv` uses full US state names and `BillingCountry=United States` so it loads on orgs with State and Country/Territory Picklists enabled. The file uses LF line endings so `sf data upsert bulk` can read it without conversion.
+
 ## Import order
 
 1. Deploy the Salesforce metadata first so the custom fields and objects exist.

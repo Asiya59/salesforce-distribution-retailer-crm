@@ -8,6 +8,7 @@ BillingStreet=BillingStreet
 BillingCity=BillingCity
 BillingState=BillingState
 BillingPostalCode=BillingPostalCode
+BillingCountry=BillingCountry
 Industry=Industry
 Distributor_Tier__c=Distributor_Tier__c
 Distribution_Region__c=Distribution_Region__c
