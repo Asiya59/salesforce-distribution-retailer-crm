@@ -1,0 +1,7 @@
+Account_External_Id__c,Product_Category__c,Requested_Quantity__c,Requested_Delivery_Date__c,Request_Status__c,Notes__c
+FPF-1001,Dairy,48,2026-12-28,Submitted,Harbor & Vine asked for a holiday dairy replenishment before the weekend rush.
+FPF-1002,Produce,36,2026-12-29,Approved,Lakeside approved the produce promo cases for the New Year display.
+FPF-1005,Frozen,24,,Draft,Blue Heron is still confirming freezer space for the frozen reset.
+FPF-1011,Beverages,60,2026-12-30,Submitted,Willow Creek requested extra beverage cases for the in-store tasting.
+FPF-1013,Dry Goods,40,2027-01-03,Approved,Sunfield approved the dry goods restock after the weekly audit.
+FPF-1003,Dairy,18,,Draft,Pinecrest will submit once the dairy set review is complete.

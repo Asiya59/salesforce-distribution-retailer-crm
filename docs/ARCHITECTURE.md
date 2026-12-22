@@ -63,7 +63,7 @@ Validation rule `Require_Region_For_Active_Distributor` requires a region when a
 
 ### Opportunity
 
-Opportunity tracks a sales program with a retail account. Custom fields capture program type, estimated weekly volume, and target shelf date. Stage validation and approvals are planned as later daily build items.
+Opportunity tracks a sales program with a retail account. Custom fields capture program type, estimated weekly volume, and target shelf date. Validation rule `Require_Target_Shelf_Date_At_Proposal` requires Target Shelf Date when Stage is Proposal/Price Quote, Negotiation/Review, or Closed Won.
 
 ### Retail Store Visit
 
@@ -74,6 +74,8 @@ Validation rule `Require_Notes_For_Follow_Up` requires notes when status is Foll
 ### Product Order Request
 
 `Product_Order_Request__c` uses a lookup to Account so a request can be tracked without being locked to the Account lifecycle in the same way as a master-detail child. This object is included so the data model shows both relationship types.
+
+Validation rule `Require_Delivery_Date_When_Submitted` requires `Requested_Delivery_Date__c` when `Request_Status__c` is Submitted or Approved.
 
 ## Security model
 
@@ -100,6 +102,10 @@ The flow creates a high-priority Task:
 - Description copied from the visit notes
 
 The start condition uses "only when a record is updated to meet the condition requirements," so later edits to the same follow-up visit do not create duplicate tasks.
+
+`Log_Retail_Store_Visit` is a Screen Flow. The first screen lets the user pick a FreshPath Account, then enter visit date, status, optional compliance score, and notes. The flow creates a `Retail_Store_Visit__c` record and shows a confirmation screen. If the new visit is marked Follow-Up Needed, the record-triggered follow-up flow still creates the Task.
+
+The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Opportunities, Retail Store Visits, Product Order Requests, Tasks, Reports, and Dashboards. Both permission sets grant visibility to that app.
 
 ## Deployment notes
 

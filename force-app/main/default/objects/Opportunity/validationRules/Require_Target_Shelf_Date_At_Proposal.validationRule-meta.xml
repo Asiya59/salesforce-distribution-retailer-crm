@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Target_Shelf_Date_At_Proposal</fullName>
+    <active>true</active>
+    <description>Requires Target Shelf Date once an Opportunity reaches Proposal/Price Quote or a later stage.</description>
+    <errorConditionFormula>AND(ISBLANK(Target_Shelf_Date__c), OR(ISPICKVAL(StageName, 'Proposal/Price Quote'), ISPICKVAL(StageName, 'Negotiation/Review'), ISPICKVAL(StageName, 'Closed Won')))</errorConditionFormula>
+    <errorDisplayField>Target_Shelf_Date__c</errorDisplayField>
+    <errorMessage>Target Shelf Date is required once an Opportunity reaches Proposal/Price Quote or later.</errorMessage>
+</ValidationRule>

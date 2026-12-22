@@ -3,6 +3,10 @@
     <description>Full FreshPath Foods CRM administration access for Salesforce Admins. Grants object, field, and tab permissions needed to configure and support the distribution process.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Distribution CRM Admin</label>
+    <applicationVisibilities>
+        <application>FreshPath_Distribution_CRM</application>
+        <visible>true</visible>
+    </applicationVisibilities>
     <fieldPermissions>
         <editable>true</editable>
         <field>Account.Distributor_Tier__c</field>

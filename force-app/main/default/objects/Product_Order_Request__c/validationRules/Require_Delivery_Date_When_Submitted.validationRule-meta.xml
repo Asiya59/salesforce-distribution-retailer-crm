@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Delivery_Date_When_Submitted</fullName>
+    <active>true</active>
+    <description>Requires Requested Delivery Date when a product order request is Submitted or Approved.</description>
+    <errorConditionFormula>AND(ISBLANK(Requested_Delivery_Date__c), OR(ISPICKVAL(Request_Status__c, 'Submitted'), ISPICKVAL(Request_Status__c, 'Approved')))</errorConditionFormula>
+    <errorDisplayField>Requested_Delivery_Date__c</errorDisplayField>
+    <errorMessage>Requested Delivery Date is required when Request Status is Submitted or Approved.</errorMessage>
+</ValidationRule>

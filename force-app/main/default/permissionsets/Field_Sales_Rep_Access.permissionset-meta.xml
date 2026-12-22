@@ -3,6 +3,10 @@
     <description>Least-privilege access for Field Sales reps. Reps can log store visits and order requests, but they cannot delete records, change credit limits, or edit distributor tier.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Field Sales Rep Access</label>
+    <applicationVisibilities>
+        <application>FreshPath_Distribution_CRM</application>
+        <visible>true</visible>
+    </applicationVisibilities>
     <fieldPermissions>
         <editable>false</editable>
         <field>Account.Distributor_Tier__c</field>
