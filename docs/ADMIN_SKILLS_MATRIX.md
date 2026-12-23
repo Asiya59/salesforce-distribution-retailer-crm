@@ -4,7 +4,7 @@ This matrix maps core Salesforce Administrator job requirements to the metadata 
 
 | Admin job requirement | How this repo demonstrates it | Exact files |
 | --- | --- | --- |
-| Configure Sales Cloud | Custom fields and validation on Account and Opportunity | `objects/Account/fields/`, `objects/Opportunity/fields/`, `objects/Account/validationRules/`, `objects/Opportunity/validationRules/` |
+| Configure Sales Cloud | Custom fields, validation, sales process, and record type on Account and Opportunity | `objects/Account/fields/`, `objects/Opportunity/fields/`, `objects/Account/validationRules/`, `objects/Opportunity/validationRules/`, `objects/Opportunity/businessProcesses/FreshPath_Distribution_Program.businessProcess-meta.xml`, `objects/Opportunity/recordTypes/Distribution_Program.recordType-meta.xml` |
 | Create custom objects | Retail Store Visit, Product Order Request, Product Line, Store Product Assortment | `objects/Retail_Store_Visit__c/`, `objects/Product_Order_Request__c/`, `objects/Product_Line__c/`, `objects/Store_Product_Assortment__c/` |
 | Model lookup relationships | Product Order Request lookup to Account | `objects/Product_Order_Request__c/fields/Account__c.field-meta.xml` |
 | Model master-detail relationships | Retail Store Visit master-detail to Account | `objects/Retail_Store_Visit__c/fields/Account__c.field-meta.xml` |
@@ -23,10 +23,11 @@ This matrix maps core Salesforce Administrator job requirements to the metadata 
 | Create permission set groups | Field operations group | `permissionsetgroups/FreshPath_Field_Operations_PSG.permissionsetgroup-meta.xml` |
 | Apply field-level security | Credit Limit and Distributor Tier read-only for reps; formula and roll-up fields read-only | Permission set `<fieldPermissions>` |
 | Build page layouts | Product Line, Store Product Assortment, Retail Store Visit, Product Order Request | `layouts/` |
-| Build compact layouts | Highlight panels for the four custom objects | `objects/*/compactLayouts/` |
-| Build list views | All, Follow-Up Needed, Active Product Lines, Active Assortments, Submitted and Approved requests | `objects/*/listViews/` |
+| Build compact layouts | Highlight panels for Opportunity and the four custom objects | `objects/Opportunity/compactLayouts/FreshPath_Opportunity_Compact_Layout.compactLayout-meta.xml`, `objects/*/compactLayouts/` |
+| Build list views | All, Follow-Up Needed, Active Product Lines, Active Assortments, Submitted and Approved requests, FreshPath Distribution Pipeline | `objects/*/listViews/`, `objects/Opportunity/listViews/FreshPath_Distribution_Pipeline.listView-meta.xml` |
 | Create custom tabs and apps | Custom tabs plus FreshPath Distribution CRM | `tabs/`, `applications/FreshPath_Distribution_CRM.app-meta.xml` |
-| Build Lightning record pages | Account page with highlights, details, related lists, and activity timeline | `flexipages/FreshPath_Retailer_Account_Page.flexipage-meta.xml`, `objects/Account/Account.object-meta.xml` |
+| Build Lightning record pages | Account page and Opportunity page with highlights, Path, details, related lists, and activity timeline | `flexipages/FreshPath_Retailer_Account_Page.flexipage-meta.xml`, `objects/Account/Account.object-meta.xml`, `flexipages/FreshPath_Opportunity_Record_Page.flexipage-meta.xml`, `objects/Opportunity/Opportunity.object-meta.xml` |
+| Configure Path and sales process | Opportunity sales process, Distribution Program record type, Path key fields, and Guidance for Success | `objects/Opportunity/businessProcesses/FreshPath_Distribution_Program.businessProcess-meta.xml`, `objects/Opportunity/recordTypes/Distribution_Program.recordType-meta.xml`, `pathAssistants/FreshPath_Distribution_Program_Path.pathAssistant-meta.xml`, `settings/PathAssistant.settings-meta.xml` |
 | Create reports | Public FreshPath Field Reports folder with four reports | `reports/FreshPath_Field_Reports.reportFolder-meta.xml`, `reports/FreshPath_Field_Reports/` |
 | Create dashboards | Logged-in user dashboard with no hardcoded running user | `dashboards/FreshPath_Dashboards/FreshPath_Field_Snapshot.dashboard-meta.xml` |
 | Import data with External Ids | Fictional CSV files and Data Loader mappings | `data/` |

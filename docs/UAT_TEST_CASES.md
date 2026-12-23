@@ -107,6 +107,21 @@ Confirm the flow `Log Retail Store Visit` is Active. Launch it from Setup > Flow
 | UAT-42 | Draft can omit delivery date | Create a Product Order Request with Request Status Draft and no Requested Delivery Date. | The order request saves successfully. | |
 | UAT-43 | Sample order request CSV inserts 6 rows | Insert `data/sample_order_requests.csv` into Product Order Request using `data/order_request_dataloader_mapping.sdl`. | Success file shows 6 records. Each request is linked to the matching fictional Account External Id. | |
 
+## 11. Day 11 — Path and sales process
+
+Use a fictional Account such as Harbor & Vine Markets. Create Opportunities with Record Type Distribution Program. Confirm Path is enabled in Setup.
+
+| ID | Test case | Steps | Expected result | Result |
+| --- | --- | --- | --- | --- |
+| UAT-88 | Sales process stages | Open Setup > Object Manager > Opportunity > Sales Processes and open FreshPath Distribution Program. | The process is Active and lists Prospecting, Qualification, Needs Analysis, Value Proposition, Proposal/Price Quote, Negotiation/Review, Closed Won, and Closed Lost. | |
+| UAT-89 | Record type creation | Create an Opportunity and choose Record Type Distribution Program. | The Opportunity saves with Record Type Distribution Program and uses the FreshPath Distribution Program sales process. | |
+| UAT-90 | Program Type values on the record type | On a Distribution Program Opportunity, open Program Type. | The choices are New Store Setup, Seasonal Program, and Restock Agreement. | |
+| UAT-91 | Path key fields and guidance | Open a Distribution Program Opportunity in Prospecting, then move it to Proposal/Price Quote. | FreshPath Distribution Program Path shows the current stage. Prospecting lists Account, Program Type, Close Date, Next Step, and Description with Guidance for Success. Proposal/Price Quote includes Target Shelf Date. | |
+| UAT-92 | Opportunity Lightning record page | Open a FreshPath Opportunity in Lightning Experience. | FreshPath Opportunity Record Page shows the highlights panel, Path, related lists, record detail, and activity timeline. | |
+| UAT-93 | Closed Won onboarding task flow | Move a Distribution Program Opportunity to Closed Won with Target Shelf Date filled. Confirm `Opportunity_Closed_Won_Onboarding_Task` is Active. | A Retailer Onboarding Task is created, due 7 days after today, related to the Opportunity. | |
+| UAT-94 | Sample opportunity CSV inserts 8 rows | Import accounts, then insert `data/sample_opportunities.csv` into Opportunity using `data/opportunity_dataloader_mapping.sdl`. | Success file shows 8 records. Each Opportunity is linked to the matching fictional Account External Id. Proposal, Negotiation, and Closed Won rows have Target Shelf Date. | |
+| UAT-95 | Compact layout and pipeline list view | Open a FreshPath Opportunity, then open the FreshPath Distribution Pipeline list view. | Highlights show Name, Account, Stage, Amount, Close Date, Program Type, and Target Shelf Date. The list view shows open pipeline rows with those commercial fields. | |
+
 ## Sign-off
 
 | Role | Name | Date | Notes |

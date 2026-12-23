@@ -86,11 +86,13 @@ Status: **Completed** in v0.3.0
 
 ## Day 11 — Path and sales process
 
-Status: **Open**
+Status: **Completed** in v0.4.0
 
-- Create an Opportunity sales process for distribution programs.
-- Add a Path on Opportunity using the standard stages.
-- Retrieve Path Assistant metadata if available in the org.
+- Sales process `FreshPath_Distribution_Program` with standard stages Prospecting, Qualification, Needs Analysis, Value Proposition, Proposal/Price Quote, Negotiation/Review, Closed Won, and Closed Lost.
+- Opportunity record type `Distribution_Program` bound to that sales process, with Program Type values New Store Setup, Seasonal Program, and Restock Agreement.
+- Path Assistant enabled, plus `FreshPath_Distribution_Program_Path` with key fields and Guidance for Success on the open and Closed Won stages.
+- `FreshPath_Opportunity_Record_Page` with highlights, Path, details, related lists, and activity timeline, plus Opportunity compact layout and `FreshPath_Distribution_Pipeline` list view.
+- Fictional `data/sample_opportunities.csv` and `data/opportunity_dataloader_mapping.sdl`.
 
 ## Day 12 — Data quality cleanup
 

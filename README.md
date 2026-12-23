@@ -6,7 +6,7 @@ All names, accounts, and sample records are fictional. This project does not con
 
 ## Executive summary
 
-v0.3.0 is a comprehensive Salesforce Admin release. It adds many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
+v0.4.0 adds the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page on top of the v0.3.0 Admin release. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
 
 A hiring manager can review the metadata, sample data, security model, UAT plan, and skills matrix in this repository without org access.
 
@@ -20,10 +20,12 @@ Verified deployment summary from the live Developer Edition org (`freshpath-dev`
 
 - 34/34 starter metadata components deployed via Salesforce CLI (`@salesforce/cli`, API v61.0)
 - v0.3.0 deploy completed cleanly: **108/108 components** (Deploy ID `0Afg800000RPCBJCA5`)
+- v0.4.0 deploy completed cleanly: **116/116 components** (Deploy ID `0Afg800000RW1xWCAT`)
 - `Distribution_CRM_Admin` permission set assigned
 - 15/15 fictional `FreshPath Foods` retail Accounts upserted via Bulk API 2.0 (`External_Id__c`)
 - 15/15 `Retail_Store_Visit__c` records upserted via Bulk API 2.0 (`External_Id__c`)
 - 10/10 Product Lines and 26/26 Store Product Assortments imported
+- 8/8 fictional Opportunities imported with Record Type `Distribution_Program` (`012g8000006bc4TAAQ`, jobId `750g800000ZrU0dAAF`)
 - 4 high-priority Follow-Up Tasks (`"Follow up on retail store visit"`) automatically created by the active Record-Triggered Flow `Retail_Store_Visit_Follow_Up_Task` for the 4 visits marked `Follow-Up Needed` (Pinecrest Family Foods, Copper Kettle Grocers, Cedar Hollow Market, Eastgate Corner Market)
 - All 6 Flows, Account roll-up summary fields, and the 3-tier role hierarchy verified live
 
@@ -72,6 +74,14 @@ These captures are from the verified Developer Edition org. Each one maps to a S
 ![Setup Permission Set Groups showing FreshPath_Field_Operations_PSG](docs/screenshots/10-security-permission-set-groups.png)
 
 *10 — Security administration. Setup Permission Set Groups shows `FreshPath_Field_Operations_PSG`, which groups FreshPath field operations access.*
+
+![Opportunity Willow Creek Grocery Summer Produce at Proposal/Price Quote with Path and Guidance for Success](docs/screenshots/11-opportunity-path-sales-process.png)
+
+*11 — Path and sales process. Opportunity `Willow Creek Grocery Summer Produce` is at `Proposal/Price Quote`, with the custom highlights panel (`Program Type`, `Target Shelf Date`, `$47,500.00`), Path stages with completed checkmarks, and Guidance for Success.*
+
+![FreshPath Distribution Pipeline list view with 8 fictional Opportunities](docs/screenshots/12-opportunity-distribution-pipeline-list.png)
+
+*12 — Opportunity pipeline list view. `FreshPath Distribution Pipeline` shows 8 fictional Opportunities spanning `Prospecting` through `Negotiation/Review`.*
 
 ## Data model
 
@@ -149,7 +159,8 @@ erDiagram
 | Security and governance | Roles, permission sets, permission set group, sharing rules, FLS |
 | Approval and duplicates | Large order approval and Account matching/duplicate rules |
 | Reports and dashboards | Public report folder, 4 reports, logged-in user dashboard |
-| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account record page |
+| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account record page, Opportunity record page |
+| Sales process and Path | Opportunity sales process, Distribution Program record type, Path key fields, and Guidance for Success |
 | Data management | Fictional CSVs with External Id upserts |
 | UAT and documentation | Test plans, architecture, security model, changelog |
 
@@ -165,6 +176,14 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 | `Opportunity_Closed_Won_Onboarding_Task` | Record-triggered after save | Creates a Retailer Onboarding Task due 7 days after Closed Won |
 | `Weekly_Overdue_Store_Visit_Reminder` | Scheduled, Mondays 8:00 | Creates a Weekly Store Visit Check-In Task for FreshPath Accounts with no visits |
 | `Create_Product_Order_Request` | Screen Flow | Lets a field rep create a Product Order Request and shows a confirmation screen |
+
+## Sales process, Path, and Opportunity page
+
+- Sales process `FreshPath_Distribution_Program` uses Prospecting, Qualification, Needs Analysis, Value Proposition, Proposal/Price Quote, Negotiation/Review, Closed Won, and Closed Lost.
+- Record type `Distribution_Program` binds that sales process and exposes Program Type values New Store Setup, Seasonal Program, and Restock Agreement.
+- Path `FreshPath_Distribution_Program_Path` shows up to five key fields and Guidance for Success on each open stage and Closed Won.
+- Lightning record page `FreshPath_Opportunity_Record_Page` includes the highlights panel, Path, record detail, related lists, and activity timeline.
+- Compact layout `FreshPath_Opportunity_Compact_Layout` and list view `FreshPath_Distribution_Pipeline` support the Opportunity highlights panel and open pipeline review.
 
 ## Security and governance
 
@@ -190,7 +209,7 @@ Dashboard `FreshPath_Field_Snapshot` lives in `FreshPath_Dashboards` and uses `d
 
 ## UAT verification summary
 
-Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page.
+Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release and Day 11 Path checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task.
 
 Existing sample CSV rows still pass the expanded validation rules: follow-up and low-score visits already have notes, and every sample order request has a positive quantity.
 
@@ -233,6 +252,7 @@ sf org assign permset --name Distribution_CRM_Admin --target-org freshpath-dev
    - `data/sample_order_requests.csv` → Product Order Request
    - `data/product_lines.csv` → Product Line
    - `data/store_product_assortments.csv` → Store Product Assortment
+   - `data/sample_opportunities.csv` → Opportunity
 
 After each later change in the org, retrieve the metadata and commit it:
 
@@ -245,14 +265,14 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 - [Architecture](docs/ARCHITECTURE.md) — data model, security, and automation
 - [Security model](docs/SECURITY_MODEL.md) — profiles, permission sets, roles, OWD, and FLS
 - [Admin skills matrix](docs/ADMIN_SKILLS_MATRIX.md) — job requirements mapped to metadata files
-- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, and Data Loader checks
+- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, and Day 11 Path checks
 - [UAT test plan](docs/UAT_TEST_PLAN.md) — v0.3.0 end-to-end checks
-- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones and remaining Path work
+- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process
 - [Changelog](CHANGELOG.md)
 
 ## Screenshots
 
-The full live-org gallery (`01` through `10`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
+The full live-org gallery (`01` through `12`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
 
 ## License and data note
 

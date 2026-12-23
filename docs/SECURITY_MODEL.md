@@ -24,6 +24,8 @@ Least privilege stays easier to review when profile clones are avoided. A recrui
 
 Required fields and master-detail relationship fields are omitted from field permissions because Salesforce does not allow field-level security on those fields. Roll-up summary and formula fields are readable and not editable.
 
+Each FreshPath permission set grants `recordTypeVisibilities` for `Opportunity.Distribution_Program`. Permission sets can make the record type visible. Default record type assignment remains a profile setting and is not stored in this repository.
+
 ## Role hierarchy
 
 ```

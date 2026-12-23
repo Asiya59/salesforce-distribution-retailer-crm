@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods v0.3.0 deploy (`freshpath-dev`, Deploy ID `0Afg800000RPCBJCA5`). All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -14,6 +14,8 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `08-account-rollups-fields.png` | Account Object Manager showing roll-up summaries `Total_Store_Visits__c` and `Last_Store_Visit_Date__c`, plus formula `Visit_Engagement_Status__c` |
 | `09-store-product-assortments-junction.png` | Many-to-many junction `Store_Product_Assortment__c` All list view with 26 live retailer-to-product rows |
 | `10-security-permission-set-groups.png` | Setup Permission Set Groups showing `FreshPath_Field_Operations_PSG` |
+| `11-opportunity-path-sales-process.png` | Opportunity `Willow Creek Grocery Summer Produce` at `Proposal/Price Quote` with highlights, Path checkmarks, and Guidance for Success |
+| `12-opportunity-distribution-pipeline-list.png` | `FreshPath Distribution Pipeline` list view with 8 fictional Opportunities from `Prospecting` through `Negotiation/Review` |
 
 ## 01 — Retail Store Visits list
 
@@ -78,5 +80,17 @@ Proves many-to-many modeling. The All list view shows 26 junction records linkin
 ![Setup Permission Set Groups showing FreshPath_Field_Operations_PSG](10-security-permission-set-groups.png)
 
 Proves security administration with Permission Set Groups. `FreshPath_Field_Operations_PSG` groups FreshPath field operations access, including FreshPath Field Rep.
+
+## 11 — Opportunity Path and sales process
+
+![Opportunity Willow Creek Grocery Summer Produce at Proposal/Price Quote with Path and Guidance for Success](11-opportunity-path-sales-process.png)
+
+Proves Path Assistant and the Opportunity Lightning record page. `Willow Creek Grocery Summer Produce` is at `Proposal/Price Quote`, with the custom highlights panel (`Program Type`, `Target Shelf Date`, `$47,500.00`), Path stages with completed checkmarks, and Guidance for Success.
+
+## 12 — FreshPath Distribution Pipeline list view
+
+![FreshPath Distribution Pipeline list view with 8 fictional Opportunities](12-opportunity-distribution-pipeline-list.png)
+
+Proves the Opportunity list view and sample-data load. `FreshPath Distribution Pipeline` shows 8 fictional Opportunities spanning `Prospecting` through `Negotiation/Review`.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.
