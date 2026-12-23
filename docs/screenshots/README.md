@@ -1,20 +1,82 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploy:
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods v0.3.0 deploy (`freshpath-dev`, Deploy ID `0Afg800000RPCBJCA5`). All records shown are fictional FreshPath Foods sample data.
 
-- `01-retail-store-visits-list.png` — All 15 loaded Retail Store Visits in Salesforce Lightning
-- `02-store-visit-record.png` — Retail Store Visit `RSV-00013` for Eastgate Corner Market marked `Follow-Up Needed`
-- `03-flow-builder-followup-task.png` — Active Record-Triggered Flow `Retail Store Visit Follow Up Task` in Flow Builder
+| File | What it proves for a Salesforce Administrator |
+| --- | --- |
+| `01-retail-store-visits-list.png` | Custom object list view loaded with 15 Retail Store Visits, including Follow-Up Needed rows |
+| `02-store-visit-record.png` | Record page for visit `RSV-00013` at Eastgate Corner Market, with Follow-Up Needed status and required notes |
+| `03-flow-builder-followup-task.png` | Active record-triggered Flow `Retail Store Visit Follow Up Task` that creates the follow-up Task |
+| `04-freshpath-crm-app-order-requests.png` | Lightning app `FreshPath Distribution CRM` with Product Order Requests, Reports, and Dashboards tabs |
+| `05-screen-flow-log-store-visit.png` | Active Screen Flow `Log Retail Store Visit`: collect details, create the visit, show confirmation |
+| `06-freshpath-field-snapshot-dashboard.png` | Dashboard `FreshPath Field Snapshot` running as the logged-in user, sourced from the four field reports |
+| `07-flows-six-active-flows.png` | Setup Flows list with all six FreshPath Flows Active: 2 Screen, 3 record-triggered, 1 scheduled |
+| `08-account-rollups-fields.png` | Account Object Manager showing roll-up summaries `Total_Store_Visits__c` and `Last_Store_Visit_Date__c`, plus formula `Visit_Engagement_Status__c` |
+| `09-store-product-assortments-junction.png` | Many-to-many junction `Store_Product_Assortment__c` All list view with 26 live retailer-to-product rows |
+| `10-security-permission-set-groups.png` | Setup Permission Set Groups showing `FreshPath_Field_Operations_PSG` |
 
-Additional captures can be added as the build progresses. v0.3.0 metadata is in the repository; new live-org screenshots should be added after that metadata is deployed.
+## 01 — Retail Store Visits list
 
-Useful later captures:
+![All 15 loaded Retail Store Visits in Salesforce Lightning](01-retail-store-visits-list.png)
 
-- Account record showing Distributor Tier, Distribution Region, Active Retail Locations, and Credit Limit
-- Retail Store Visit page layout
-- Follow-up Task created by the record-triggered flow
-- Permission set assignment for Distribution CRM Admin and Field Sales Rep Access
-- Data Loader success file after the sample CSV import
-- Reports and dashboard from Day 4 of the build plan
+Proves custom object deployment, list view configuration, and a successful sample-data load of 15 fictional store visits.
+
+## 02 — Store Visit record
+
+![Retail Store Visit RSV-00013 for Eastgate Corner Market marked Follow-Up Needed](02-store-visit-record.png)
+
+Proves the visit page layout, master-detail Account relationship, Display Compliance Score, and the validation pattern that requires notes when a visit needs follow-up.
+
+## 03 — Follow-up Task Flow
+
+![Active Record-Triggered Flow Retail Store Visit Follow Up Task in Flow Builder](03-flow-builder-followup-task.png)
+
+Proves declarative automation: an active record-triggered Flow that creates a Follow-Up Task when Visit Status is Follow-Up Needed.
+
+## 04 — FreshPath Distribution CRM app and Product Order Requests
+
+![FreshPath Distribution CRM Lightning app showing Product Order Requests](04-freshpath-crm-app-order-requests.png)
+
+Proves Lightning app navigation for a field-sales org, including Product Order Requests with Submitted, Approved, and Draft statuses, plus Reports and Dashboards tabs.
+
+## 05 — Screen Flow: Log Retail Store Visit
+
+![Guided Screen Flow Log Retail Store Visit in Flow Builder](05-screen-flow-log-store-visit.png)
+
+Proves a guided user Flow: Enter Store Visit Details, Create Retail Store Visit, then Visit Logged Confirmation. The Flow is Active.
+
+## 06 — FreshPath Field Snapshot dashboard
+
+![Live Lightning Dashboard FreshPath Field Snapshot](06-freshpath-field-snapshot-dashboard.png)
+
+Proves reports and dashboards. The dashboard description states it uses the logged-in user security context. Visible components are Store Visits by Account, Order Requests by Status, Open Opportunities by Stage, and Retailer Product Assortment.
+
+## 07 — Six Active Flows
+
+![Setup Flows list showing all six Active FreshPath Flows](07-flows-six-active-flows.png)
+
+Proves Flow administration across types:
+
+- Screen Flows: `Log Retail Store Visit`, `Create Product Order Request`
+- Record-triggered Flows: `Retail Store Visit Follow Up Task`, `Opportunity Closed Won Onboarding Task`, `Product Order Request Status Automation`
+- Scheduled Flow: `Weekly Overdue Store Visit Reminder`
+
+## 08 — Account roll-up and formula fields
+
+![Account Object Manager showing roll-up summary and formula fields](08-account-rollups-fields.png)
+
+Proves Object Manager field design: `Last_Store_Visit_Date__c` as Roll-Up Summary (MAX), `Total_Store_Visits__c` as Roll-Up Summary (COUNT), and `Visit_Engagement_Status__c` as Formula (Text).
+
+## 09 — Store Product Assortments junction
+
+![Store Product Assortments All list view with 26 records](09-store-product-assortments-junction.png)
+
+Proves many-to-many modeling. The All list view shows 26 junction records linking fictional Accounts to FreshPath product lines, with Active, Shelf Facings, and Wholesale Unit Price.
+
+## 10 — Permission Set Group
+
+![Setup Permission Set Groups showing FreshPath_Field_Operations_PSG](10-security-permission-set-groups.png)
+
+Proves security administration with Permission Set Groups. `FreshPath_Field_Operations_PSG` groups FreshPath field operations access, including FreshPath Field Rep.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.

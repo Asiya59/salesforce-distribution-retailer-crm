@@ -27,6 +27,8 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Fixed Metadata API v61.0 deploy errors for role description length, validation rule fullName length, duplicate rule securityOption placement, report column/date/filter values, assortment report type, and dashboard chartAxisRange
 - Removed same-object duplicate rule field mapping, added dashboard chart summaries, and added custom report type `Retailer_Product_Assortments` for the junction object report
 - Added dashboard `textColor` and pointed the assortment report at `Retailer_Product_Assortments__c`
+- Updated `data/store_product_assortments.csv` headers to `Account__r.External_Id__c` and `Product_Line__r.External_Id__c` for Bulk API 2.0 upserts
+- Added live Developer Edition screenshots `04` through `10` and embedded the full `01`–`10` gallery in the README
 
 ## [0.2.0] - 2026-12-22
 

@@ -16,27 +16,62 @@ This project was first deployed and verified in a Salesforce Developer Edition o
 
 `https://orgfarm-2a64b882bb-dev-ed.develop.my.salesforce.com`
 
-Verified deployment summary from the earlier live load:
+Verified deployment summary from the live Developer Edition org (`freshpath-dev`):
 
 - 34/34 starter metadata components deployed via Salesforce CLI (`@salesforce/cli`, API v61.0)
+- v0.3.0 deploy completed cleanly: **108/108 components** (Deploy ID `0Afg800000RPCBJCA5`)
 - `Distribution_CRM_Admin` permission set assigned
 - 15/15 fictional `FreshPath Foods` retail Accounts upserted via Bulk API 2.0 (`External_Id__c`)
 - 15/15 `Retail_Store_Visit__c` records upserted via Bulk API 2.0 (`External_Id__c`)
+- 10/10 Product Lines and 26/26 Store Product Assortments imported
 - 4 high-priority Follow-Up Tasks (`"Follow up on retail store visit"`) automatically created by the active Record-Triggered Flow `Retail_Store_Visit_Follow_Up_Task` for the 4 visits marked `Follow-Up Needed` (Pinecrest Family Foods, Copper Kettle Grocers, Cedar Hollow Market, Eastgate Corner Market)
+- All 6 Flows, Account roll-up summary fields, and the 3-tier role hierarchy verified live
 
-Salesforce Developer Edition orgs require org login, so the live records are not publicly viewable. v0.3.0 metadata is ready to deploy to that org or to a fresh Developer Edition org. This build environment did not have org credentials, so the new v0.3.0 components still need a live deploy and screenshot pass after merge.
+Salesforce Developer Edition orgs require org login, so the live records are not publicly viewable.
+
+## Live Salesforce Dev Org Screenshots
+
+These captures are from the verified Developer Edition org. Each one maps to a Salesforce Administrator skill.
 
 ![All 15 loaded Retail Store Visits in Salesforce Lightning](docs/screenshots/01-retail-store-visits-list.png)
 
-*All 15 loaded Retail Store Visits in Salesforce Lightning*
+*01 — Custom object list view. All 15 loaded Retail Store Visits, including Follow-Up Needed rows, proving the visit object, list view, and sample-data load.*
 
 ![Retail Store Visit RSV-00013 for Eastgate Corner Market marked Follow-Up Needed](docs/screenshots/02-store-visit-record.png)
 
-*Retail Store Visit `RSV-00013` for Eastgate Corner Market marked `Follow-Up Needed`*
+*02 — Record page and data quality. Visit `RSV-00013` for Eastgate Corner Market is `Follow-Up Needed`, with notes required by validation.*
 
 ![Active Record-Triggered Flow Retail Store Visit Follow Up Task in Flow Builder](docs/screenshots/03-flow-builder-followup-task.png)
 
-*Active Record-Triggered Flow `Retail Store Visit Follow Up Task` in Flow Builder*
+*03 — Record-triggered automation. Active Flow `Retail Store Visit Follow Up Task` creates the Follow-Up Task when a visit needs follow-up.*
+
+![FreshPath Distribution CRM Lightning app showing Product Order Requests](docs/screenshots/04-freshpath-crm-app-order-requests.png)
+
+*04 — Lightning app administration. `FreshPath Distribution CRM` shows Product Order Requests plus Reports and Dashboards tabs for field operations.*
+
+![Guided Screen Flow Log Retail Store Visit in Flow Builder](docs/screenshots/05-screen-flow-log-store-visit.png)
+
+*05 — Screen Flow design. Active Flow `Log Retail Store Visit` collects visit details, creates the record, and shows a confirmation screen.*
+
+![Live Lightning Dashboard FreshPath Field Snapshot](docs/screenshots/06-freshpath-field-snapshot-dashboard.png)
+
+*06 — Reports and dashboards. `FreshPath Field Snapshot` runs as the logged-in user and charts Store Visits by Account, Order Requests by Status, Open Opportunities by Stage, and Retailer Product Assortment.*
+
+![Setup Flows list showing all six Active FreshPath Flows](docs/screenshots/07-flows-six-active-flows.png)
+
+*07 — Flow administration. Setup shows all six FreshPath Flows Active: two Screen Flows, three record-triggered Flows, and one scheduled Flow.*
+
+![Account Object Manager showing roll-up summary and formula fields](docs/screenshots/08-account-rollups-fields.png)
+
+*08 — Formula and roll-up summary fields. Account Object Manager shows `Total_Store_Visits__c` (COUNT), `Last_Store_Visit_Date__c` (MAX), and formula `Visit_Engagement_Status__c`.*
+
+![Store Product Assortments All list view with 26 records](docs/screenshots/09-store-product-assortments-junction.png)
+
+*09 — Many-to-many junction modeling. Store Product Assortments All list view shows 26 live retailer-to-product rows with Active, Shelf Facings, and Wholesale Unit Price.*
+
+![Setup Permission Set Groups showing FreshPath_Field_Operations_PSG](docs/screenshots/10-security-permission-set-groups.png)
+
+*10 — Security administration. Setup Permission Set Groups shows `FreshPath_Field_Operations_PSG`, which groups FreshPath field operations access.*
 
 ## Data model
 
@@ -217,7 +252,7 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 
 ## Screenshots
 
-Live org screenshots are in [`docs/screenshots/`](docs/screenshots/) and shown in the Live Salesforce Developer Edition Org section above. Existing captures `01`–`03` remain the verified live-org gallery. After the v0.3.0 deploy, add captures of Product Lines, Store Product Assortments, the Field Snapshot dashboard, the Account record page, and the new Flows.
+The full live-org gallery (`01` through `10`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
 
 ## License and data note
 

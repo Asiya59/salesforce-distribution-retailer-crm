@@ -8,12 +8,12 @@ All records in this folder are fictional. They were created for Data Loader prac
 - `sample_store_visits.csv` — 15 fictional store visits linked by Account External Id
 - `sample_order_requests.csv` — 6 fictional FreshPath Foods product order requests linked by Account External Id (`FPF-1001` through `FPF-1015`)
 - `product_lines.csv` — 10 fictional FreshPath Foods product lines
-- `store_product_assortments.csv` — 26 fictional junction rows linking Account External Ids `FPF-1001` through `FPF-1015` to Product Line External Ids `FPF-PL-3001` through `FPF-PL-3010`
+- `store_product_assortments.csv` — 26 fictional junction rows. CSV headers use `Account__r.External_Id__c` and `Product_Line__r.External_Id__c` so `sf data upsert bulk` can resolve parent Accounts (`FPF-1001` through `FPF-1015`) and Product Lines (`FPF-PL-3001` through `FPF-PL-3010`)
 - `account_dataloader_mapping.sdl` — Data Loader field mapping for the account file
 - `store_visit_dataloader_mapping.sdl` — Data Loader field mapping for the visit file
 - `order_request_dataloader_mapping.sdl` — Data Loader field mapping for the order request file
 - `product_line_dataloader_mapping.sdl` — Data Loader field mapping for the product line file
-- `store_product_assortment_dataloader_mapping.sdl` — Data Loader field mapping for the assortment file, using `Account__r.External_Id__c` and `Product_Line__r.External_Id__c`
+- `store_product_assortment_dataloader_mapping.sdl` — Data Loader field mapping for the assortment file, using CSV headers `Account__r.External_Id__c` and `Product_Line__r.External_Id__c`
 
 `sample_retail_accounts.csv` uses full US state names and `BillingCountry=United States` so it loads on orgs with State and Country/Territory Picklists enabled. The CSV files use LF line endings so `sf data upsert bulk` can read them without conversion.
 
@@ -30,4 +30,4 @@ All records in this folder are fictional. They were created for Data Loader prac
 5. Insert `product_lines.csv` into Product Line.
 6. Insert `store_product_assortments.csv` into Store Product Assortment.
 
-The visit and order request files use `Account_External_Id__c` so Data Loader can find the parent Account without Salesforce record Ids.
+The visit and order request files use `Account_External_Id__c` so Data Loader can find the parent Account without Salesforce record Ids. The assortment file uses Bulk API relationship headers `Account__r.External_Id__c` and `Product_Line__r.External_Id__c`.

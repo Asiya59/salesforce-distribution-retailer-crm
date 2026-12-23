@@ -1,4 +1,4 @@
-External_Id__c,Account_External_Id__c,Product_Line_External_Id__c,Active__c,Shelf_Facings__c,Weekly_Units_Estimate__c,Wholesale_Unit_Price__c,Shelf_Placement__c
+External_Id__c,Account__r.External_Id__c,Product_Line__r.External_Id__c,Active__c,Shelf_Facings__c,Weekly_Units_Estimate__c,Wholesale_Unit_Price__c,Shelf_Placement__c
 SPA-EXT-4001,FPF-1001,FPF-PL-3001,true,4,36,3.45,Grab-and-Go Cooler
 SPA-EXT-4002,FPF-1001,FPF-PL-3004,true,3,28,3.20,Eye Level
 SPA-EXT-4003,FPF-1001,FPF-PL-3007,true,2,22,3.10,Grab-and-Go Cooler
