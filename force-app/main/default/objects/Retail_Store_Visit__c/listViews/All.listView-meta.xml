@@ -6,6 +6,7 @@
     <columns>Visit_Date__c</columns>
     <columns>Visit_Status__c</columns>
     <columns>Display_Compliance_Score__c</columns>
+    <columns>Notes__c</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>
 </ListView>

@@ -1,0 +1,27 @@
+External_Id__c,Account_External_Id__c,Product_Line_External_Id__c,Active__c,Shelf_Facings__c,Weekly_Units_Estimate__c,Wholesale_Unit_Price__c,Shelf_Placement__c
+SPA-EXT-4001,FPF-1001,FPF-PL-3001,true,4,36,3.45,Grab-and-Go Cooler
+SPA-EXT-4002,FPF-1001,FPF-PL-3004,true,3,28,3.20,Eye Level
+SPA-EXT-4003,FPF-1001,FPF-PL-3007,true,2,22,3.10,Grab-and-Go Cooler
+SPA-EXT-4004,FPF-1002,FPF-PL-3002,true,5,40,4.80,Eye Level
+SPA-EXT-4005,FPF-1002,FPF-PL-3005,true,4,32,2.75,Standard Shelf
+SPA-EXT-4006,FPF-1002,FPF-PL-3009,true,3,24,3.65,Grab-and-Go Cooler
+SPA-EXT-4007,FPF-1003,FPF-PL-3001,true,2,14,3.55,Grab-and-Go Cooler
+SPA-EXT-4008,FPF-1003,FPF-PL-3008,true,3,18,2.40,Standard Shelf
+SPA-EXT-4009,FPF-1004,FPF-PL-3006,true,2,12,6.50,Eye Level
+SPA-EXT-4010,FPF-1004,FPF-PL-3010,true,4,30,1.85,Endcap
+SPA-EXT-4011,FPF-1005,FPF-PL-3004,true,5,34,3.15,Eye Level
+SPA-EXT-4012,FPF-1005,FPF-PL-3007,true,3,20,3.10,Grab-and-Go Cooler
+SPA-EXT-4013,FPF-1006,FPF-PL-3010,true,2,16,1.85,Standard Shelf
+SPA-EXT-4014,FPF-1007,FPF-PL-3003,true,3,18,2.95,Grab-and-Go Cooler
+SPA-EXT-4015,FPF-1007,FPF-PL-3008,true,2,14,2.40,Standard Shelf
+SPA-EXT-4016,FPF-1008,FPF-PL-3005,true,2,10,2.75,Standard Shelf
+SPA-EXT-4017,FPF-1009,FPF-PL-3002,true,2,8,4.90,Eye Level
+SPA-EXT-4018,FPF-1010,FPF-PL-3004,true,3,16,3.20,Eye Level
+SPA-EXT-4019,FPF-1011,FPF-PL-3001,true,6,48,3.40,Grab-and-Go Cooler
+SPA-EXT-4020,FPF-1011,FPF-PL-3006,true,3,18,6.50,Endcap
+SPA-EXT-4021,FPF-1012,FPF-PL-3009,true,3,20,3.65,Grab-and-Go Cooler
+SPA-EXT-4022,FPF-1013,FPF-PL-3007,true,4,26,3.10,Grab-and-Go Cooler
+SPA-EXT-4023,FPF-1013,FPF-PL-3005,true,5,30,2.75,Eye Level
+SPA-EXT-4024,FPF-1014,FPF-PL-3010,true,2,12,1.85,Standard Shelf
+SPA-EXT-4025,FPF-1015,FPF-PL-3003,true,3,16,2.95,Grab-and-Go Cooler
+SPA-EXT-4026,FPF-1015,FPF-PL-3008,true,2,14,2.40,Standard Shelf

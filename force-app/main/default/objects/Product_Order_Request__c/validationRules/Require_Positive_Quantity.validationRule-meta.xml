@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Positive_Quantity</fullName>
+    <active>true</active>
+    <description>Requires a positive Requested Quantity whenever quantity is entered or status is Submitted or Approved.</description>
+    <errorConditionFormula>OR(AND(NOT(ISBLANK(Requested_Quantity__c)), Requested_Quantity__c &lt;= 0), AND(OR(ISPICKVAL(Request_Status__c, &quot;Submitted&quot;), ISPICKVAL(Request_Status__c, &quot;Approved&quot;)), OR(ISBLANK(Requested_Quantity__c), Requested_Quantity__c &lt;= 0)))</errorConditionFormula>
+    <errorDisplayField>Requested_Quantity__c</errorDisplayField>
+    <errorMessage>Requested Quantity must be greater than 0 when a quantity is provided or Request Status is Submitted or Approved.</errorMessage>
+</ValidationRule>

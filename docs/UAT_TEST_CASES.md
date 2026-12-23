@@ -93,7 +93,7 @@ Confirm the flow `Log Retail Store Visit` is Active. Launch it from Setup > Flow
 | ID | Test case | Steps | Expected result | Result |
 | --- | --- | --- | --- | --- |
 | UAT-35 | App appears for the admin permission set | Assign `Distribution_CRM_Admin`, open the App Launcher, and search for FreshPath Distribution CRM. | The Lightning app is visible. | |
-| UAT-36 | App navigation tabs | Open FreshPath Distribution CRM. | Navigation shows Home, Accounts, Opportunities, Retail Store Visits, Product Order Requests, Tasks, Reports, and Dashboards. | |
+| UAT-36 | App navigation tabs | Open FreshPath Distribution CRM. | Navigation shows Home, Accounts, Opportunities, Retail Store Visits, Product Order Requests, Product Lines, Store Product Assortments, Tasks, Reports, and Dashboards. | |
 | UAT-37 | App appears for Field Sales | Assign `Field_Sales_Rep_Access` and open the App Launcher. | FreshPath Distribution CRM is visible. | |
 | UAT-38 | App works on desktop and mobile form factors | Open the app in Lightning Experience and in the Salesforce mobile app if available. | The app is available for Large and Small form factors. | |
 

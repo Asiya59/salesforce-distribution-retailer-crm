@@ -2,6 +2,29 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.3.0] - 2026-12-23
+
+### Added
+
+- Custom object `Product_Line__c` with External Id, Category, Wholesale Base Price, Active, Cold Chain Required, tab, layout, compact layout, and list views
+- Many-to-many junction `Store_Product_Assortment__c` between Account and Product Line, including Monthly Est Revenue formula, tab, layout, compact layout, and list views
+- Account roll-up summaries `Total_Store_Visits__c`, `Last_Store_Visit_Date__c`, and `Active_Assorted_Products__c`, plus formula `Visit_Engagement_Status__c`
+- Product Order Request formula `Days_Until_Delivery__c`
+- Validation rules `Require_Notes_For_Shelf_Issue`, `Require_Positive_Quantity`, and `Active_Assortment_Requires_Price_And_Facings`
+- Record-triggered Flows `Product_Order_Request_Status_Automation` and `Opportunity_Closed_Won_Onboarding_Task`
+- Scheduled Flow `Weekly_Overdue_Store_Visit_Reminder` and Screen Flow `Create_Product_Order_Request`
+- Role hierarchy, sharing rules, permission sets `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only`, plus permission set group `FreshPath_Field_Operations_PSG`
+- Approval process `Large_Order_Request_Approval` with field updates and an ad-hoc approver
+- Account matching rule and duplicate rule for Name plus Billing City
+- Public reports, `FreshPath_Field_Snapshot` dashboard, updated Lightning app tabs, and `FreshPath_Retailer_Account_Page`
+- Fictional `data/product_lines.csv` and `data/store_product_assortments.csv` with Data Loader mappings
+- `docs/SECURITY_MODEL.md`, `docs/UAT_TEST_PLAN.md`, and `docs/ADMIN_SKILLS_MATRIX.md`
+
+### Changed
+
+- Updated existing permission sets `Distribution_CRM_Admin` and `Field_Sales_Rep_Access` for the new objects, fields, and tabs
+- Updated README, architecture notes, sample data notes, and the build plan for the v0.3.0 Admin release
+
 ## [0.2.0] - 2026-12-22
 
 ### Added

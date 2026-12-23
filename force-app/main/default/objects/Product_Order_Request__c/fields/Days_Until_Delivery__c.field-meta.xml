@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Until_Delivery__c</fullName>
+    <description>Days from today until Requested Delivery Date. Blank when no delivery date is set.</description>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(Requested_Delivery_Date__c), NULL, Requested_Delivery_Date__c - TODAY())</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Days Until Delivery</label>
+    <precision>6</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

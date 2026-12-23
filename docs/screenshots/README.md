@@ -6,7 +6,7 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 - `02-store-visit-record.png` — Retail Store Visit `RSV-00013` for Eastgate Corner Market marked `Follow-Up Needed`
 - `03-flow-builder-followup-task.png` — Active Record-Triggered Flow `Retail Store Visit Follow Up Task` in Flow Builder
 
-Additional captures can be added as the build progresses.
+Additional captures can be added as the build progresses. v0.3.0 metadata is in the repository; new live-org screenshots should be added after that metadata is deployed.
 
 Useful later captures:
 

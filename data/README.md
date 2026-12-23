@@ -7,13 +7,19 @@ All records in this folder are fictional. They were created for Data Loader prac
 - `sample_retail_accounts.csv` — 15 fictional grocery and retail distributor accounts
 - `sample_store_visits.csv` — 15 fictional store visits linked by Account External Id
 - `sample_order_requests.csv` — 6 fictional FreshPath Foods product order requests linked by Account External Id (`FPF-1001` through `FPF-1015`)
+- `product_lines.csv` — 10 fictional FreshPath Foods product lines
+- `store_product_assortments.csv` — 26 fictional junction rows linking Account External Ids `FPF-1001` through `FPF-1015` to Product Line External Ids `FPF-PL-3001` through `FPF-PL-3010`
 - `account_dataloader_mapping.sdl` — Data Loader field mapping for the account file
 - `store_visit_dataloader_mapping.sdl` — Data Loader field mapping for the visit file
 - `order_request_dataloader_mapping.sdl` — Data Loader field mapping for the order request file
+- `product_line_dataloader_mapping.sdl` — Data Loader field mapping for the product line file
+- `store_product_assortment_dataloader_mapping.sdl` — Data Loader field mapping for the assortment file, using `Account__r.External_Id__c` and `Product_Line__r.External_Id__c`
 
 `sample_retail_accounts.csv` uses full US state names and `BillingCountry=United States` so it loads on orgs with State and Country/Territory Picklists enabled. The CSV files use LF line endings so `sf data upsert bulk` can read them without conversion.
 
-`sample_order_requests.csv` uses the Product Order Request field API names `Product_Category__c`, `Requested_Quantity__c`, `Requested_Delivery_Date__c`, `Request_Status__c`, and `Notes__c`. Submitted and Approved rows include a Requested Delivery Date so they pass `Require_Delivery_Date_When_Submitted`. Draft rows can leave that date blank.
+`sample_order_requests.csv` uses the Product Order Request field API names `Product_Category__c`, `Requested_Quantity__c`, `Requested_Delivery_Date__c`, `Request_Status__c`, and `Notes__c`. Submitted and Approved rows include a Requested Delivery Date so they pass `Require_Delivery_Date_When_Submitted`. Draft rows can leave that date blank. Every sample order request has a Requested Quantity greater than 0 so the rows also pass `Require_Positive_Quantity`.
+
+`product_lines.csv` uses Category values Dairy & Cheese, Fresh Produce, Deli & Prepared, Beverages, Bakery, and Plant-Based. `store_product_assortments.csv` keeps Active rows at Wholesale Unit Price greater than 0 and Shelf Facings of at least 1 so they pass `Active_Assortment_Requires_Price_And_Facings`.
 
 ## Import order
 
@@ -21,5 +27,7 @@ All records in this folder are fictional. They were created for Data Loader prac
 2. Insert `sample_retail_accounts.csv` into Account.
 3. Insert `sample_store_visits.csv` into Retail Store Visit.
 4. Insert `sample_order_requests.csv` into Product Order Request.
+5. Insert `product_lines.csv` into Product Line.
+6. Insert `store_product_assortments.csv` into Store Product Assortment.
 
 The visit and order request files use `Account_External_Id__c` so Data Loader can find the parent Account without Salesforce record Ids.

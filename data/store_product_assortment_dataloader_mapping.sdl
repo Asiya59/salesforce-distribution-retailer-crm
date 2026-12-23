@@ -1,0 +1,11 @@
+# FreshPath Foods sample Store Product Assortment insert mapping
+# Import Accounts and Product Lines first. This mapping uses External Id relationships.
+# Left side = CSV column, right side = Salesforce field API name
+External_Id__c=External_Id__c
+Account_External_Id__c=Account__r\:External_Id__c
+Product_Line_External_Id__c=Product_Line__r\:External_Id__c
+Active__c=Active__c
+Shelf_Facings__c=Shelf_Facings__c
+Weekly_Units_Estimate__c=Weekly_Units_Estimate__c
+Wholesale_Unit_Price__c=Wholesale_Unit_Price__c
+Shelf_Placement__c=Shelf_Placement__c

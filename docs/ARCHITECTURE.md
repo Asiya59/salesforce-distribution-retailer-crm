@@ -13,6 +13,8 @@ erDiagram
     ACCOUNT ||--o{ OPPORTUNITY : "has"
     ACCOUNT ||--o{ RETAIL_STORE_VISIT : "master-detail"
     ACCOUNT ||--o{ PRODUCT_ORDER_REQUEST : "lookup"
+    ACCOUNT ||--o{ STORE_PRODUCT_ASSORTMENT : "master-detail"
+    PRODUCT_LINE ||--o{ STORE_PRODUCT_ASSORTMENT : "master-detail"
     ACCOUNT ||--o{ TASK : "follow-up"
 
     ACCOUNT {
@@ -22,6 +24,27 @@ erDiagram
         number Active_Retail_Locations__c
         currency Credit_Limit__c
         string External_Id__c
+        number Total_Store_Visits__c
+        date Last_Store_Visit_Date__c
+        number Active_Assorted_Products__c
+        string Visit_Engagement_Status__c
+    }
+
+    PRODUCT_LINE {
+        string Name
+        string External_Id__c
+        picklist Category__c
+        currency Wholesale_Base_Price__c
+        boolean Active__c
+        boolean Cold_Chain_Required__c
+    }
+
+    STORE_PRODUCT_ASSORTMENT {
+        autonumber Name
+        boolean Active__c
+        number Shelf_Facings__c
+        currency Wholesale_Unit_Price__c
+        currency Monthly_Est_Revenue__c
     }
 
     OPPORTUNITY {
@@ -46,6 +69,7 @@ erDiagram
         number Requested_Quantity__c
         date Requested_Delivery_Date__c
         picklist Request_Status__c
+        number Days_Until_Delivery__c
     }
 ```
 
@@ -75,7 +99,17 @@ Validation rule `Require_Notes_For_Follow_Up` requires notes when status is Foll
 
 `Product_Order_Request__c` uses a lookup to Account so a request can be tracked without being locked to the Account lifecycle in the same way as a master-detail child. This object is included so the data model shows both relationship types.
 
-Validation rule `Require_Delivery_Date_When_Submitted` requires `Requested_Delivery_Date__c` when `Request_Status__c` is Submitted or Approved.
+Validation rule `Require_Delivery_Date_When_Submitted` requires `Requested_Delivery_Date__c` when `Request_Status__c` is Submitted or Approved. Validation rule `Require_Positive_Quantity` requires Requested Quantity greater than 0. Formula field `Days_Until_Delivery__c` shows days from today until the requested delivery date.
+
+### Product Line
+
+`Product_Line__c` stores FreshPath product categories such as Dairy & Cheese, Fresh Produce, Deli & Prepared, Beverages, Bakery, and Plant-Based. `External_Id__c` supports Data Loader upserts.
+
+### Store Product Assortment
+
+`Store_Product_Assortment__c` is the many-to-many junction between Account and Product Line. Both relationships are master-detail. Sharing is Controlled by Parent. Formula field `Monthly_Est_Revenue__c` equals Weekly Units Estimate × Wholesale Unit Price × 4. Validation rule `Active_Assortment_Requires_Price_And_Facings` requires a positive price and at least one facing when the row is active.
+
+Account roll-up summaries count visits, store the latest `Visit_Date__c`, and count active assortment rows. Formula field `Visit_Engagement_Status__c` labels accounts as Needs First Visit, Active (<30d), or Follow-Up Due.
 
 ## Security model
 
@@ -84,7 +118,12 @@ This project uses permission sets for access instead of cloning profiles.
 | Permission set | Intended user | Access pattern |
 | --- | --- | --- |
 | Distribution CRM Admin | Salesforce Admin | Create, read, edit, delete, view all, and modify all on the CRM objects. Can edit credit limit and distributor tier. |
+| FreshPath Operations Admin | Operations admin | Same administration pattern, including Product Line and Store Product Assortment. |
 | Field Sales Rep Access | Field sales | Create, read, and edit accounts, opportunities, visits, and order requests. Cannot delete records. Can view credit limit and distributor tier, but cannot edit those fields. |
+| FreshPath Field Rep | Field sales | Least-privilege field access, including product lines and assortments. Included in `FreshPath_Field_Operations_PSG`. |
+| FreshPath Executive Read Only | Executives | Read-only access across FreshPath objects, fields, and tabs. |
+
+Role hierarchy, sharing rules, OWD, and FLS details are in [Security model](SECURITY_MODEL.md).
 
 Profiles still control login, license, and baseline app access. Permission sets add the FreshPath-specific object, field, and tab access on top of that baseline. That split keeps least-privilege changes easier to review than editing a full profile.
 
@@ -105,7 +144,11 @@ The start condition uses "only when a record is updated to meet the condition re
 
 `Log_Retail_Store_Visit` is a Screen Flow. The first screen lets the user pick a FreshPath Account, then enter visit date, status, optional compliance score, and notes. The flow creates a `Retail_Store_Visit__c` record and shows a confirmation screen. If the new visit is marked Follow-Up Needed, the record-triggered follow-up flow still creates the Task.
 
-The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Opportunities, Retail Store Visits, Product Order Requests, Tasks, Reports, and Dashboards. Both permission sets grant visibility to that app.
+`Product_Order_Request_Status_Automation` creates a Fulfillment Review Task when an order request is Submitted or Approved. `Opportunity_Closed_Won_Onboarding_Task` creates a Retailer Onboarding Task due 7 days after Closed Won. `Weekly_Overdue_Store_Visit_Reminder` runs Mondays and creates a check-in Task for FreshPath Accounts with no visits. `Create_Product_Order_Request` is a Screen Flow for field reps.
+
+Approval process `Large_Order_Request_Approval` routes Submitted requests with quantity 50 or more. The submitter picks the approver, so no username is stored in metadata.
+
+The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Opportunities, Retail Store Visits, Product Order Requests, Product Lines, Store Product Assortments, Tasks, Reports, and Dashboards. Permission sets grant visibility to that app.
 
 ## Deployment notes
 
