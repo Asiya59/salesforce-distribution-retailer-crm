@@ -24,7 +24,7 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Retailer Product Assortment</name>
-    <reportType>Retailer_Product_Assortments</reportType>
+    <reportType>Retailer_Product_Assortments__c</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>

@@ -96,6 +96,7 @@
     <dashboardType>LoggedInUser</dashboardType>
     <description>FreshPath Foods field snapshot using the logged-in user security context.</description>
     <isGridLayout>true</isGridLayout>
+    <textColor>#000000</textColor>
     <title>FreshPath Field Snapshot</title>
     <titleColor>#000000</titleColor>
     <titleSize>12</titleSize>
