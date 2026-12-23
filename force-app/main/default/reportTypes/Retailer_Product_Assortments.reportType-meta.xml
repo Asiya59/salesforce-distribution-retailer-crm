@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Store_Product_Assortment__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>FreshPath Foods store product assortment rows for retailer reporting.</description>
+    <label>Retailer Product Assortments</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Account__c</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Product_Line__c</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Shelf_Placement__c</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Shelf_Facings__c</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Weekly_Units_Estimate__c</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Wholesale_Unit_Price__c</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Monthly_Est_Revenue__c</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Active__c</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Store_Product_Assortment__c</table>
+        </columns>
+        <masterLabel>Store Product Assortments</masterLabel>
+    </sections>
+</ReportType>

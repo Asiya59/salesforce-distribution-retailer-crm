@@ -25,6 +25,7 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Updated existing permission sets `Distribution_CRM_Admin` and `Field_Sales_Rep_Access` for the new objects, fields, and tabs
 - Updated README, architecture notes, sample data notes, and the build plan for the v0.3.0 Admin release
 - Fixed Metadata API v61.0 deploy errors for role description length, validation rule fullName length, duplicate rule securityOption placement, report column/date/filter values, assortment report type, and dashboard chartAxisRange
+- Removed same-object duplicate rule field mapping, added dashboard chart summaries, and added custom report type `Retailer_Product_Assortments` for the junction object report
 
 ## [0.2.0] - 2026-12-22
 

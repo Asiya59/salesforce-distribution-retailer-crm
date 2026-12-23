@@ -7,18 +7,6 @@
     <duplicateRuleMatchRules>
         <matchingRule>FreshPath_Retailer_Matching_Rule</matchingRule>
         <matchRuleSObjectType>Account</matchRuleSObjectType>
-        <objectMapping>
-            <inputObject>Account</inputObject>
-            <mappingFields>
-                <inputField>Name</inputField>
-                <outputField>Name</outputField>
-            </mappingFields>
-            <mappingFields>
-                <inputField>BillingCity</inputField>
-                <outputField>BillingCity</outputField>
-            </mappingFields>
-            <outputObject>Account</outputObject>
-        </objectMapping>
     </duplicateRuleMatchRules>
     <isActive>true</isActive>
     <masterLabel>FreshPath Retailer Duplicate Rule</masterLabel>
