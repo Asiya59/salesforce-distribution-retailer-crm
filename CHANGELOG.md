@@ -2,6 +2,24 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.4.0] - 2026-12-23
+
+### Added
+
+- Opportunity sales process `FreshPath_Distribution_Program` using standard stages Prospecting through Closed Lost
+- Opportunity record type `Distribution_Program` bound to that sales process, with Program Type values New Store Setup, Seasonal Program, and Restock Agreement
+- Path Assistant setting enabled, plus Path `FreshPath_Distribution_Program_Path` with key fields and Guidance for Success on the open and Closed Won stages
+- Lightning record page `FreshPath_Opportunity_Record_Page` with highlights, Path, details, related lists, and activity timeline
+- Opportunity compact layout `FreshPath_Opportunity_Compact_Layout` and list view `FreshPath_Distribution_Pipeline`
+- Fictional `data/sample_opportunities.csv` with 8 FreshPath Foods distribution opportunities and `data/opportunity_dataloader_mapping.sdl`
+- Day 11 UAT cases for the sales process, record type, Path, Opportunity record page, and Closed Won onboarding Task
+
+### Changed
+
+- Granted `Opportunity.Distribution_Program` record type visibility on `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only`
+- Set the Opportunity View override to `FreshPath_Opportunity_Record_Page` for Large form factor
+- Updated README, skills matrix, architecture notes, sample data notes, and the build plan for the v0.4.0 Path and sales process release
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

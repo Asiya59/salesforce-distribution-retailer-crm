@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Opportunity</entityName>
+    <fieldName>StageName</fieldName>
+    <masterLabel>FreshPath Distribution Program Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>AccountId</fieldNames>
+        <fieldNames>Program_Type__c</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info>&lt;p&gt;Confirm the fictional FreshPath retailer, program type, and first meeting before advancing.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Link the Opportunity to the grocery or retail Account.&lt;/li&gt;&lt;li&gt;Capture Program Type: New Store Setup, Seasonal Program, or Restock Agreement.&lt;/li&gt;&lt;li&gt;Set a realistic Close Date and the next field action.&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Prospecting</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>AccountId</fieldNames>
+        <fieldNames>Program_Type__c</fieldNames>
+        <fieldNames>Estimated_Weekly_Volume__c</fieldNames>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <info>&lt;p&gt;Qualify store count, receiving window, and weekly volume with the retailer buyer.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Estimate weekly case volume for the proposed assortment.&lt;/li&gt;&lt;li&gt;Confirm the Account can support cold-chain or dry-goods delivery.&lt;/li&gt;&lt;li&gt;Update Amount once the buyer shares a volume range.&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Qualification</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Program_Type__c</fieldNames>
+        <fieldNames>Estimated_Weekly_Volume__c</fieldNames>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <info>&lt;p&gt;Document shelf, promo, and replenishment needs before proposing a FreshPath program.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Record weekly volume and the categories the store wants on shelf.&lt;/li&gt;&lt;li&gt;Note receiving constraints and the buyer decision timeline.&lt;/li&gt;&lt;li&gt;Set Next Step to the store walk or assortment review.&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Needs Analysis</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Program_Type__c</fieldNames>
+        <fieldNames>Estimated_Weekly_Volume__c</fieldNames>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info>&lt;p&gt;Present the FreshPath assortment, service model, and expected weekly volume.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Align Program Type with the retailer goal: new store, seasonal, or restock.&lt;/li&gt;&lt;li&gt;Keep Amount and Estimated Weekly Volume consistent with the proposed set.&lt;/li&gt;&lt;li&gt;Capture buyer feedback in Description before quoting.&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Value Proposition</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>Target_Shelf_Date__c</fieldNames>
+        <fieldNames>Estimated_Weekly_Volume__c</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <info>&lt;p&gt;Issue the price quote only after Target Shelf Date is confirmed.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Target Shelf Date is required at Proposal/Price Quote and later stages.&lt;/li&gt;&lt;li&gt;Confirm Amount, Close Date, and weekly volume with the buyer.&lt;/li&gt;&lt;li&gt;Set Next Step to quote review or a follow-up store visit.&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Proposal/Price Quote</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>Target_Shelf_Date__c</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info>&lt;p&gt;Resolve remaining price, delivery, and shelf-date questions before close.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Keep Target Shelf Date current if the retailer moves the reset.&lt;/li&gt;&lt;li&gt;Record open commercial terms in Description.&lt;/li&gt;&lt;li&gt;Advance to Closed Won only after the buyer accepts the program.&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Negotiation/Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>Target_Shelf_Date__c</fieldNames>
+        <fieldNames>Program_Type__c</fieldNames>
+        <fieldNames>Estimated_Weekly_Volume__c</fieldNames>
+        <info>&lt;p&gt;Closed Won starts retailer onboarding for the FreshPath distribution program.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Confirm Amount, Close Date, Program Type, weekly volume, and Target Shelf Date.&lt;/li&gt;&lt;li&gt;The Closed Won onboarding Flow creates a Retailer Onboarding Task due in 7 days.&lt;/li&gt;&lt;li&gt;Schedule the first store visit and confirm the initial assortment.&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Closed Won</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Distribution_Program</recordTypeName>
+</PathAssistant>

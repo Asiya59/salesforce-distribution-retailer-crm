@@ -6,7 +6,7 @@ Tester: _______________________
 Org alias: ____________________  
 Test date: ____________________
 
-Starter UAT cases from earlier releases remain in [`UAT_TEST_CASES.md`](UAT_TEST_CASES.md).
+Starter UAT cases from earlier releases remain in [`UAT_TEST_CASES.md`](UAT_TEST_CASES.md). Day 11 Path and sales process checks are UAT-88 through UAT-95 in that file.
 
 ## 1. Deploy and data load
 

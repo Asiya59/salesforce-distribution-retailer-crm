@@ -1,0 +1,12 @@
+# FreshPath Foods sample Opportunity insert mapping
+# Import accounts first. This mapping uses the Account External Id relationship.
+# Left side = CSV column, right side = Salesforce field API name
+# Use this file in Data Loader after choosing Insert and Opportunity.
+Name=Name
+Account.External_Id__c=Account.External_Id__c
+StageName=StageName
+CloseDate=CloseDate
+Amount=Amount
+Program_Type__c=Program_Type__c
+Estimated_Weekly_Volume__c=Estimated_Weekly_Volume__c
+Target_Shelf_Date__c=Target_Shelf_Date__c

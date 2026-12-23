@@ -215,6 +215,10 @@
         <object>Task</object>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
+    <recordTypeVisibilities>
+        <recordType>Opportunity.Distribution_Program</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
     <tabSettings>
         <tab>Retail_Store_Visit__c</tab>
         <visibility>Visible</visibility>

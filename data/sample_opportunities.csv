@@ -1,0 +1,9 @@
+Name,Account.External_Id__c,StageName,CloseDate,Amount,Program_Type__c,Estimated_Weekly_Volume__c,Target_Shelf_Date__c
+Harbor & Vine Spring Dairy Reset,FPF-1001,Prospecting,2027-03-15,42000,New Store Setup,180,
+Lakeside Cooperative Restock 2027,FPF-1002,Qualification,2027-04-01,68000,Restock Agreement,240,
+Pinecrest Family Foods Holiday Program,FPF-1003,Needs Analysis,2027-05-20,28500,Seasonal Program,95,
+Blue Heron Fresh Mart New Store Setup,FPF-1005,Value Proposition,2027-06-10,54000,New Store Setup,160,
+Willow Creek Grocery Summer Produce,FPF-1011,Proposal/Price Quote,2027-07-08,47500,Seasonal Program,150,2027-07-22
+Sunfield Retail Grocers Restock,FPF-1013,Negotiation/Review,2027-08-12,72000,Restock Agreement,210,2027-08-26
+Red Oak Neighborhood Market Setup,FPF-1004,Closed Won,2027-02-18,31000,New Store Setup,80,2027-03-04
+Maple Street Market Restock Agreement,FPF-1007,Qualification,2027-04-22,36000,Restock Agreement,120,

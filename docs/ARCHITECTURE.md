@@ -89,6 +89,8 @@ Validation rule `Require_Region_For_Active_Distributor` requires a region when a
 
 Opportunity tracks a sales program with a retail account. Custom fields capture program type, estimated weekly volume, and target shelf date. Validation rule `Require_Target_Shelf_Date_At_Proposal` requires Target Shelf Date when Stage is Proposal/Price Quote, Negotiation/Review, or Closed Won.
 
+Sales process `FreshPath_Distribution_Program` uses the standard stages Prospecting, Qualification, Needs Analysis, Value Proposition, Proposal/Price Quote, Negotiation/Review, Closed Won, and Closed Lost. Record type `Distribution_Program` binds that sales process and exposes Program Type values New Store Setup, Seasonal Program, and Restock Agreement. Path `FreshPath_Distribution_Program_Path` shows key fields and Guidance for Success on the open and Closed Won stages. Lightning record page `FreshPath_Opportunity_Record_Page` places the Path under the highlights panel.
+
 ### Retail Store Visit
 
 `Retail_Store_Visit__c` is a child of Account through a master-detail relationship. Sharing is controlled by the parent Account. Each visit stores the visit date, status, display compliance score, and notes.
