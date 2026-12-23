@@ -20,10 +20,12 @@ Verified deployment summary from the live Developer Edition org (`freshpath-dev`
 
 - 34/34 starter metadata components deployed via Salesforce CLI (`@salesforce/cli`, API v61.0)
 - v0.3.0 deploy completed cleanly: **108/108 components** (Deploy ID `0Afg800000RPCBJCA5`)
+- v0.4.0 deploy completed cleanly: **116/116 components** (Deploy ID `0Afg800000RW1xWCAT`)
 - `Distribution_CRM_Admin` permission set assigned
 - 15/15 fictional `FreshPath Foods` retail Accounts upserted via Bulk API 2.0 (`External_Id__c`)
 - 15/15 `Retail_Store_Visit__c` records upserted via Bulk API 2.0 (`External_Id__c`)
 - 10/10 Product Lines and 26/26 Store Product Assortments imported
+- 8/8 fictional Opportunities imported with Record Type `Distribution_Program` (`012g8000006bc4TAAQ`, jobId `750g800000ZrU0dAAF`)
 - 4 high-priority Follow-Up Tasks (`"Follow up on retail store visit"`) automatically created by the active Record-Triggered Flow `Retail_Store_Visit_Follow_Up_Task` for the 4 visits marked `Follow-Up Needed` (Pinecrest Family Foods, Copper Kettle Grocers, Cedar Hollow Market, Eastgate Corner Market)
 - All 6 Flows, Account roll-up summary fields, and the 3-tier role hierarchy verified live
 
@@ -72,6 +74,14 @@ These captures are from the verified Developer Edition org. Each one maps to a S
 ![Setup Permission Set Groups showing FreshPath_Field_Operations_PSG](docs/screenshots/10-security-permission-set-groups.png)
 
 *10 — Security administration. Setup Permission Set Groups shows `FreshPath_Field_Operations_PSG`, which groups FreshPath field operations access.*
+
+![Opportunity Willow Creek Grocery Summer Produce at Proposal/Price Quote with Path and Guidance for Success](docs/screenshots/11-opportunity-path-sales-process.png)
+
+*11 — Path and sales process. Opportunity `Willow Creek Grocery Summer Produce` is at `Proposal/Price Quote`, with the custom highlights panel (`Program Type`, `Target Shelf Date`, `$47,500.00`), Path stages with completed checkmarks, and Guidance for Success.*
+
+![FreshPath Distribution Pipeline list view with 8 fictional Opportunities](docs/screenshots/12-opportunity-distribution-pipeline-list.png)
+
+*12 — Opportunity pipeline list view. `FreshPath Distribution Pipeline` shows 8 fictional Opportunities spanning `Prospecting` through `Negotiation/Review`.*
 
 ## Data model
 
@@ -262,7 +272,7 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 
 ## Screenshots
 
-The full live-org gallery (`01` through `10`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
+The full live-org gallery (`01` through `12`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
 
 ## License and data note
 

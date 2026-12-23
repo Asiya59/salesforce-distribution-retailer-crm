@@ -19,6 +19,8 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Granted `Opportunity.Distribution_Program` record type visibility on `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only`
 - Set the Opportunity View override to `FreshPath_Opportunity_Record_Page` for Large form factor
 - Updated README, skills matrix, architecture notes, sample data notes, and the build plan for the v0.4.0 Path and sales process release
+- Documented the verified v0.4.0 live deploy (**116/116 components**, Deploy ID `0Afg800000RW1xWCAT`) and 8/8 imported Opportunities (jobId `750g800000ZrU0dAAF`)
+- Added live Developer Edition screenshots `11` and `12` for the Opportunity Path and `FreshPath Distribution Pipeline` list view
 
 ## [0.3.0] - 2026-12-23
 
