@@ -17,13 +17,6 @@
         <field>Opportunity.Program_Type__c</field>
     </columns>
     <description>Open FreshPath Foods opportunities grouped by stage.</description>
-    <filter>
-        <criteriaItems>
-            <column>OPEN</column>
-            <operator>equals</operator>
-            <value>True</value>
-        </criteriaItems>
-    </filter>
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
@@ -31,6 +24,10 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Open Opportunities by Stage</name>
+    <params>
+        <name>open</name>
+        <value>open</value>
+    </params>
     <reportType>Opportunity</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>

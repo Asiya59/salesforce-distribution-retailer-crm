@@ -19,7 +19,7 @@ All records in this folder are fictional. They were created for Data Loader prac
 
 `sample_order_requests.csv` uses the Product Order Request field API names `Product_Category__c`, `Requested_Quantity__c`, `Requested_Delivery_Date__c`, `Request_Status__c`, and `Notes__c`. Submitted and Approved rows include a Requested Delivery Date so they pass `Require_Delivery_Date_When_Submitted`. Draft rows can leave that date blank. Every sample order request has a Requested Quantity greater than 0 so the rows also pass `Require_Positive_Quantity`.
 
-`product_lines.csv` uses Category values Dairy & Cheese, Fresh Produce, Deli & Prepared, Beverages, Bakery, and Plant-Based. `store_product_assortments.csv` keeps Active rows at Wholesale Unit Price greater than 0 and Shelf Facings of at least 1 so they pass `Active_Assortment_Requires_Price_And_Facings`.
+`product_lines.csv` uses Category values Dairy & Cheese, Fresh Produce, Deli & Prepared, Beverages, Bakery, and Plant-Based. `store_product_assortments.csv` keeps Active rows at Wholesale Unit Price greater than 0 and Shelf Facings of at least 1 so they pass `Active_Assortment_Price_Facings`.
 
 ## Import order
 

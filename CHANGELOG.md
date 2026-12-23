@@ -10,7 +10,7 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Many-to-many junction `Store_Product_Assortment__c` between Account and Product Line, including Monthly Est Revenue formula, tab, layout, compact layout, and list views
 - Account roll-up summaries `Total_Store_Visits__c`, `Last_Store_Visit_Date__c`, and `Active_Assorted_Products__c`, plus formula `Visit_Engagement_Status__c`
 - Product Order Request formula `Days_Until_Delivery__c`
-- Validation rules `Require_Notes_For_Shelf_Issue`, `Require_Positive_Quantity`, and `Active_Assortment_Requires_Price_And_Facings`
+- Validation rules `Require_Notes_For_Shelf_Issue`, `Require_Positive_Quantity`, and `Active_Assortment_Price_Facings`
 - Record-triggered Flows `Product_Order_Request_Status_Automation` and `Opportunity_Closed_Won_Onboarding_Task`
 - Scheduled Flow `Weekly_Overdue_Store_Visit_Reminder` and Screen Flow `Create_Product_Order_Request`
 - Role hierarchy, sharing rules, permission sets `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only`, plus permission set group `FreshPath_Field_Operations_PSG`
@@ -24,6 +24,7 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 
 - Updated existing permission sets `Distribution_CRM_Admin` and `Field_Sales_Rep_Access` for the new objects, fields, and tabs
 - Updated README, architecture notes, sample data notes, and the build plan for the v0.3.0 Admin release
+- Fixed Metadata API v61.0 deploy errors for role description length, validation rule fullName length, duplicate rule securityOption placement, report column/date/filter values, assortment report type, and dashboard chartAxisRange
 
 ## [0.2.0] - 2026-12-22
 

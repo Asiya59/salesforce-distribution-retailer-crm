@@ -27,9 +27,9 @@ Required fields and master-detail relationship fields are omitted from field per
 ## Role hierarchy
 
 ```
-FreshPath VP Field Sales
-└── FreshPath Regional Sales Manager
-    └── FreshPath Field Sales Rep
+VP of Field Sales
+└── Regional Sales Manager
+    └── Field Sales Rep
 ```
 
 | Role API name | Parent role | File |

@@ -149,7 +149,7 @@ Public folder `FreshPath_Field_Reports`:
 - `Store_Visits_by_Account` — `AccountCustomEntity$Retail_Store_Visit__c`
 - `Product_Order_Requests_by_Status` — `CustomEntity$Product_Order_Request__c`
 - `Open_Opportunities_by_Stage` — `Opportunity`
-- `Retailer_Product_Assortment` — `AccountCustomEntity$Store_Product_Assortment__c`
+- `Retailer_Product_Assortment` — `CustomEntity$Store_Product_Assortment__c`
 
 Dashboard `FreshPath_Field_Snapshot` lives in `FreshPath_Dashboards` and uses `dashboardType` `LoggedInUser`.
 

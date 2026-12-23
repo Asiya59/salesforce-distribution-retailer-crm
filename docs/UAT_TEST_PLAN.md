@@ -26,7 +26,7 @@ Starter UAT cases from earlier releases remain in [`UAT_TEST_CASES.md`](UAT_TEST
 | UAT-56 | Score 85 without notes can save | Enter Display Compliance Score 85, Visit Status Completed, and blank Notes. | Visit saves. | |
 | UAT-57 | Zero quantity is blocked | Create a Product Order Request with Requested Quantity 0. | Save fails because of `Require_Positive_Quantity`. | |
 | UAT-58 | Submitted quantity must be positive | Set Request Status to Submitted, Requested Delivery Date filled, Requested Quantity 0. | Save fails. | |
-| UAT-59 | Active assortment needs price and facings | Create an active Store Product Assortment with Wholesale Unit Price 0 or Shelf Facings 0. | Save fails because of `Active_Assortment_Requires_Price_And_Facings`. | |
+| UAT-59 | Active assortment needs price and facings | Create an active Store Product Assortment with Wholesale Unit Price 0 or Shelf Facings 0. | Save fails because of `Active_Assortment_Price_Facings`. | |
 | UAT-60 | Active assortment with price and facings saves | Enter Wholesale Unit Price 3.45 and Shelf Facings 2 on an active row. | Record saves. Monthly Est Revenue calculates as Weekly Units Estimate × Wholesale Unit Price × 4. | |
 
 ## 3. Roll-up summary and formula fields

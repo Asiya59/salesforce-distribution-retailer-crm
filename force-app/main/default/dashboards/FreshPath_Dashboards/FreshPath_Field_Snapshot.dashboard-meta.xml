@@ -11,6 +11,7 @@
             <columnIndex>0</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
                 <componentType>Bar</componentType>
                 <displayUnits>Auto</displayUnits>
                 <groupingColumn>ACCOUNT.NAME</groupingColumn>
@@ -27,6 +28,7 @@
             <columnIndex>6</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
                 <componentType>Donut</componentType>
                 <displayUnits>Auto</displayUnits>
                 <groupingColumn>Product_Order_Request__c.Request_Status__c</groupingColumn>
@@ -43,6 +45,7 @@
             <columnIndex>0</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
                 <componentType>Bar</componentType>
                 <displayUnits>Auto</displayUnits>
                 <groupingColumn>STAGE_NAME</groupingColumn>
@@ -59,9 +62,10 @@
             <columnIndex>6</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
                 <componentType>Bar</componentType>
                 <displayUnits>Auto</displayUnits>
-                <groupingColumn>ACCOUNT.NAME</groupingColumn>
+                <groupingColumn>Store_Product_Assortment__c.Account__c</groupingColumn>
                 <header>Retailer Product Assortment</header>
                 <report>FreshPath_Field_Reports/Retailer_Product_Assortment</report>
                 <showValues>true</showValues>

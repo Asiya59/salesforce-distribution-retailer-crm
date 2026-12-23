@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Active_Assortment_Requires_Price_And_Facings</fullName>
+    <fullName>Active_Assortment_Price_Facings</fullName>
     <active>true</active>
     <description>Active assortment rows need a wholesale unit price greater than 0 and at least one shelf facing.</description>
     <errorConditionFormula>AND(Active__c, OR(ISBLANK(Wholesale_Unit_Price__c), Wholesale_Unit_Price__c &lt;= 0, ISBLANK(Shelf_Facings__c), Shelf_Facings__c &lt; 1))</errorConditionFormula>

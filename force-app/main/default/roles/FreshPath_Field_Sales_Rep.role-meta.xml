@@ -2,9 +2,9 @@
 <Role xmlns="http://soap.sforce.com/2006/04/metadata">
     <caseAccessLevel>Edit</caseAccessLevel>
     <contactAccessLevel>Edit</contactAccessLevel>
-    <description>Field sales rep role under the FreshPath Regional Sales Manager role.</description>
+    <description>Field Sales Rep</description>
     <mayForecastManagerShare>false</mayForecastManagerShare>
-    <name>FreshPath Field Sales Rep</name>
+    <name>Field Sales Rep</name>
     <opportunityAccessLevel>Edit</opportunityAccessLevel>
     <parentRole>FreshPath_Regional_Sales_Manager</parentRole>
 </Role>

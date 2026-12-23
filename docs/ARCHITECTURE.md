@@ -107,7 +107,7 @@ Validation rule `Require_Delivery_Date_When_Submitted` requires `Requested_Deliv
 
 ### Store Product Assortment
 
-`Store_Product_Assortment__c` is the many-to-many junction between Account and Product Line. Both relationships are master-detail. Sharing is Controlled by Parent. Formula field `Monthly_Est_Revenue__c` equals Weekly Units Estimate × Wholesale Unit Price × 4. Validation rule `Active_Assortment_Requires_Price_And_Facings` requires a positive price and at least one facing when the row is active.
+`Store_Product_Assortment__c` is the many-to-many junction between Account and Product Line. Both relationships are master-detail. Sharing is Controlled by Parent. Formula field `Monthly_Est_Revenue__c` equals Weekly Units Estimate × Wholesale Unit Price × 4. Validation rule `Active_Assortment_Price_Facings` requires a positive price and at least one facing when the row is active.
 
 Account roll-up summaries count visits, store the latest `Visit_Date__c`, and count active assortment rows. Formula field `Visit_Engagement_Status__c` labels accounts as Needs First Visit, Active (<30d), or Follow-Up Due.
 

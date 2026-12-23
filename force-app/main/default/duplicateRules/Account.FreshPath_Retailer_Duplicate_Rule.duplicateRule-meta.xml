@@ -19,7 +19,6 @@
             </mappingFields>
             <outputObject>Account</outputObject>
         </objectMapping>
-        <securityOption>BypassSharingRules</securityOption>
     </duplicateRuleMatchRules>
     <isActive>true</isActive>
     <masterLabel>FreshPath Retailer Duplicate Rule</masterLabel>
@@ -27,6 +26,6 @@
     <operationsOnInsert>Report</operationsOnInsert>
     <operationsOnUpdate>Alert</operationsOnUpdate>
     <operationsOnUpdate>Report</operationsOnUpdate>
-    <securityOption>BypassSharingRules</securityOption>
+    <securityOption>EnforceSharingRules</securityOption>
     <sortOrder>2</sortOrder>
 </DuplicateRule>
