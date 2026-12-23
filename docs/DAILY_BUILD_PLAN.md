@@ -1,19 +1,21 @@
-# 14-day build plan
+# Build plan
 
-This plan is for a free Salesforce Developer Edition org. Each day is a small Admin change. After the change works, retrieve it with Salesforce CLI and commit it to GitHub.
+This plan started as a 14-day Developer Edition checklist. v0.3.0 completed the remaining Admin milestones in one portfolio release instead of waiting one day at a time. After each org change, retrieve metadata and commit it.
 
-Suggested retrieve command after each day:
+Suggested retrieve command:
 
 ```bash
 sf project retrieve start --source-dir force-app --target-org freshpath-dev
-git add force-app docs
-git commit -m "Day N: short description of the change"
+git add force-app docs data README.md CHANGELOG.md
+git commit -m "Short description of the change"
 git push
 ```
 
-Keep screenshots in `docs/screenshots/` and add a line to `CHANGELOG.md` when a day is finished.
+Keep screenshots in `docs/screenshots/` and add a line to `CHANGELOG.md` when a milestone is finished.
 
 ## Day 1 — Deploy starter metadata and load sample data
+
+Status: **Completed** in v0.1.0 / v0.1.1
 
 - Authorize the Developer Edition org.
 - Deploy `force-app`.
@@ -24,79 +26,90 @@ Keep screenshots in `docs/screenshots/` and add a line to `CHANGELOG.md` when a 
 
 ## Day 2 — Opportunity stage validation
 
-- Add a validation rule on Opportunity that requires Target Shelf Date when Stage is Proposal/Price Quote or later.
-- Test a blocked save and a successful save.
-- Retrieve and commit the new validation rule.
+Status: **Completed** in v0.2.0
+
+- Validation rule `Require_Target_Shelf_Date_At_Proposal`.
 
 ## Day 3 — Screen Flow for logging store visits
 
-- Build a Screen Flow that lets a Field Sales user pick an Account, enter visit date, status, score, and notes, then create a Retail Store Visit.
-- Add the flow to the Retail Store Visit tab or a Lightning record page.
-- Retrieve and commit the flow.
+Status: **Completed** in v0.2.0
+
+- Screen Flow `Log_Retail_Store_Visit`.
 
 ## Day 4 — Reports and executive dashboard
 
-- Create reports for Accounts by region and tier, visits by status, and open follow-up Tasks.
-- Build a dashboard named FreshPath Field Snapshot.
-- Retrieve the reports, report types if needed, and dashboard.
+Status: **Completed** in v0.3.0
+
+- Public report folder `FreshPath_Field_Reports` with Store Visits by Account, Product Order Requests by Status, Open Opportunities by Stage, and Retailer Product Assortment.
+- Dashboard folder `FreshPath_Dashboards` and `FreshPath_Field_Snapshot` using `LoggedInUser`.
 
 ## Day 5 — Role hierarchy and sharing
 
-- Create roles for Sales Director, Southeast Manager, and Field Sales Rep.
-- Set Account organization-wide default to Private if it is not already.
-- Add a sharing rule that gives regional managers read access to Accounts in their region.
-- Document the sharing model in `docs/ARCHITECTURE.md`.
+Status: **Completed** in v0.3.0
+
+- Roles `FreshPath_VP_Field_Sales`, `FreshPath_Regional_Sales_Manager`, and `FreshPath_Field_Sales_Rep`.
+- Account sharing rules for Southeast managers and Gold accounts.
+- Security model documented in `docs/SECURITY_MODEL.md`.
 
 ## Day 6 — Account Lightning record page
 
-- Create a Lightning record page for Account with the distributor fields, related visits, and related order requests.
-- Activate the page for the Sales app.
-- Retrieve the FlexiPage metadata.
+Status: **Completed** in v0.3.0
+
+- `FreshPath_Retailer_Account_Page` with highlights, details, related lists, and activity timeline.
+- Org default View override for Large form factor.
 
 ## Day 7 — Product Order Request layout and validation
 
-- Build a clean page layout for Product Order Request.
-- Add a validation rule that requires Requested Delivery Date when status is Submitted or Approved.
-- Retrieve the layout and validation rule.
+Status: **Completed** in v0.2.0 / v0.3.0
+
+- Delivery date validation from v0.2.0.
+- Product Order Request page layout, compact layout, list views, positive quantity validation, and `Days_Until_Delivery__c` in v0.3.0.
 
 ## Day 8 — Duplicate management
 
-- Create a matching rule and duplicate rule for Account Name plus Billing City.
-- Test with a duplicate of a sample fictional account.
-- Retrieve the duplicate and matching rules.
+Status: **Completed** in v0.3.0
+
+- Matching rule `Account.FreshPath_Retailer_Matching_Rule` on Name and Billing City.
+- Duplicate rule `Account.FreshPath_Retailer_Duplicate_Rule` with Allow, Alert, and Report.
 
 ## Day 9 — Email alert or Task reminder
 
-- Add a simple reminder process for follow-up Tasks due today. A scheduled flow is a good fit.
-- Test with one Task due today.
-- Retrieve the flow.
+Status: **Completed** in v0.3.0
+
+- Scheduled Flow `Weekly_Overdue_Store_Visit_Reminder` runs Mondays and creates a Weekly Store Visit Check-In Task for Accounts with no visits.
 
 ## Day 10 — List views and compact layouts
 
-- Add Account list views for Gold accounts and each distribution region.
-- Create a compact layout for Retail Store Visit that shows Account, Visit Date, and Visit Status.
-- Retrieve the list views and compact layout.
+Status: **Completed** in v0.3.0
+
+- Compact layouts and list views for Product Line, Store Product Assortment, Retail Store Visit, and Product Order Request.
 
 ## Day 11 — Path and sales process
 
+Status: **Open**
+
 - Create an Opportunity sales process for distribution programs.
 - Add a Path on Opportunity using the standard stages.
-- Retrieve the Path Assistant and sales process metadata if available in the org.
+- Retrieve Path Assistant metadata if available in the org.
 
 ## Day 12 — Data quality cleanup
 
-- Add a report for Accounts missing Distribution Region or External Id.
-- Fix any sample records that fail the new checks.
-- Save the report in a FreshPath Admin folder.
+Status: **Completed** in v0.3.0 for duplicate management and validation. Optional extra report remains available as a follow-up.
+
+- Duplicate rule covers retailer name and city collisions.
+- Validation rules cover visit notes, order quantity, and active assortment price and facings.
 
 ## Day 13 — UAT pass and defect log
 
-- Run every case in `docs/UAT_TEST_CASES.md`.
-- Log any defects in a short markdown file under `docs/`.
-- Fix the defects, retest, and commit the results.
+Status: **Ready to run**
+
+- Run every case in `docs/UAT_TEST_CASES.md` and `docs/UAT_TEST_PLAN.md`.
+- Log defects under `docs/` if the live org deploy finds any.
 
 ## Day 14 — Release notes and portfolio polish
 
-- Update `README.md` with screenshots from the org.
-- Update `CHANGELOG.md` with the two-week changes.
-- Confirm a recruiter can follow the README, deploy steps, and UAT notes without extra explanation.
+Status: **Completed** in v0.3.0
+
+- Recruiter-ready `README.md` with data model, skills matrix, Flows, security, reports, UAT, and screenshots.
+- `CHANGELOG.md` version 0.3.0.
+- Skills matrix in `docs/ADMIN_SKILLS_MATRIX.md`.

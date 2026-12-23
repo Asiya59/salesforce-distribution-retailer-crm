@@ -1,0 +1,11 @@
+External_Id__c,Name,Category__c,Wholesale_Base_Price__c,Active__c,Cold_Chain_Required__c
+FPF-PL-3001,FreshPath Whole Milk,Dairy & Cheese,3.45,true,true
+FPF-PL-3002,FreshPath Sharp Cheddar,Dairy & Cheese,4.80,true,true
+FPF-PL-3003,FreshPath Greek Yogurt,Dairy & Cheese,2.95,true,true
+FPF-PL-3004,FreshPath Spring Mix,Fresh Produce,3.20,true,true
+FPF-PL-3005,FreshPath Honeycrisp Apples,Fresh Produce,2.75,true,true
+FPF-PL-3006,FreshPath Rotisserie Chicken,Deli & Prepared,6.50,true,true
+FPF-PL-3007,FreshPath Cold Brew Coffee,Beverages,3.10,true,true
+FPF-PL-3008,FreshPath Sourdough Loaf,Bakery,2.40,true,false
+FPF-PL-3009,FreshPath Oat Milk,Plant-Based,3.65,true,true
+FPF-PL-3010,FreshPath Sparkling Water,Beverages,1.85,true,false

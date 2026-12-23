@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Groups FreshPath field operations access. Includes FreshPath Field Rep so managers can assign one package instead of individual permission sets.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>FreshPath Field Operations PSG</label>
+    <permissionSets>FreshPath_Field_Rep</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

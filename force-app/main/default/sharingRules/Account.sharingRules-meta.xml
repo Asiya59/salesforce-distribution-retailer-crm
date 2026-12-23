@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Share_Southeast_Accounts_With_Managers</fullName>
+        <accessLevel>Edit</accessLevel>
+        <accountSettings>
+            <caseAccessLevel>None</caseAccessLevel>
+            <contactAccessLevel>Edit</contactAccessLevel>
+            <opportunityAccessLevel>Edit</opportunityAccessLevel>
+        </accountSettings>
+        <description>Gives regional managers edit access to Southeast FreshPath retailer Accounts.</description>
+        <label>Share Southeast Accounts With Managers</label>
+        <sharedTo>
+            <role>FreshPath_Regional_Sales_Manager</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>Distribution_Region__c</field>
+            <operation>equals</operation>
+            <value>Southeast</value>
+        </criteriaItems>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Share_Gold_Accounts_With_VP</fullName>
+        <accessLevel>Read</accessLevel>
+        <accountSettings>
+            <caseAccessLevel>None</caseAccessLevel>
+            <contactAccessLevel>Read</contactAccessLevel>
+            <opportunityAccessLevel>Read</opportunityAccessLevel>
+        </accountSettings>
+        <description>Gives the VP of Field Sales read access to Gold FreshPath retailer Accounts.</description>
+        <label>Share Gold Accounts With VP</label>
+        <sharedTo>
+            <role>FreshPath_VP_Field_Sales</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>Distributor_Tier__c</field>
+            <operation>equals</operation>
+            <value>Gold</value>
+        </criteriaItems>
+    </sharingCriteriaRules>
+</SharingRules>

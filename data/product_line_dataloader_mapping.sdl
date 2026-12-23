@@ -1,0 +1,8 @@
+# FreshPath Foods sample Product Line insert mapping
+# Left side = CSV column, right side = Salesforce field API name
+External_Id__c=External_Id__c
+Name=Name
+Category__c=Category__c
+Wholesale_Base_Price__c=Wholesale_Base_Price__c
+Active__c=Active__c
+Cold_Chain_Required__c=Cold_Chain_Required__c

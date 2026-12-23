@@ -1,0 +1,86 @@
+# Security model
+
+FreshPath Foods is a fictional regional food distributor. This document describes how the Salesforce Admin portfolio grants access without cloning profiles and without hardcoding usernames.
+
+## Profiles vs permission sets vs permission set groups
+
+| Layer | What it controls in this project | Files |
+| --- | --- | --- |
+| Profile | Login, license, and baseline app access. Profiles are org-specific and are excluded by `.forceignore`. | Not stored in this repo |
+| Permission set | FreshPath object, field, tab, and app access added on top of the profile | `force-app/main/default/permissionsets/` |
+| Permission set group | One assignment package for field operations | `permissionsetgroups/FreshPath_Field_Operations_PSG.permissionsetgroup-meta.xml` |
+
+Least privilege stays easier to review when profile clones are avoided. A recruiter or hiring manager can read the permission set XML and see exactly which fields a field rep can edit.
+
+### Permission sets
+
+| Permission set | Intended user | Access pattern |
+| --- | --- | --- |
+| `Distribution_CRM_Admin` | Salesforce Admin | Create, read, edit, delete, view all, and modify all on CRM objects. Can edit credit limit and distributor tier. |
+| `FreshPath_Operations_Admin` | Operations admin | Same administration pattern as Distribution CRM Admin, including Product Line and Store Product Assortment. |
+| `Field_Sales_Rep_Access` | Field sales | Create, read, and edit. Cannot delete. Credit Limit, Distributor Tier, and External Id stay read-only. |
+| `FreshPath_Field_Rep` | Field sales | Same least-privilege pattern as Field Sales Rep Access, including the v0.3.0 objects. Included in the permission set group. |
+| `FreshPath_Executive_Read_Only` | Executives and reviewers | Read-only across FreshPath objects, fields, and tabs. View All on CRM objects so leadership can review pipeline and visits. |
+
+Required fields and master-detail relationship fields are omitted from field permissions because Salesforce does not allow field-level security on those fields. Roll-up summary and formula fields are readable and not editable.
+
+## Role hierarchy
+
+```
+VP of Field Sales
+└── Regional Sales Manager
+    └── Field Sales Rep
+```
+
+| Role API name | Parent role | File |
+| --- | --- | --- |
+| `FreshPath_VP_Field_Sales` | none | `roles/FreshPath_VP_Field_Sales.role-meta.xml` |
+| `FreshPath_Regional_Sales_Manager` | `FreshPath_VP_Field_Sales` | `roles/FreshPath_Regional_Sales_Manager.role-meta.xml` |
+| `FreshPath_Field_Sales_Rep` | `FreshPath_Regional_Sales_Manager` | `roles/FreshPath_Field_Sales_Rep.role-meta.xml` |
+
+Users higher in the hierarchy inherit access to records owned by users below them when Grant Access Using Hierarchies is enabled.
+
+## Organization-wide defaults and sharing
+
+| Object | Internal OWD | External OWD | Why |
+| --- | --- | --- | --- |
+| Account | Org default (typically Public Read/Write in Developer Edition) | Org default | Standard Sales Cloud account |
+| Opportunity | Controlled by parent Account or org default | Org default | Follows Account ownership |
+| `Retail_Store_Visit__c` | Controlled by Parent | Controlled by Parent | Master-detail to Account |
+| `Product_Order_Request__c` | Public Read/Write | Private | Lookup to Account so requests can be tracked independently |
+| `Product_Line__c` | Public Read/Write | Private | Catalog data used by many stores |
+| `Store_Product_Assortment__c` | Controlled by Parent | Controlled by Parent | Junction with master-detail to Account and Product Line |
+
+### Sharing rules
+
+| Rule | Criteria | Shared to | Access |
+| --- | --- | --- | --- |
+| Share Southeast Accounts With Managers | `Distribution_Region__c` equals Southeast | Role `FreshPath_Regional_Sales_Manager` | Edit Account, Contact, and Opportunity |
+| Share Gold Accounts With VP | `Distributor_Tier__c` equals Gold | Role `FreshPath_VP_Field_Sales` | Read Account, Contact, and Opportunity |
+
+Sharing rule metadata lives in `sharingRules/Account.sharingRules-meta.xml`. No usernames are used.
+
+## Field-level security governance
+
+- Field reps can view Credit Limit and Distributor Tier and cannot edit them.
+- External Id stays read-only for field reps so Data Loader keys are not changed in the field.
+- Executives receive read-only field access.
+- Admins can edit every FreshPath custom field that supports field-level security.
+- Formula fields `Visit_Engagement_Status__c`, `Days_Until_Delivery__c`, and `Monthly_Est_Revenue__c` are never editable.
+- Roll-up fields `Total_Store_Visits__c`, `Last_Store_Visit_Date__c`, and `Active_Assorted_Products__c` are never editable.
+
+## Approval, duplicates, and dashboards
+
+- Approval process `Product_Order_Request__c.Large_Order_Request_Approval` uses an ad-hoc approver. The submitter picks the reviewer, so no username is stored in metadata.
+- Duplicate rule `Account.FreshPath_Retailer_Duplicate_Rule` allows save with alert and report.
+- Dashboard `FreshPath_Field_Snapshot` uses `LoggedInUser` so each viewer sees data through their own sharing.
+
+## Assignment after deploy
+
+```bash
+sf org assign permset --name Distribution_CRM_Admin --target-org freshpath-dev
+sf org assign permset --name FreshPath_Operations_Admin --target-org freshpath-dev
+sf org assign permsetgroup --name FreshPath_Field_Operations_PSG --target-org freshpath-dev
+```
+
+Assign roles in Setup after the role metadata deploys. Keep every test user and screenshot free of real employer or customer data.

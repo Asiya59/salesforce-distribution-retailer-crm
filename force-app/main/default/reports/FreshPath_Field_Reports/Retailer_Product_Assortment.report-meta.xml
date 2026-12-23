@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Store_Product_Assortment__c$Name</field>
+    </columns>
+    <columns>
+        <field>Store_Product_Assortment__c$Product_Line__c</field>
+    </columns>
+    <columns>
+        <field>Store_Product_Assortment__c$Shelf_Placement__c</field>
+    </columns>
+    <columns>
+        <field>Store_Product_Assortment__c$Shelf_Facings__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Store_Product_Assortment__c$Monthly_Est_Revenue__c</field>
+    </columns>
+    <description>Store product assortment rows for FreshPath Foods retailers.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Store_Product_Assortment__c$Account__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Retailer Product Assortment</name>
+    <reportType>Retailer_Product_Assortments__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Store_Product_Assortment__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

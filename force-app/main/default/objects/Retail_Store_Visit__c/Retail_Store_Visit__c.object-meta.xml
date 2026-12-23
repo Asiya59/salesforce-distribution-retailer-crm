@@ -21,7 +21,7 @@
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>ControlledByParent</externalSharingModel>
     <visibility>Public</visibility>
-    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayoutAssignment>Retail_Store_Visit_Compact</compactLayoutAssignment>
     <searchLayouts>
         <customTabListAdditionalFields>Account__c</customTabListAdditionalFields>
         <customTabListAdditionalFields>Visit_Date__c</customTabListAdditionalFields>

@@ -21,7 +21,7 @@
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>Private</externalSharingModel>
     <visibility>Public</visibility>
-    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayoutAssignment>Product_Order_Request_Compact</compactLayoutAssignment>
     <searchLayouts>
         <customTabListAdditionalFields>Account__c</customTabListAdditionalFields>
         <customTabListAdditionalFields>Request_Status__c</customTabListAdditionalFields>

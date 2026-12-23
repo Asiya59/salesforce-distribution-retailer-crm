@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shelf_Placement__c</fullName>
+    <description>Where the product line sits in the store.</description>
+    <label>Shelf Placement</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Eye Level</fullName>
+                <default>false</default>
+                <label>Eye Level</label>
+            </value>
+            <value>
+                <fullName>Endcap</fullName>
+                <default>false</default>
+                <label>Endcap</label>
+            </value>
+            <value>
+                <fullName>Grab-and-Go Cooler</fullName>
+                <default>false</default>
+                <label>Grab-and-Go Cooler</label>
+            </value>
+            <value>
+                <fullName>Standard Shelf</fullName>
+                <default>true</default>
+                <label>Standard Shelf</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
