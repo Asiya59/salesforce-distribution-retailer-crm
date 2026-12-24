@@ -26,6 +26,8 @@ Required fields and master-detail relationship fields are omitted from field per
 
 Each FreshPath permission set grants `recordTypeVisibilities` for `Opportunity.Distribution_Program`. Permission sets can make the record type visible. Default record type assignment remains a profile setting and is not stored in this repository.
 
+Each FreshPath permission set also grants `customMetadataTypeAccesses` for `Retailer_Tier_SLA__mdt`. That access lets assigned users read the Gold, Silver, and Bronze SLA records used by `Order_Request_Tier_SLA_Escalation`.
+
 ## Role hierarchy
 
 ```
