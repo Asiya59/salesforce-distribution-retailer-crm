@@ -16,6 +16,9 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 
 - Granted `customMetadataTypeAccesses` for `Retailer_Tier_SLA__mdt` on `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only`
 - Updated README, skills matrix, architecture notes, security model, and the build plan for the v0.5.0 Custom Metadata Type and tier-driven SLA release
+- Documented the verified v0.5.0 live deploy (**128/128 components**, Deploy ID `0Afg800000RiW6HCAV`), Active Flow `Order_Request_Tier_SLA_Escalation`, and Custom Metadata Type `Retailer_Tier_SLA__mdt` (`01Ig8000007G5nh`)
+- Recorded live UAT: Bronze Submitted 120 units created a High Task due in 7 days; Gold Submitted 120 units created no escalation Task; Gold Submitted 300 units created a High Task due in 2 days
+- Added live Developer Edition screenshots `13`, `13b`, and `14` for the Retailer Tier SLA records, Gold Tier detail, and `Order Request Tier SLA Escalation` Flow Builder canvas
 
 ## [0.4.0] - 2026-12-23
 

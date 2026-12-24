@@ -21,6 +21,10 @@ Verified deployment summary from the live Developer Edition org (`freshpath-dev`
 - 34/34 starter metadata components deployed via Salesforce CLI (`@salesforce/cli`, API v61.0)
 - v0.3.0 deploy completed cleanly: **108/108 components** (Deploy ID `0Afg800000RPCBJCA5`)
 - v0.4.0 deploy completed cleanly: **116/116 components** (Deploy ID `0Afg800000RW1xWCAT`)
+- v0.5.0 deploy completed cleanly: **128/128 components** (Deploy ID `0Afg800000RiW6HCAV`)
+- Custom Metadata Type `Retailer_Tier_SLA__mdt` (`01Ig8000007G5nh`) deployed with Gold, Silver, and Bronze records
+- Flow `Order_Request_Tier_SLA_Escalation` Active
+- Live UAT: Bronze Submitted 120 units created a High Task due in 7 days; Gold Submitted 120 units created no escalation Task; Gold Submitted 300 units created a High Task due in 2 days
 - `Distribution_CRM_Admin` permission set assigned
 - 15/15 fictional `FreshPath Foods` retail Accounts upserted via Bulk API 2.0 (`External_Id__c`)
 - 15/15 `Retail_Store_Visit__c` records upserted via Bulk API 2.0 (`External_Id__c`)
@@ -28,8 +32,6 @@ Verified deployment summary from the live Developer Edition org (`freshpath-dev`
 - 8/8 fictional Opportunities imported with Record Type `Distribution_Program` (`012g8000006bc4TAAQ`, jobId `750g800000ZrU0dAAF`)
 - 4 high-priority Follow-Up Tasks (`"Follow up on retail store visit"`) automatically created by the active Record-Triggered Flow `Retail_Store_Visit_Follow_Up_Task` for the 4 visits marked `Follow-Up Needed` (Pinecrest Family Foods, Copper Kettle Grocers, Cedar Hollow Market, Eastgate Corner Market)
 - All 6 Flows, Account roll-up summary fields, and the 3-tier role hierarchy verified live
-
-v0.5.0 metadata is in this repository for Custom Metadata Type `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and Flow `Order_Request_Tier_SLA_Escalation`. Live deploy verification for v0.5.0 is the next local step against `freshpath-dev`.
 
 Salesforce Developer Edition orgs require org login, so the live records are not publicly viewable.
 
@@ -84,6 +86,18 @@ These captures are from the verified Developer Edition org. Each one maps to a S
 ![FreshPath Distribution Pipeline list view with 8 fictional Opportunities](docs/screenshots/12-opportunity-distribution-pipeline-list.png)
 
 *12 — Opportunity pipeline list view. `FreshPath Distribution Pipeline` shows 8 fictional Opportunities spanning `Prospecting` through `Negotiation/Review`.*
+
+![Setup Custom Metadata Types Retailer Tier SLAs list with Bronze, Gold, and Silver records](docs/screenshots/13-retailer-tier-sla-mdt-records.png)
+
+*13 — Custom Metadata Type records. Setup Custom Metadata Types `Retailer Tier SLAs` lists `Bronze Tier` (`Bronze_Tier`), `Gold Tier` (`Gold_Tier`), and `Silver Tier` (`Silver_Tier`).*
+
+![Gold Tier Retailer Tier SLA detail with visit cadence, follow-up days, threshold, and cold-chain priority](docs/screenshots/13b-retailer-tier-sla-gold-detail.png)
+
+*13b — Custom Metadata Type detail. `Gold Tier` shows Distributor Tier `Gold`, Max Days Between Visits `14`, Follow Up Task Days `2`, Large Order Threshold Qty `250`, Cold Chain Priority checked, Protected Component unchecked, and the SLA Summary text.*
+
+![Active Flow Builder canvas for Order Request Tier SLA Escalation](docs/screenshots/14-tier-sla-escalation-flow-builder.png)
+
+*14 — Metadata-driven Flow. Flow Builder shows `Order Request Tier SLA Escalation - V1` (`Order_Request_Tier_SLA_Escalation`, Active version `301g800001U6a2FAAR`) in Auto-Layout: `Get Account` → `Check Account Has Tier` → `Get Tier SLA` → `Check Exceeds Threshold` → `Create Tier SLA Escalation Task`.*
 
 ## Data model
 
@@ -287,7 +301,7 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 
 ## Screenshots
 
-The full live-org gallery (`01` through `12`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
+The full live-org gallery (`01` through `14`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
 
 ## License and data note
 

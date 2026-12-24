@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -16,6 +16,9 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `10-security-permission-set-groups.png` | Setup Permission Set Groups showing `FreshPath_Field_Operations_PSG` |
 | `11-opportunity-path-sales-process.png` | Opportunity `Willow Creek Grocery Summer Produce` at `Proposal/Price Quote` with highlights, Path checkmarks, and Guidance for Success |
 | `12-opportunity-distribution-pipeline-list.png` | `FreshPath Distribution Pipeline` list view with 8 fictional Opportunities from `Prospecting` through `Negotiation/Review` |
+| `13-retailer-tier-sla-mdt-records.png` | Setup Custom Metadata Types `Retailer Tier SLAs` list with `Bronze Tier` (`Bronze_Tier`), `Gold Tier` (`Gold_Tier`), and `Silver Tier` (`Silver_Tier`) |
+| `13b-retailer-tier-sla-gold-detail.png` | `Gold Tier` detail: Distributor Tier `Gold`, Max Days Between Visits `14`, Follow Up Task Days `2`, Large Order Threshold Qty `250`, Cold Chain Priority checked, Protected Component unchecked, and SLA Summary |
+| `14-tier-sla-escalation-flow-builder.png` | Active Flow Builder canvas for `Order Request Tier SLA Escalation - V1` (`Order_Request_Tier_SLA_Escalation`, version `301g800001U6a2FAAR`) |
 
 ## 01 — Retail Store Visits list
 
@@ -92,5 +95,23 @@ Proves Path Assistant and the Opportunity Lightning record page. `Willow Creek G
 ![FreshPath Distribution Pipeline list view with 8 fictional Opportunities](12-opportunity-distribution-pipeline-list.png)
 
 Proves the Opportunity list view and sample-data load. `FreshPath Distribution Pipeline` shows 8 fictional Opportunities spanning `Prospecting` through `Negotiation/Review`.
+
+## 13 — Retailer Tier SLA Custom Metadata records
+
+![Setup Custom Metadata Types Retailer Tier SLAs list with Bronze, Gold, and Silver records](13-retailer-tier-sla-mdt-records.png)
+
+Proves Custom Metadata Type deployment from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, 128/128 components). Setup → Custom Metadata Types → `Retailer Tier SLAs` lists `Bronze Tier` (`Bronze_Tier`), `Gold Tier` (`Gold_Tier`), and `Silver Tier` (`Silver_Tier`).
+
+## 13b — Gold Tier SLA detail
+
+![Gold Tier Retailer Tier SLA detail with visit cadence, follow-up days, threshold, and cold-chain priority](13b-retailer-tier-sla-gold-detail.png)
+
+Proves the Gold custom metadata record values. The `Gold Tier` detail page shows Distributor Tier `Gold`, Max Days Between Visits `14`, Follow Up Task Days `2`, Large Order Threshold Qty `250`, Cold Chain Priority checked, Protected Component unchecked, and the SLA Summary text.
+
+## 14 — Order Request Tier SLA Escalation Flow
+
+![Active Flow Builder canvas for Order Request Tier SLA Escalation](14-tier-sla-escalation-flow-builder.png)
+
+Proves metadata-driven record-triggered automation. Flow Builder shows `Order Request Tier SLA Escalation - V1` (`Order_Request_Tier_SLA_Escalation`, Active version `301g800001U6a2FAAR`) in Auto-Layout with `Get Account` → `Check Account Has Tier` → `Get Tier SLA` → `Check Exceeds Threshold` → `Create Tier SLA Escalation Task`.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.
