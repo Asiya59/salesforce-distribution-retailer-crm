@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Silver Tier</label>
+    <protected>false</protected>
+    <values>
+        <field>Cold_Chain_Priority__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Distributor_Tier__c</field>
+        <value xsi:type="xsd:string">Silver</value>
+    </values>
+    <values>
+        <field>Follow_Up_Task_Days__c</field>
+        <value xsi:type="xsd:double">4.0</value>
+    </values>
+    <values>
+        <field>Large_Order_Threshold_Qty__c</field>
+        <value xsi:type="xsd:double">150.0</value>
+    </values>
+    <values>
+        <field>Max_Days_Between_Visits__c</field>
+        <value xsi:type="xsd:double">30.0</value>
+    </values>
+    <values>
+        <field>SLA_Summary__c</field>
+        <value xsi:type="xsd:string">Monthly visit cadence, 4-day follow-up SLA, cold-chain priority enabled, and escalation review at 150+ units.</value>
+    </values>
+</CustomMetadata>

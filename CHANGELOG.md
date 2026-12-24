@@ -2,6 +2,24 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.5.0] - 2026-12-24
+
+### Added
+
+- Custom Metadata Type `Retailer_Tier_SLA__mdt` with Distributor Tier, Max Days Between Visits, Follow Up Task Days, Large Order Threshold Qty, Cold Chain Priority, and SLA Summary
+- Custom Metadata records `Gold_Tier`, `Silver_Tier`, and `Bronze_Tier` with fictional FreshPath Foods visit cadence, follow-up SLA, large-order threshold, and cold-chain priority values
+- Page layout `Retailer Tier SLA Layout` for the Custom Metadata Type
+- Record-triggered Flow `Order_Request_Tier_SLA_Escalation` that reads the Account distributor tier, loads the matching Retailer Tier SLA record, and creates a high-priority Tier SLA Escalation Review Task when a Submitted Product Order Request meets or exceeds the tier threshold
+- Day 12 UAT cases UAT-96 through UAT-100 for the Custom Metadata Type, tier records, permission set access, and positive and negative live escalation checks on Bronze and Gold accounts
+
+### Changed
+
+- Granted `customMetadataTypeAccesses` for `Retailer_Tier_SLA__mdt` on `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only`
+- Updated README, skills matrix, architecture notes, security model, and the build plan for the v0.5.0 Custom Metadata Type and tier-driven SLA release
+- Documented the verified v0.5.0 live deploy (**128/128 components**, Deploy ID `0Afg800000RiW6HCAV`), Active Flow `Order_Request_Tier_SLA_Escalation`, and Custom Metadata Type `Retailer_Tier_SLA__mdt` (`01Ig8000007G5nh`)
+- Recorded live UAT: Bronze Submitted 120 units created a High Task due in 7 days; Gold Submitted 120 units created no escalation Task; Gold Submitted 300 units created a High Task due in 2 days
+- Added live Developer Edition screenshots `13`, `13b`, and `14` for the Retailer Tier SLA records, Gold Tier detail, and `Order Request Tier SLA Escalation` Flow Builder canvas
+
 ## [0.4.0] - 2026-12-23
 
 ### Added

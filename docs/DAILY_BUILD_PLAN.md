@@ -94,18 +94,21 @@ Status: **Completed** in v0.4.0
 - `FreshPath_Opportunity_Record_Page` with highlights, Path, details, related lists, and activity timeline, plus Opportunity compact layout and `FreshPath_Distribution_Pipeline` list view.
 - Fictional `data/sample_opportunities.csv` and `data/opportunity_dataloader_mapping.sdl`.
 
-## Day 12 — Data quality cleanup
+## Day 12 — Custom Metadata Types and tier-driven SLA automation
 
-Status: **Completed** in v0.3.0 for duplicate management and validation. Optional extra report remains available as a follow-up.
+Status: **Completed** in v0.5.0. Duplicate management and validation from the original Day 12 checklist remain completed in v0.3.0.
 
-- Duplicate rule covers retailer name and city collisions.
-- Validation rules cover visit notes, order quantity, and active assortment price and facings.
+- Custom Metadata Type `Retailer_Tier_SLA__mdt` with Distributor Tier, Max Days Between Visits, Follow Up Task Days, Large Order Threshold Qty, Cold Chain Priority, and SLA Summary.
+- Gold, Silver, and Bronze records matching `Account.Distributor_Tier__c`.
+- Record-triggered Flow `Order_Request_Tier_SLA_Escalation` that creates a Tier SLA Escalation Review Task when a Submitted Product Order Request meets the Account tier large-order threshold.
+- Custom Metadata Type access on the five FreshPath permission sets.
+- Day 12 UAT cases UAT-96 through UAT-100.
 
 ## Day 13 — UAT pass and defect log
 
 Status: **Ready to run**
 
-- Run every case in `docs/UAT_TEST_CASES.md` and `docs/UAT_TEST_PLAN.md`.
+- Run every case in `docs/UAT_TEST_CASES.md` and `docs/UAT_TEST_PLAN.md`, including Day 12 UAT-96 through UAT-100.
 - Log defects under `docs/` if the live org deploy finds any.
 
 ## Day 14 — Release notes and portfolio polish

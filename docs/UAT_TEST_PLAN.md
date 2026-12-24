@@ -6,7 +6,7 @@ Tester: _______________________
 Org alias: ____________________  
 Test date: ____________________
 
-Starter UAT cases from earlier releases remain in [`UAT_TEST_CASES.md`](UAT_TEST_CASES.md). Day 11 Path and sales process checks are UAT-88 through UAT-95 in that file.
+Starter UAT cases from earlier releases remain in [`UAT_TEST_CASES.md`](UAT_TEST_CASES.md). Day 11 Path and sales process checks are UAT-88 through UAT-95 in that file. Day 12 Custom Metadata Type and tier SLA checks are UAT-96 through UAT-100.
 
 ## 1. Deploy and data load
 
@@ -41,7 +41,7 @@ Starter UAT cases from earlier releases remain in [`UAT_TEST_CASES.md`](UAT_TEST
 
 ## 4. Flows
 
-Confirm all six flows are Active: `Retail_Store_Visit_Follow_Up_Task`, `Log_Retail_Store_Visit`, `Product_Order_Request_Status_Automation`, `Opportunity_Closed_Won_Onboarding_Task`, `Weekly_Overdue_Store_Visit_Reminder`, and `Create_Product_Order_Request`.
+Confirm all six v0.3.0 flows are Active: `Retail_Store_Visit_Follow_Up_Task`, `Log_Retail_Store_Visit`, `Product_Order_Request_Status_Automation`, `Opportunity_Closed_Won_Onboarding_Task`, `Weekly_Overdue_Store_Visit_Reminder`, and `Create_Product_Order_Request`. v0.5.0 adds `Order_Request_Tier_SLA_Escalation`; Day 12 cases UAT-96 through UAT-100 cover that Flow.
 
 | ID | Test case | Steps | Expected result | Result |
 | --- | --- | --- | --- | --- |

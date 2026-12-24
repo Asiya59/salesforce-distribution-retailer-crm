@@ -1,6 +1,6 @@
 # UAT test cases
 
-Use these checks after deploying the starter metadata to a Developer Edition org. Record Pass or Fail, the date, and a short note. All test data should stay fictional.
+Use these checks after deploying the starter metadata to a Developer Edition org. Record Pass or Fail, the date, and a short note. All test data should stay fictional. Day 12 Custom Metadata Type and tier SLA checks are in section 12.
 
 Tester: _______________________  
 Org alias: ____________________  
@@ -121,6 +121,18 @@ Use a fictional Account such as Harbor & Vine Markets. Create Opportunities with
 | UAT-93 | Closed Won onboarding task flow | Move a Distribution Program Opportunity to Closed Won with Target Shelf Date filled. Confirm `Opportunity_Closed_Won_Onboarding_Task` is Active. | A Retailer Onboarding Task is created, due 7 days after today, related to the Opportunity. | |
 | UAT-94 | Sample opportunity CSV inserts 8 rows | Import accounts, then insert `data/sample_opportunities.csv` into Opportunity using `data/opportunity_dataloader_mapping.sdl`. | Success file shows 8 records. Each Opportunity is linked to the matching fictional Account External Id. Proposal, Negotiation, and Closed Won rows have Target Shelf Date. | |
 | UAT-95 | Compact layout and pipeline list view | Open a FreshPath Opportunity, then open the FreshPath Distribution Pipeline list view. | Highlights show Name, Account, Stage, Amount, Close Date, Program Type, and Target Shelf Date. The list view shows open pipeline rows with those commercial fields. | |
+
+## 12. Day 12 — Custom Metadata Types and tier-driven SLA automation
+
+Confirm Custom Metadata Type `Retailer_Tier_SLA__mdt` deployed with Gold, Silver, and Bronze records. Confirm Flow `Order Request Tier SLA Escalation` is Active. Use fictional Accounts such as Copper Kettle Grocers (Bronze) and Harbor & Vine Markets (Gold). Submitted requests also need a Requested Delivery Date.
+
+| ID | Test case | Steps | Expected result | Result |
+| --- | --- | --- | --- | --- |
+| UAT-96 | Custom Metadata Type and fields | Open Setup > Custom Metadata Types and open Retailer Tier SLA. Review the fields and Retailer Tier SLA Layout. | The type is Public. Fields include Distributor Tier (Text, unique, required), Max Days Between Visits, Follow Up Task Days, Large Order Threshold Qty, Cold Chain Priority, and SLA Summary. The layout shows those fields with Label and Custom Metadata Record Name. | |
+| UAT-97 | Gold, Silver, and Bronze tier records | Open Manage Records on Retailer Tier SLA and open Gold Tier, Silver Tier, and Bronze Tier. | Gold: Distributor Tier Gold, Max Days 14, Follow Up Task Days 2, Large Order Threshold Qty 250, Cold Chain Priority checked. Silver: Silver, 30, 4, 150, checked. Bronze: Bronze, 60, 7, 100, unchecked. Each SLA Summary matches the deployed record text. | |
+| UAT-98 | Permission set Custom Metadata Type access | Open `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only`. Review Custom Metadata Type Access. | Each permission set enables `Retailer_Tier_SLA__mdt`. | |
+| UAT-99 | Bronze and Gold Submitted requests at threshold create escalation Tasks | On Copper Kettle Grocers, create a Product Order Request with Requested Quantity 100, Request Status Submitted, and a delivery date. On Harbor & Vine Markets, create a Submitted request with Requested Quantity 250 and a delivery date. | Each Account receives a high-priority Task with subject `Tier SLA Escalation Review - Bronze` or `Tier SLA Escalation Review - Gold`, assigned to the Account owner. Bronze due date is 7 days after today. Gold due date is 2 days after today. The description includes the request number, requested quantity, tier, threshold, and SLA Summary. | |
+| UAT-100 | Below-threshold, Draft, and later-edit requests skip a new escalation Task | On Copper Kettle Grocers, save a Submitted request with quantity 99. On Harbor & Vine Markets, save a Submitted request with quantity 249. Save a Draft request with quantity 250. Edit notes on the UAT-99 Bronze Submitted request without changing status away and back. | No Tier SLA Escalation Review Task is created for the below-threshold or Draft requests. The later notes edit does not create a second escalation Task. A Fulfillment Review Task from `Product_Order_Request_Status_Automation` can still appear for Submitted rows. | |
 
 ## Sign-off
 

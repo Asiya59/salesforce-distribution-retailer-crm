@@ -7,6 +7,10 @@
         <application>FreshPath_Distribution_CRM</application>
         <visible>true</visible>
     </applicationVisibilities>
+    <customMetadataTypeAccesses>
+        <enabled>true</enabled>
+        <name>Retailer_Tier_SLA__mdt</name>
+    </customMetadataTypeAccesses>
     <fieldPermissions>
         <editable>false</editable>
         <field>Account.Distributor_Tier__c</field>
