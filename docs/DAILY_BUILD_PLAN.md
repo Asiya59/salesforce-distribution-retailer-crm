@@ -104,17 +104,27 @@ Status: **Completed** in v0.5.0. Duplicate management and validation from the or
 - Custom Metadata Type access on the five FreshPath permission sets.
 - Day 12 UAT cases UAT-96 through UAT-100.
 
-## Day 13 — UAT pass and defect log
+## Day 13 — Account Dynamic Forms, Conditional Visibility, and Flow Quick Actions
 
-Status: **Ready to run**
+Status: **Completed** in v0.6.0
 
-- Run every case in `docs/UAT_TEST_CASES.md` and `docs/UAT_TEST_PLAN.md`, including Day 12 UAT-96 through UAT-100.
-- Log defects under `docs/` if the live org deploy finds any.
+- Account Flow Quick Actions `Log_Store_Visit` and `New_Product_Order_Request` that launch the existing Screen Flows.
+- `FreshPath_Retailer_Account_Page` upgraded to Dynamic Forms with sections Retailer Account Profile, Distribution & Tier Details, and Store Visit & Assortment Engagement.
+- Conditional Gold Tier Priority Banner and Visit Follow-Up Alert Banner on the Account record page.
+- Dynamic Actions on the highlights panel: Log Store Visit, New Order Request, Edit, Change Owner, and Delete.
+- Day 13 UAT cases UAT-101 through UAT-105.
+- Live deploy ID `0Afg800000RnimjCAB` (**130/130 components**, 0 errors, Dec 25, 2026) and screenshots `15`, `15b`, `16`, and `17`.
 
 ## Day 14 — Release notes and portfolio polish
 
-Status: **Completed** in v0.3.0
+Status: **Completed** in v0.3.0. v0.6.0 README, changelog, skills matrix, architecture notes, and live screenshots are updated for Dynamic Forms, Conditional Visibility, Dynamic Actions, and Flow Quick Actions.
 
 - Recruiter-ready `README.md` with data model, skills matrix, Flows, security, reports, UAT, and screenshots.
-- `CHANGELOG.md` version 0.3.0.
+- `CHANGELOG.md` version 0.3.0, with later releases through 0.6.0.
 - Skills matrix in `docs/ADMIN_SKILLS_MATRIX.md`.
+
+## Next verification
+
+- Day 13 live read-only UAT is recorded in `docs/UAT_TEST_CASES.md`. Remaining optional checks: hide the Visit Follow-Up Alert banner after a visit in the last 30 days, and submit the Flow Quick Actions if a later pass is allowed to create records.
+- Earlier cases in `docs/UAT_TEST_CASES.md` and `docs/UAT_TEST_PLAN.md` remain available for a full regression pass.
+- Log defects under `docs/` if a later live org pass finds any.

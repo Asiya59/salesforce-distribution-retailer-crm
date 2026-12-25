@@ -6,7 +6,7 @@ All names, accounts, and sample records are fictional. This project does not con
 
 ## Executive summary
 
-v0.5.0 adds Custom Metadata Type `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation` on top of the v0.4.0 Path and sales process release. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
+v0.6.0 upgrades `FreshPath_Retailer_Account_Page` to Dynamic Forms, Conditional Component Visibility, Dynamic Actions, and Account Flow Quick Actions on top of the v0.5.0 Custom Metadata Type release. v0.5.0 added `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation`. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
 
 A hiring manager can review the metadata, sample data, security model, UAT plan, and skills matrix in this repository without org access.
 
@@ -22,9 +22,11 @@ Verified deployment summary from the live Developer Edition org (`freshpath-dev`
 - v0.3.0 deploy completed cleanly: **108/108 components** (Deploy ID `0Afg800000RPCBJCA5`)
 - v0.4.0 deploy completed cleanly: **116/116 components** (Deploy ID `0Afg800000RW1xWCAT`)
 - v0.5.0 deploy completed cleanly: **128/128 components** (Deploy ID `0Afg800000RiW6HCAV`)
+- v0.6.0 deploy completed cleanly: **130/130 components**, 0 errors (Deploy ID `0Afg800000RnimjCAB`, Dec 25, 2026)
 - Custom Metadata Type `Retailer_Tier_SLA__mdt` (`01Ig8000007G5nh`) deployed with Gold, Silver, and Bronze records
 - Flow `Order_Request_Tier_SLA_Escalation` Active
 - Live UAT: Bronze Submitted 120 units created a High Task due in 7 days; Gold Submitted 120 units created no escalation Task; Gold Submitted 300 units created a High Task due in 2 days
+- Day 13 read-only screenshot pass on Harbor & Vine Markets (`001g800001SbiB8AAJ`, Gold) and Copper Kettle Grocers (`001g800001SbiBDAAZ`, Bronze): UAT-101 through UAT-105 passed for Dynamic Forms, Gold banner visibility, Follow-Up Due alert visibility, and Flow Quick Action launch. No test records were created, edited, or deleted. The Active (&lt;30d) banner-hidden check was not run. Quick Action Account inputs start at `--None--`.
 - `Distribution_CRM_Admin` permission set assigned
 - 15/15 fictional `FreshPath Foods` retail Accounts upserted via Bulk API 2.0 (`External_Id__c`)
 - 15/15 `Retail_Store_Visit__c` records upserted via Bulk API 2.0 (`External_Id__c`)
@@ -98,6 +100,22 @@ These captures are from the verified Developer Edition org. Each one maps to a S
 ![Active Flow Builder canvas for Order Request Tier SLA Escalation](docs/screenshots/14-tier-sla-escalation-flow-builder.png)
 
 *14 — Metadata-driven Flow. Flow Builder shows `Order Request Tier SLA Escalation - V1` (`Order_Request_Tier_SLA_Escalation`, Active version `301g800001U6a2FAAR`) in Auto-Layout: `Get Account` → `Check Account Has Tier` → `Get Tier SLA` → `Check Exceeds Threshold` → `Create Tier SLA Escalation Task`.*
+
+![Harbor & Vine Markets Gold Account page with Dynamic Actions, Gold Tier Priority banner, and Visit Follow-Up Alert banner](docs/screenshots/15-account-gold-dynamic-forms-banners.png)
+
+*15 — Dynamic Actions and conditional banners. Harbor & Vine Markets (Gold) shows `Log Store Visit`, `New Order Request`, `Edit`, `Change Owner`, and `Delete`, plus the Gold Tier Priority banner, Visit Follow-Up Alert banner, Details tab start, and activity timeline.*
+
+![Harbor & Vine Markets Details tab with Dynamic Forms sections for profile, tier, and visit engagement](docs/screenshots/15b-account-gold-dynamic-forms-sections.png)
+
+*15b — Dynamic Forms sections. Harbor & Vine Markets Details shows the end of Retailer Account Profile (`FPF-1001`), Distribution & Tier Details (Gold, Southeast, 18 locations, `$250,000.00`), and Store Visit & Assortment Engagement (1 visit, last visit `11/3/2026`, 3 active products, `Follow-Up Due`).*
+
+![Copper Kettle Grocers Bronze Account page with Visit Follow-Up Alert banner and Gold banner hidden](docs/screenshots/16-account-bronze-conditional-visibility.png)
+
+*16 — Conditional visibility on Bronze. Copper Kettle Grocers shows the Visit Follow-Up Alert banner, hides the Gold Tier Priority banner, keeps Dynamic Actions visible, and lists an overdue follow-up Task in the activity timeline.*
+
+![Log Store Visit Flow Quick Action modal launched from Harbor & Vine Markets](docs/screenshots/17-account-log-store-visit-quick-action.png)
+
+*17 — Flow Quick Action. `Log Store Visit` launches Screen Flow `Log_Retail_Store_Visit` from Harbor & Vine Markets. The Account input starts at `--None--`.*
 
 ## Data model
 
@@ -186,7 +204,8 @@ erDiagram
 | Security and governance | Roles, permission sets, permission set group, sharing rules, FLS, custom metadata access |
 | Approval and duplicates | Large order approval and Account matching/duplicate rules |
 | Reports and dashboards | Public report folder, 4 reports, logged-in user dashboard |
-| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account record page, Opportunity record page |
+| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account Dynamic Forms page, Opportunity record page |
+| Dynamic Forms and visibility | Account field sections, Gold Tier and Visit Follow-Up banners, Dynamic Actions, Flow Quick Actions |
 | Sales process and Path | Opportunity sales process, Distribution Program record type, Path key fields, and Guidance for Success |
 | Data management | Fictional CSVs with External Id upserts |
 | UAT and documentation | Test plans, architecture, security model, changelog |
@@ -204,6 +223,15 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 | `Weekly_Overdue_Store_Visit_Reminder` | Scheduled, Mondays 8:00 | Creates a Weekly Store Visit Check-In Task for FreshPath Accounts with no visits |
 | `Create_Product_Order_Request` | Screen Flow | Lets a field rep create a Product Order Request and shows a confirmation screen |
 | `Order_Request_Tier_SLA_Escalation` | Record-triggered after save | Creates a Tier SLA Escalation Review Task when a Submitted request meets the Account tier large-order threshold |
+
+## Account Dynamic Forms, banners, and Quick Actions
+
+- Lightning record page `FreshPath_Retailer_Account_Page` uses Dynamic Forms sections Retailer Account Profile, Distribution & Tier Details, and Store Visit & Assortment Engagement.
+- Dynamic Actions on the highlights panel include Log Store Visit, New Order Request, Edit, Change Owner, and Delete.
+- Account Flow Quick Action `Log_Store_Visit` launches Screen Flow `Log_Retail_Store_Visit`. Account Flow Quick Action `New_Product_Order_Request` launches Screen Flow `Create_Product_Order_Request`.
+- Gold Tier Priority Banner appears only when Distributor Tier is Gold and states the 14-day visit cadence, 2-day follow-up SLA, and 250-unit large-order escalation threshold.
+- Visit Follow-Up Alert Banner appears only when Visit Engagement Status is not Active (&lt;30d) and directs the rep to Log Store Visit.
+- Related lists and the activity timeline remain on the Account page. Live captures `15`, `15b`, `16`, and `17` are in the screenshot gallery.
 
 ## Sales process, Path, and Opportunity page
 
@@ -238,7 +266,7 @@ Dashboard `FreshPath_Field_Snapshot` lives in `FreshPath_Dashboards` and uses `d
 
 ## UAT verification summary
 
-Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, and Day 12 Custom Metadata Type checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts.
+Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, and Day 13 Account Dynamic Forms checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions. The Dec 25, 2026 read-only live pass recorded PASS for UAT-101, UAT-102, UAT-103, UAT-104 Follow-Up Due visibility, and UAT-105 launch verification. The Active (&lt;30d) banner-hidden check and Flow submit path were not run, and no test records were created, edited, or deleted.
 
 Existing sample CSV rows still pass the expanded validation rules: follow-up and low-score visits already have notes, and every sample order request has a positive quantity.
 
@@ -294,14 +322,14 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 - [Architecture](docs/ARCHITECTURE.md) — data model, security, and automation
 - [Security model](docs/SECURITY_MODEL.md) — profiles, permission sets, roles, OWD, and FLS
 - [Admin skills matrix](docs/ADMIN_SKILLS_MATRIX.md) — job requirements mapped to metadata files
-- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, and Day 12 Custom Metadata Type checks
+- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, Day 12 Custom Metadata Type checks, and Day 13 Dynamic Forms checks
 - [UAT test plan](docs/UAT_TEST_PLAN.md) — v0.3.0 end-to-end checks
-- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process and Day 12 tier SLA automation
+- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process, Day 12 tier SLA automation, and Day 13 Account Dynamic Forms
 - [Changelog](CHANGELOG.md)
 
 ## Screenshots
 
-The full live-org gallery (`01` through `14`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
+The full live-org gallery (`01` through `17`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
 
 ## License and data note
 

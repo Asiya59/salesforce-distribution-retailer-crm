@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -19,6 +19,10 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `13-retailer-tier-sla-mdt-records.png` | Setup Custom Metadata Types `Retailer Tier SLAs` list with `Bronze Tier` (`Bronze_Tier`), `Gold Tier` (`Gold_Tier`), and `Silver Tier` (`Silver_Tier`) |
 | `13b-retailer-tier-sla-gold-detail.png` | `Gold Tier` detail: Distributor Tier `Gold`, Max Days Between Visits `14`, Follow Up Task Days `2`, Large Order Threshold Qty `250`, Cold Chain Priority checked, Protected Component unchecked, and SLA Summary |
 | `14-tier-sla-escalation-flow-builder.png` | Active Flow Builder canvas for `Order Request Tier SLA Escalation - V1` (`Order_Request_Tier_SLA_Escalation`, version `301g800001U6a2FAAR`) |
+| `15-account-gold-dynamic-forms-banners.png` | Harbor & Vine Markets (Gold) with Dynamic Actions, Gold Tier Priority banner, Visit Follow-Up Alert banner, Details tab start, and activity timeline |
+| `15b-account-gold-dynamic-forms-sections.png` | Harbor & Vine Markets Details tab with Dynamic Forms sections Retailer Account Profile, Distribution & Tier Details, and Store Visit & Assortment Engagement |
+| `16-account-bronze-conditional-visibility.png` | Copper Kettle Grocers (Bronze) with Visit Follow-Up Alert shown, Gold Tier Priority banner hidden, Dynamic Actions visible, and an overdue follow-up Task |
+| `17-account-log-store-visit-quick-action.png` | `Log Store Visit` Flow Quick Action modal launched from Harbor & Vine Markets (`Log_Retail_Store_Visit`) |
 
 ## 01 — Retail Store Visits list
 
@@ -113,5 +117,29 @@ Proves the Gold custom metadata record values. The `Gold Tier` detail page shows
 ![Active Flow Builder canvas for Order Request Tier SLA Escalation](14-tier-sla-escalation-flow-builder.png)
 
 Proves metadata-driven record-triggered automation. Flow Builder shows `Order Request Tier SLA Escalation - V1` (`Order_Request_Tier_SLA_Escalation`, Active version `301g800001U6a2FAAR`) in Auto-Layout with `Get Account` → `Check Account Has Tier` → `Get Tier SLA` → `Check Exceeds Threshold` → `Create Tier SLA Escalation Task`.
+
+## 15 — Gold Account Dynamic Forms and banners
+
+![Harbor & Vine Markets Gold Account page with Dynamic Actions, Gold Tier Priority banner, and Visit Follow-Up Alert banner](15-account-gold-dynamic-forms-banners.png)
+
+Proves v0.6.0 Dynamic Actions and conditional banners from Deploy ID `0Afg800000RnimjCAB` (130/130 components). Harbor & Vine Markets (Gold) shows `Log Store Visit`, `New Order Request`, `Edit`, `Change Owner`, and `Delete`, the Gold Tier Priority banner, the Visit Follow-Up Alert banner, the start of the Details tab, and the activity timeline.
+
+## 15b — Gold Account Dynamic Forms sections
+
+![Harbor & Vine Markets Details tab with Dynamic Forms sections for profile, tier, and visit engagement](15b-account-gold-dynamic-forms-sections.png)
+
+Proves Dynamic Forms field sections on Harbor & Vine Markets. The scrolled Details tab shows the end of Retailer Account Profile (`FPF-1001`), Distribution & Tier Details (Gold, Southeast, 18 locations, `$250,000.00`), and Store Visit & Assortment Engagement (1 visit, last visit `11/3/2026`, 3 active products, `Follow-Up Due`).
+
+## 16 — Bronze Account conditional visibility
+
+![Copper Kettle Grocers Bronze Account page with Visit Follow-Up Alert banner and Gold banner hidden](16-account-bronze-conditional-visibility.png)
+
+Proves Conditional Component Visibility. Copper Kettle Grocers (Bronze) shows the Visit Follow-Up Alert banner, hides the Gold Tier Priority banner, keeps Dynamic Actions visible, and lists an overdue follow-up Task in the activity timeline.
+
+## 17 — Log Store Visit Flow Quick Action
+
+![Log Store Visit Flow Quick Action modal launched from Harbor & Vine Markets](17-account-log-store-visit-quick-action.png)
+
+Proves the Account Flow Quick Action. `Log Store Visit` launches Screen Flow `Log_Retail_Store_Visit` from Harbor & Vine Markets. The Account input starts at `--None--`.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.
