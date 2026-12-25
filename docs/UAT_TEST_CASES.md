@@ -1,6 +1,6 @@
 # UAT test cases
 
-Use these checks after deploying the starter metadata to a Developer Edition org. Record Pass or Fail, the date, and a short note. All test data should stay fictional. Day 12 Custom Metadata Type and tier SLA checks are in section 12.
+Use these checks after deploying the starter metadata to a Developer Edition org. Record Pass or Fail, the date, and a short note. All test data should stay fictional. Day 12 Custom Metadata Type and tier SLA checks are in section 12. Day 13 Account Dynamic Forms, conditional banners, and Flow Quick Action checks are in section 13.
 
 Tester: _______________________  
 Org alias: ____________________  
@@ -133,6 +133,18 @@ Confirm Custom Metadata Type `Retailer_Tier_SLA__mdt` deployed with Gold, Silver
 | UAT-98 | Permission set Custom Metadata Type access | Open `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only`. Review Custom Metadata Type Access. | Each permission set enables `Retailer_Tier_SLA__mdt`. | |
 | UAT-99 | Bronze and Gold Submitted requests at threshold create escalation Tasks | On Copper Kettle Grocers, create a Product Order Request with Requested Quantity 100, Request Status Submitted, and a delivery date. On Harbor & Vine Markets, create a Submitted request with Requested Quantity 250 and a delivery date. | Each Account receives a high-priority Task with subject `Tier SLA Escalation Review - Bronze` or `Tier SLA Escalation Review - Gold`, assigned to the Account owner. Bronze due date is 7 days after today. Gold due date is 2 days after today. The description includes the request number, requested quantity, tier, threshold, and SLA Summary. | |
 | UAT-100 | Below-threshold, Draft, and later-edit requests skip a new escalation Task | On Copper Kettle Grocers, save a Submitted request with quantity 99. On Harbor & Vine Markets, save a Submitted request with quantity 249. Save a Draft request with quantity 250. Edit notes on the UAT-99 Bronze Submitted request without changing status away and back. | No Tier SLA Escalation Review Task is created for the below-threshold or Draft requests. The later notes edit does not create a second escalation Task. A Fulfillment Review Task from `Product_Order_Request_Status_Automation` can still appear for Submitted rows. | |
+
+## 13. Day 13 — Account Dynamic Forms, conditional banners, and Flow Quick Actions
+
+Confirm `FreshPath_Retailer_Account_Page` is the Account View override for Large form factor. Confirm Flows `Log_Retail_Store_Visit` and `Create_Product_Order_Request` are Active. Use fictional Accounts Harbor & Vine Markets (Gold) and Copper Kettle Grocers (Bronze). Sample visit dates from November 2026 can leave Visit Engagement Status as Follow-Up Due until a visit in the last 30 days is logged.
+
+| ID | Test case | Steps | Expected result | Result |
+| --- | --- | --- | --- | --- |
+| UAT-101 | Dynamic Forms sections on Account | Open Harbor & Vine Markets in Lightning Experience and open the Details tab. | FreshPath Retailer Account Page shows Dynamic Forms sections Retailer Account Profile, Distribution & Tier Details, and Store Visit & Assortment Engagement. Profile includes Name, Type, Phone, Website, Owner, External Id, and Billing Address. Distribution includes Distributor Tier, Distribution Region, Active Retail Locations, and Credit Limit. Engagement includes Total Store Visits, Last Store Visit Date, Active Assorted Products, and Visit Engagement Status. Related lists and the activity timeline still appear. | |
+| UAT-102 | Gold Tier Priority Banner on a Gold account | Open Harbor & Vine Markets. Confirm Distributor Tier is Gold. | The Gold Tier Priority Banner is visible above the tabset and states the FreshPath Foods Gold SLA: 14-day visit cadence, 2-day follow-up SLA, and 250-unit large-order escalation threshold. | |
+| UAT-103 | Gold Tier Priority Banner hidden on a Bronze account | Open Copper Kettle Grocers. Confirm Distributor Tier is Bronze. | The Gold Tier Priority Banner is not visible. | |
+| UAT-104 | Visit Follow-Up Alert Banner visibility | Open an Account whose Visit Engagement Status is Needs First Visit or Follow-Up Due. Then log a visit dated within the last 30 days so the status becomes Active (&lt;30d) and refresh the page. | The Visit Follow-Up Alert Banner is visible when status is Needs First Visit or Follow-Up Due and tells the rep the visit can be logged with Log Store Visit. The banner is hidden when status is Active (&lt;30d). | |
+| UAT-105 | Account Flow Quick Actions | On Harbor & Vine Markets, open Log Store Visit, complete a fictional visit, and finish. Then open New Order Request, complete a fictional Product Order Request, and finish. | Highlights actions include Log Store Visit, New Order Request, Edit, Change Owner, and Delete. Log Store Visit launches `Log_Retail_Store_Visit` and creates a Retail Store Visit. New Order Request launches `Create_Product_Order_Request` and creates a Product Order Request. | |
 
 ## Sign-off
 

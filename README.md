@@ -6,7 +6,7 @@ All names, accounts, and sample records are fictional. This project does not con
 
 ## Executive summary
 
-v0.5.0 adds Custom Metadata Type `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation` on top of the v0.4.0 Path and sales process release. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
+v0.6.0 upgrades `FreshPath_Retailer_Account_Page` to Dynamic Forms, Conditional Component Visibility, Dynamic Actions, and Account Flow Quick Actions on top of the v0.5.0 Custom Metadata Type release. v0.5.0 added `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation`. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
 
 A hiring manager can review the metadata, sample data, security model, UAT plan, and skills matrix in this repository without org access.
 
@@ -186,7 +186,8 @@ erDiagram
 | Security and governance | Roles, permission sets, permission set group, sharing rules, FLS, custom metadata access |
 | Approval and duplicates | Large order approval and Account matching/duplicate rules |
 | Reports and dashboards | Public report folder, 4 reports, logged-in user dashboard |
-| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account record page, Opportunity record page |
+| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account Dynamic Forms page, Opportunity record page |
+| Dynamic Forms and visibility | Account field sections, Gold Tier and Visit Follow-Up banners, Dynamic Actions, Flow Quick Actions |
 | Sales process and Path | Opportunity sales process, Distribution Program record type, Path key fields, and Guidance for Success |
 | Data management | Fictional CSVs with External Id upserts |
 | UAT and documentation | Test plans, architecture, security model, changelog |
@@ -204,6 +205,15 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 | `Weekly_Overdue_Store_Visit_Reminder` | Scheduled, Mondays 8:00 | Creates a Weekly Store Visit Check-In Task for FreshPath Accounts with no visits |
 | `Create_Product_Order_Request` | Screen Flow | Lets a field rep create a Product Order Request and shows a confirmation screen |
 | `Order_Request_Tier_SLA_Escalation` | Record-triggered after save | Creates a Tier SLA Escalation Review Task when a Submitted request meets the Account tier large-order threshold |
+
+## Account Dynamic Forms, banners, and Quick Actions
+
+- Lightning record page `FreshPath_Retailer_Account_Page` uses Dynamic Forms sections Retailer Account Profile, Distribution & Tier Details, and Store Visit & Assortment Engagement.
+- Dynamic Actions on the highlights panel include Log Store Visit, New Order Request, Edit, Change Owner, and Delete.
+- Account Flow Quick Action `Log_Store_Visit` launches Screen Flow `Log_Retail_Store_Visit`. Account Flow Quick Action `New_Product_Order_Request` launches Screen Flow `Create_Product_Order_Request`.
+- Gold Tier Priority Banner appears only when Distributor Tier is Gold and states the 14-day visit cadence, 2-day follow-up SLA, and 250-unit large-order escalation threshold.
+- Visit Follow-Up Alert Banner appears only when Visit Engagement Status is not Active (&lt;30d) and directs the rep to Log Store Visit.
+- Related lists and the activity timeline remain on the Account page. Live-org screenshots for v0.6.0 will be added after deploy.
 
 ## Sales process, Path, and Opportunity page
 
@@ -238,7 +248,7 @@ Dashboard `FreshPath_Field_Snapshot` lives in `FreshPath_Dashboards` and uses `d
 
 ## UAT verification summary
 
-Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, and Day 12 Custom Metadata Type checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts.
+Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, and Day 13 Account Dynamic Forms checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions.
 
 Existing sample CSV rows still pass the expanded validation rules: follow-up and low-score visits already have notes, and every sample order request has a positive quantity.
 
@@ -294,9 +304,9 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 - [Architecture](docs/ARCHITECTURE.md) — data model, security, and automation
 - [Security model](docs/SECURITY_MODEL.md) — profiles, permission sets, roles, OWD, and FLS
 - [Admin skills matrix](docs/ADMIN_SKILLS_MATRIX.md) — job requirements mapped to metadata files
-- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, and Day 12 Custom Metadata Type checks
+- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, Day 12 Custom Metadata Type checks, and Day 13 Dynamic Forms checks
 - [UAT test plan](docs/UAT_TEST_PLAN.md) — v0.3.0 end-to-end checks
-- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process and Day 12 tier SLA automation
+- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process, Day 12 tier SLA automation, and Day 13 Account Dynamic Forms
 - [Changelog](CHANGELOG.md)
 
 ## Screenshots

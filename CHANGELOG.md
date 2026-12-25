@@ -2,6 +2,23 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.6.0] - 2026-12-25
+
+### Added
+
+- Account Flow Quick Action `Account.Log_Store_Visit` that launches Screen Flow `Log_Retail_Store_Visit` with label Log Store Visit
+- Account Flow Quick Action `Account.New_Product_Order_Request` that launches Screen Flow `Create_Product_Order_Request` with label New Order Request
+- Conditional Gold Tier Priority Banner on `FreshPath_Retailer_Account_Page`, visible only when `Distributor_Tier__c` equals Gold, with FreshPath Foods 14-day visit cadence, 2-day follow-up SLA, and 250-unit large-order escalation guidance
+- Conditional Visit Follow-Up Alert Banner, visible only when `Visit_Engagement_Status__c` is not Active (&lt;30d), directing the rep to Log Store Visit
+- Day 13 UAT cases UAT-101 through UAT-105 for Dynamic Forms sections, Gold Tier banner positive and negative checks, Visit Follow-Up Alert visibility, and both Account Flow Quick Actions
+
+### Changed
+
+- Upgraded `FreshPath_Retailer_Account_Page` to Dynamic Forms, Conditional Component Visibility, and Dynamic Actions on API 61.0
+- Replaced the legacy record detail panel with field sections Retailer Account Profile, Distribution & Tier Details, and Store Visit & Assortment Engagement
+- Enabled Dynamic Actions on the highlights panel with Log Store Visit, New Order Request, Edit, Change Owner, and Delete
+- Updated README, skills matrix, architecture notes, and the build plan for the v0.6.0 Account Dynamic Forms, Conditional Visibility, and Flow Quick Actions release
+
 ## [0.5.0] - 2026-12-24
 
 ### Added

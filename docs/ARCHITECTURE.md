@@ -95,6 +95,8 @@ Account is the distributor or retail customer. Custom fields capture:
 
 Validation rule `Require_Region_For_Active_Distributor` requires a region when a distributor tier is selected.
 
+Lightning record page `FreshPath_Retailer_Account_Page` uses Dynamic Forms on the Details tab. Field sections are Retailer Account Profile, Distribution & Tier Details, and Store Visit & Assortment Engagement. The highlights panel uses Dynamic Actions: Log Store Visit, New Order Request, Edit, Change Owner, and Delete. Two rich-text banners sit above the tabset. The Gold Tier Priority Banner appears only when `Distributor_Tier__c` equals Gold and states the 14-day visit cadence, 2-day follow-up SLA, and 250-unit large-order escalation threshold. The Visit Follow-Up Alert Banner appears only when `Visit_Engagement_Status__c` is not Active (<30d) and directs the rep to Log Store Visit.
+
 ### Opportunity
 
 Opportunity tracks a sales program with a retail account. Custom fields capture program type, estimated weekly volume, and target shelf date. Validation rule `Require_Target_Shelf_Date_At_Proposal` requires Target Shelf Date when Stage is Proposal/Price Quote, Negotiation/Review, or Closed Won.
@@ -162,9 +164,9 @@ The flow creates a high-priority Task:
 
 The start condition uses "only when a record is updated to meet the condition requirements," so later edits to the same follow-up visit do not create duplicate tasks.
 
-`Log_Retail_Store_Visit` is a Screen Flow. The first screen lets the user pick a FreshPath Account, then enter visit date, status, optional compliance score, and notes. The flow creates a `Retail_Store_Visit__c` record and shows a confirmation screen. If the new visit is marked Follow-Up Needed, the record-triggered follow-up flow still creates the Task.
+`Log_Retail_Store_Visit` is a Screen Flow. The first screen lets the user pick a FreshPath Account, then enter visit date, status, optional compliance score, and notes. The flow creates a `Retail_Store_Visit__c` record and shows a confirmation screen. If the new visit is marked Follow-Up Needed, the record-triggered follow-up flow still creates the Task. Account Quick Action `Log_Store_Visit` launches this Flow from the retailer Account page.
 
-`Product_Order_Request_Status_Automation` creates a Fulfillment Review Task when an order request is Submitted or Approved. `Opportunity_Closed_Won_Onboarding_Task` creates a Retailer Onboarding Task due 7 days after Closed Won. `Weekly_Overdue_Store_Visit_Reminder` runs Mondays and creates a check-in Task for FreshPath Accounts with no visits. `Create_Product_Order_Request` is a Screen Flow for field reps.
+`Product_Order_Request_Status_Automation` creates a Fulfillment Review Task when an order request is Submitted or Approved. `Opportunity_Closed_Won_Onboarding_Task` creates a Retailer Onboarding Task due 7 days after Closed Won. `Weekly_Overdue_Store_Visit_Reminder` runs Mondays and creates a check-in Task for FreshPath Accounts with no visits. `Create_Product_Order_Request` is a Screen Flow for field reps. Account Quick Action `New_Product_Order_Request` launches this Flow from the retailer Account page.
 
 `Order_Request_Tier_SLA_Escalation` is a record-triggered after-save Flow on `Product_Order_Request__c`. It runs when Request Status becomes Submitted. The Flow gets the related Account, reads `Distributor_Tier__c`, and loads the matching `Retailer_Tier_SLA__mdt` record. When Requested Quantity is greater than or equal to `Large_Order_Threshold_Qty__c`, it creates a high-priority Tier SLA Escalation Review Task for the Account owner. The Task due date is today plus the tier `Follow_Up_Task_Days__c` value. The start condition uses "only when a record is updated to meet the condition requirements," so later edits to the same Submitted request do not create duplicate escalation Tasks.
 
