@@ -18,6 +18,9 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Replaced the legacy record detail panel with field sections Retailer Account Profile, Distribution & Tier Details, and Store Visit & Assortment Engagement
 - Enabled Dynamic Actions on the highlights panel with Log Store Visit, New Order Request, Edit, Change Owner, and Delete
 - Updated README, skills matrix, architecture notes, and the build plan for the v0.6.0 Account Dynamic Forms, Conditional Visibility, and Flow Quick Actions release
+- Documented the verified v0.6.0 live deploy (**130/130 components**, 0 errors, Deploy ID `0Afg800000RnimjCAB`, Dec 25, 2026) on Harbor & Vine Markets (`001g800001SbiB8AAJ`, Gold) and Copper Kettle Grocers (`001g800001SbiBDAAZ`, Bronze)
+- Recorded Day 13 read-only UAT: UAT-101 through UAT-103 PASS; UAT-104 PASS for Follow-Up Due banner visibility on both accounts, with the Active (&lt;30d) hidden-state check not run; UAT-105 PASS for Dynamic Actions and Flow Quick Action launch, with both modals closed without submit and Account starting at `--None--`. No test records were created, edited, or deleted
+- Added live Developer Edition screenshots `15`, `15b`, `16`, and `17` for the Gold Account Dynamic Forms page, Gold field sections, Bronze conditional visibility, and the Log Store Visit Quick Action modal
 
 ## [0.5.0] - 2026-12-24
 
