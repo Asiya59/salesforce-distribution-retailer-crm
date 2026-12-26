@@ -129,10 +129,11 @@ Status: **Completed** in v0.7.0. Earlier Day 14 release-notes polish from v0.3.0
 - Case object, record type, and field access on the five FreshPath permission sets.
 - Fictional `data/sample_cases.csv` and `data/case_dataloader_mapping.sdl`.
 - Day 14 UAT cases UAT-106 through UAT-111.
+- Live deploy ID `0Afg800000RsF5lCAF` (**149/149 components**, 0 errors, Dec 26, 2026) and screenshots `18` and `19`.
 
 ## Next verification
 
-- Deploy v0.7.0 metadata to the Developer Edition org and run Day 14 UAT-106 through UAT-111 in `docs/UAT_TEST_CASES.md`.
+- Day 14 live UAT UAT-106 through UAT-111 is recorded as PASS in `docs/UAT_TEST_CASES.md`.
 - Day 13 live read-only UAT is recorded in `docs/UAT_TEST_CASES.md`. Remaining optional checks: hide the Visit Follow-Up Alert banner after a visit in the last 30 days, and submit the Flow Quick Actions if a later pass is allowed to create records.
 - Earlier cases in `docs/UAT_TEST_CASES.md` and `docs/UAT_TEST_PLAN.md` remain available for a full regression pass.
 - Log defects under `docs/` if a later live org pass finds any.

@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -23,6 +23,8 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `15b-account-gold-dynamic-forms-sections.png` | Harbor & Vine Markets Details tab with Dynamic Forms sections Retailer Account Profile, Distribution & Tier Details, and Store Visit & Assortment Engagement |
 | `16-account-bronze-conditional-visibility.png` | Copper Kettle Grocers (Bronze) with Visit Follow-Up Alert shown, Gold Tier Priority banner hidden, Dynamic Actions visible, and an overdue follow-up Task |
 | `17-account-log-store-visit-quick-action.png` | `Log Store Visit` Flow Quick Action modal launched from Harbor & Vine Markets (`Log_Retail_Store_Visit`) |
+| `18-case-cold-chain-record-page.png` | Case `00001026` Harbor & Vine cold-chain Case on FreshPath Case Record Page: Status New, Priority High, Cold Chain Temp F `46.5`, Owner Cold Chain Support Queue, and Task `Urgent Cold-Chain Quality Review` |
+| `19-cases-freshpath-support-list.png` | `FreshPath Retailer Support Cases` list view with Cases `00001026`, `00001027`, and `00001028` |
 
 ## 01 — Retail Store Visits list
 
@@ -141,5 +143,17 @@ Proves Conditional Component Visibility. Copper Kettle Grocers (Bronze) shows th
 ![Log Store Visit Flow Quick Action modal launched from Harbor & Vine Markets](17-account-log-store-visit-quick-action.png)
 
 Proves the Account Flow Quick Action. `Log Store Visit` launches Screen Flow `Log_Retail_Store_Visit` from Harbor & Vine Markets. The Account input starts at `--None--`.
+
+## 18 — Cold-chain Case record page
+
+![Harbor & Vine Cold Chain Case 00001026 on FreshPath Case Record Page with High priority and Urgent Cold-Chain Quality Review task](18-case-cold-chain-record-page.png)
+
+Proves v0.7.0 Service Cloud Case management from Deploy ID `0Afg800000RsF5lCAF` (149/149 components). FreshPath Distribution CRM Cases tab shows Case `00001026` `Harbor & Vine Cold Chain Temp Excursion - Dairy Pallet` for Harbor & Vine Markets: Status New, Priority High, Issue Category Cold Chain Issue, Cold Chain Temp F `46.5`, Owner Cold Chain Support Queue, and activity timeline Task `Urgent Cold-Chain Quality Review`.
+
+## 19 — FreshPath Retailer Support Cases list view
+
+![FreshPath Retailer Support Cases list view with 3 fictional Cases](19-cases-freshpath-support-list.png)
+
+Proves the Case list view. `FreshPath Retailer Support Cases` shows 3 fictional FreshPath Cases: `00001026` Harbor & Vine Markets High / Cold Chain Issue, `00001027` Cedar Hollow Market Medium / Short Shipment, and `00001028` Copper Kettle Grocers Low / Delivery Delay.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.

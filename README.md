@@ -23,6 +23,11 @@ Verified deployment summary from the live Developer Edition org (`freshpath-dev`
 - v0.4.0 deploy completed cleanly: **116/116 components** (Deploy ID `0Afg800000RW1xWCAT`)
 - v0.5.0 deploy completed cleanly: **128/128 components** (Deploy ID `0Afg800000RiW6HCAV`)
 - v0.6.0 deploy completed cleanly: **130/130 components**, 0 errors (Deploy ID `0Afg800000RnimjCAB`, Dec 25, 2026)
+- v0.7.0 deploy completed cleanly: **149/149 components**, 0 errors (Deploy ID `0Afg800000RsF5lCAF`, Dec 26, 2026)
+- Case record type `Retailer_Support_Case` (`012g8000006eUaDAAU`) Active
+- Queues live: `Cold_Chain_Support_Queue` (`00Gg800000Eabx3EAB`) and `Retailer_Orders_Support_Queue` (`00Gg800000Eabx4EAB`)
+- Flow `Case_Cold_Chain_Urgent_Escalation` Active (v1)
+- Day 14 live UAT UAT-106 through UAT-111 all PASS. Cold Chain Case `00001026` (`500g800002oRbs6AAC`, Harbor & Vine Markets, `46.5°F`, created with Priority Medium) auto-upgraded to Priority High, routed to Cold Chain Support Queue, and created High-priority Task `00Tg8000009lTpNEAU` (`Urgent Cold-Chain Quality Review`, due `2026-12-27`). `Require_Temp_For_Cold_Chain_Case` and `Require_Resolution_Summary_On_Close` both blocked invalid saves with `FIELD_CUSTOM_VALIDATION_EXCEPTION`.
 - Custom Metadata Type `Retailer_Tier_SLA__mdt` (`01Ig8000007G5nh`) deployed with Gold, Silver, and Bronze records
 - Flow `Order_Request_Tier_SLA_Escalation` Active
 - Live UAT: Bronze Submitted 120 units created a High Task due in 7 days; Gold Submitted 120 units created no escalation Task; Gold Submitted 300 units created a High Task due in 2 days
@@ -116,6 +121,14 @@ These captures are from the verified Developer Edition org. Each one maps to a S
 ![Log Store Visit Flow Quick Action modal launched from Harbor & Vine Markets](docs/screenshots/17-account-log-store-visit-quick-action.png)
 
 *17 — Flow Quick Action. `Log Store Visit` launches Screen Flow `Log_Retail_Store_Visit` from Harbor & Vine Markets. The Account input starts at `--None--`.*
+
+![Harbor & Vine Cold Chain Case 00001026 on FreshPath Case Record Page with High priority and Urgent Cold-Chain Quality Review task](docs/screenshots/18-case-cold-chain-record-page.png)
+
+*18 — Service Cloud Case record page. FreshPath Distribution CRM Cases tab shows Case `00001026` `Harbor & Vine Cold Chain Temp Excursion - Dairy Pallet` for Harbor & Vine Markets: Status New, Priority High, Issue Category Cold Chain Issue, Cold Chain Temp F `46.5`, Owner Cold Chain Support Queue, and activity timeline Task `Urgent Cold-Chain Quality Review`.*
+
+![FreshPath Retailer Support Cases list view with 3 fictional Cases](docs/screenshots/19-cases-freshpath-support-list.png)
+
+*19 — Case list view. `FreshPath Retailer Support Cases` shows 3 fictional FreshPath Cases: `00001026` Harbor & Vine Markets High / Cold Chain Issue, `00001027` Cedar Hollow Market Medium / Short Shipment, and `00001028` Copper Kettle Grocers Low / Delivery Delay.*
 
 ## Data model
 
@@ -289,7 +302,7 @@ Dashboard `FreshPath_Field_Snapshot` lives in `FreshPath_Dashboards` and uses `d
 
 ## UAT verification summary
 
-Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Account Dynamic Forms checks, and Day 14 Service Cloud Case checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions. The Dec 25, 2026 read-only live pass recorded PASS for UAT-101, UAT-102, UAT-103, UAT-104 Follow-Up Due visibility, and UAT-105 launch verification. The Active (&lt;30d) banner-hidden check and Flow submit path were not run, and no test records were created, edited, or deleted. Day 14 cases UAT-106 through UAT-111 cover the Case support process and record type, queues and assignment rule, Cold Chain Temp validation, Resolution Summary on Close validation, Cold-Chain Urgent Escalation Flow, and Case record page / list views.
+Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Account Dynamic Forms checks, and Day 14 Service Cloud Case checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions. The Dec 25, 2026 read-only live pass recorded PASS for UAT-101, UAT-102, UAT-103, UAT-104 Follow-Up Due visibility, and UAT-105 launch verification. The Active (&lt;30d) banner-hidden check and Flow submit path were not run, and no test records were created, edited, or deleted. Day 14 cases UAT-106 through UAT-111 cover the Case support process and record type, queues and assignment rule, Cold Chain Temp validation, Resolution Summary on Close validation, Cold-Chain Urgent Escalation Flow, and Case record page / list views. The Dec 26, 2026 live pass on Deploy ID `0Afg800000RsF5lCAF` recorded PASS for UAT-106 through UAT-111.
 
 Existing sample CSV rows still pass the expanded validation rules: follow-up and low-score visits already have notes, and every sample order request has a positive quantity.
 
@@ -353,7 +366,7 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 
 ## Screenshots
 
-The full live-org gallery (`01` through `17`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
+The full live-org gallery (`01` through `19`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
 
 ## License and data note
 
