@@ -24,7 +24,9 @@ Least privilege stays easier to review when profile clones are avoided. A recrui
 
 Required fields and master-detail relationship fields are omitted from field permissions because Salesforce does not allow field-level security on those fields. Roll-up summary and formula fields are readable and not editable.
 
-Each FreshPath permission set grants `recordTypeVisibilities` for `Opportunity.Distribution_Program`. Permission sets can make the record type visible. Default record type assignment remains a profile setting and is not stored in this repository.
+Each FreshPath permission set grants `recordTypeVisibilities` for `Opportunity.Distribution_Program` and `Case.Retailer_Support_Case`. Permission sets can make the record type visible. Default record type assignment remains a profile setting and is not stored in this repository.
+
+Case object permissions follow the same pattern as the other CRM objects: admins and operations admins receive create, read, edit, delete, view all, and modify all; field reps receive create, read, and edit; executives receive read-only access with View All. The four Case custom fields are editable for admins, operations, and field reps, and read-only for executives.
 
 Each FreshPath permission set also grants `customMetadataTypeAccesses` for `Retailer_Tier_SLA__mdt`. That access lets assigned users read the Gold, Silver, and Bronze SLA records used by `Order_Request_Tier_SLA_Escalation`.
 
@@ -50,6 +52,7 @@ Users higher in the hierarchy inherit access to records owned by users below the
 | --- | --- | --- | --- |
 | Account | Org default (typically Public Read/Write in Developer Edition) | Org default | Standard Sales Cloud account |
 | Opportunity | Controlled by parent Account or org default | Org default | Follows Account ownership |
+| Case | Org default | Org default | Standard Service Cloud Case; assignment rules route retailer Cases to queues |
 | `Retail_Store_Visit__c` | Controlled by Parent | Controlled by Parent | Master-detail to Account |
 | `Product_Order_Request__c` | Public Read/Write | Private | Lookup to Account so requests can be tracked independently |
 | `Product_Line__c` | Public Read/Write | Private | Catalog data used by many stores |

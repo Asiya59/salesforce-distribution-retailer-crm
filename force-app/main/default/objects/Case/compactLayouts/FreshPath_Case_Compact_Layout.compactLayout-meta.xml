@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FreshPath_Case_Compact_Layout</fullName>
+    <fields>CaseNumber</fields>
+    <fields>Subject</fields>
+    <fields>AccountId</fields>
+    <fields>Status</fields>
+    <fields>Priority</fields>
+    <fields>Issue_Category__c</fields>
+    <fields>Cold_Chain_Temp_F__c</fields>
+    <label>FreshPath Case Compact Layout</label>
+</CompactLayout>

@@ -2,6 +2,30 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.7.0] - 2026-12-26
+
+### Added
+
+- Case support process `FreshPath_Retailer_Support` using New (default), Working, Escalated, and Closed
+- Case record type `Retailer_Support_Case` bound to that support process, with Issue Category values Cold Chain Issue, Delivery Delay, Short Shipment, Damaged Goods, Billing Discrepancy, and Merchandising Request
+- Case custom fields `Issue_Category__c`, `Affected_Order_Request__c` (lookup to Product Order Request), `Cold_Chain_Temp_F__c`, and `Resolution_Summary__c`
+- Queues `Cold_Chain_Support_Queue` and `Retailer_Orders_Support_Queue`, plus active Case assignment rule `FreshPath Retailer Case Routing`
+- Case validation rules `Require_Temp_For_Cold_Chain_Case` and `Require_Resolution_Summary_On_Close`
+- Record-triggered Flow `Case_Cold_Chain_Urgent_Escalation` that sets Priority to High and creates an Urgent Cold-Chain Quality Review Task due the next day
+- Case page layout `FreshPath Retailer Support Layout`, compact layout `FreshPath_Case_Compact_Layout`, list views `Cold_Chain_Open_Cases` and `FreshPath_Retailer_Support_Cases`, and Lightning record page `FreshPath_Case_Record_Page`
+- Cases tab on `FreshPath_Distribution_CRM`
+- Fictional `data/sample_cases.csv` with 6 FreshPath Foods retailer support Cases and `data/case_dataloader_mapping.sdl`
+- Day 14 UAT cases UAT-106 through UAT-111 for the support process and record type, queues and assignment rule, Cold Chain Temp validation, Resolution Summary on Close validation, Cold-Chain Urgent Escalation Flow, and Case record page / list views
+
+### Changed
+
+- Granted Case object permissions, `Case.Retailer_Support_Case` record type visibility, and the four new Case custom field permissions on `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only` (read-only for Executive, read/edit for the others)
+- Set the Case View override to `FreshPath_Case_Record_Page` for Large form factor
+- Updated README, skills matrix, architecture notes, security model, sample data notes, and the build plan for the v0.7.0 Service Cloud retailer support Case release
+- Documented the verified v0.7.0 live deploy (**149/149 components**, 0 errors, Deploy ID `0Afg800000RsF5lCAF`, Dec 26, 2026)
+- Recorded Day 14 live UAT: UAT-106 through UAT-111 PASS. Queues `Cold_Chain_Support_Queue` (`00Gg800000Eabx3EAB`) and `Retailer_Orders_Support_Queue` (`00Gg800000Eabx4EAB`) are live. Record type `Retailer_Support_Case` (`012g8000006eUaDAAU`) is Active. Flow `Case_Cold_Chain_Urgent_Escalation` v1 is Active. Cold Chain Case `00001026` (`500g800002oRbs6AAC`) auto-upgraded from Priority Medium to High, routed to Cold Chain Support Queue, and created High-priority Task `00Tg8000009lTpNEAU` due `2026-12-27`. Both Case validation rules blocked invalid saves with `FIELD_CUSTOM_VALIDATION_EXCEPTION`
+- Added live Developer Edition screenshots `18` and `19` for the Harbor & Vine cold-chain Case record page and the `FreshPath Retailer Support Cases` list view
+
 ## [0.6.0] - 2026-12-25
 
 ### Added

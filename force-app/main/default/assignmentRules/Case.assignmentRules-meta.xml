@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignmentRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <assignmentRule>
+        <fullName>FreshPath Retailer Case Routing</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <assignedTo>Cold_Chain_Support_Queue</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Case.Issue_Category__c</field>
+                <operation>equals</operation>
+                <value>Cold Chain Issue, Damaged Goods</value>
+            </criteriaItems>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Retailer_Orders_Support_Queue</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Case.Issue_Category__c</field>
+                <operation>equals</operation>
+                <value>Delivery Delay, Short Shipment, Billing Discrepancy</value>
+            </criteriaItems>
+        </ruleEntry>
+    </assignmentRule>
+</AssignmentRules>

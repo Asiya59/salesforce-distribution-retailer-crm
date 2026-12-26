@@ -115,16 +115,25 @@ Status: **Completed** in v0.6.0
 - Day 13 UAT cases UAT-101 through UAT-105.
 - Live deploy ID `0Afg800000RnimjCAB` (**130/130 components**, 0 errors, Dec 25, 2026) and screenshots `15`, `15b`, `16`, and `17`.
 
-## Day 14 — Release notes and portfolio polish
+## Day 14 — Service Cloud retailer support Case management
 
-Status: **Completed** in v0.3.0. v0.6.0 README, changelog, skills matrix, architecture notes, and live screenshots are updated for Dynamic Forms, Conditional Visibility, Dynamic Actions, and Flow Quick Actions.
+Status: **Completed** in v0.7.0. Earlier Day 14 release-notes polish from v0.3.0 remains in place, and later releases through v0.6.0 stay documented.
 
-- Recruiter-ready `README.md` with data model, skills matrix, Flows, security, reports, UAT, and screenshots.
-- `CHANGELOG.md` version 0.3.0, with later releases through 0.6.0.
-- Skills matrix in `docs/ADMIN_SKILLS_MATRIX.md`.
+- Case support process `FreshPath_Retailer_Support` with New (default), Working, Escalated, and Closed.
+- Case record type `Retailer_Support_Case` with Issue Category values for cold chain, delivery, shipment, damage, billing, and merchandising.
+- Case fields `Issue_Category__c`, `Affected_Order_Request__c`, `Cold_Chain_Temp_F__c`, and `Resolution_Summary__c`.
+- Queues `Cold_Chain_Support_Queue` and `Retailer_Orders_Support_Queue`, plus active assignment rule `FreshPath Retailer Case Routing`.
+- Validation rules `Require_Temp_For_Cold_Chain_Case` and `Require_Resolution_Summary_On_Close`.
+- Record-triggered Flow `Case_Cold_Chain_Urgent_Escalation`.
+- Case layout, compact layout, list views, Lightning record page, and Cases tab on FreshPath Distribution CRM.
+- Case object, record type, and field access on the five FreshPath permission sets.
+- Fictional `data/sample_cases.csv` and `data/case_dataloader_mapping.sdl`.
+- Day 14 UAT cases UAT-106 through UAT-111.
+- Live deploy ID `0Afg800000RsF5lCAF` (**149/149 components**, 0 errors, Dec 26, 2026) and screenshots `18` and `19`.
 
 ## Next verification
 
+- Day 14 live UAT UAT-106 through UAT-111 is recorded as PASS in `docs/UAT_TEST_CASES.md`.
 - Day 13 live read-only UAT is recorded in `docs/UAT_TEST_CASES.md`. Remaining optional checks: hide the Visit Follow-Up Alert banner after a visit in the last 30 days, and submit the Flow Quick Actions if a later pass is allowed to create records.
 - Earlier cases in `docs/UAT_TEST_CASES.md` and `docs/UAT_TEST_PLAN.md` remain available for a full regression pass.
 - Log defects under `docs/` if a later live org pass finds any.

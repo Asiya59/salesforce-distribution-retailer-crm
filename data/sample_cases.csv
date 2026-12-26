@@ -1,0 +1,7 @@
+Subject,Account.External_Id__c,Status,Origin,Priority,Issue_Category__c,Cold_Chain_Temp_F__c,Description,Resolution_Summary__c,RecordType.DeveloperName
+Harbor & Vine dairy cooler above range,FPF-1001,New,Phone,Medium,Cold Chain Issue,46.2,Harbor & Vine Markets reported dairy cases arriving warmer than the FreshPath Foods cold-chain target.,,Retailer_Support_Case
+Blue Heron frozen delivery delay,FPF-1005,Working,Email,Medium,Delivery Delay,,Blue Heron Fresh Mart said the frozen reset truck missed the morning receiving window.,,Retailer_Support_Case
+Copper Kettle short produce shipment,FPF-1006,New,Phone,Medium,Short Shipment,,Copper Kettle Grocers received 12 of 18 requested produce cases on the weekly drop.,,Retailer_Support_Case
+Cedar Hollow damaged bakery cases,FPF-1010,Escalated,Email,High,Damaged Goods,,Cedar Hollow Market found crushed bakery cartons on the last FreshPath Foods delivery.,,Retailer_Support_Case
+Harbor & Vine invoice quantity mismatch,FPF-1001,Working,Email,Medium,Billing Discrepancy,,Harbor & Vine Markets was billed for 48 dairy cases but received 42.,,Retailer_Support_Case
+Blue Heron endcap merchandising request,FPF-1005,Closed,Phone,Low,Merchandising Request,,Blue Heron Fresh Mart asked for a weekend beverage endcap reset.,FreshPath Foods reset the beverage endcap and confirmed shelf tags with the store manager.,Retailer_Support_Case
