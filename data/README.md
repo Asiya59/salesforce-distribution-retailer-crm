@@ -10,12 +10,14 @@ All records in this folder are fictional. They were created for Data Loader prac
 - `product_lines.csv` — 10 fictional FreshPath Foods product lines
 - `store_product_assortments.csv` — 26 fictional junction rows. CSV headers use `Account__r.External_Id__c` and `Product_Line__r.External_Id__c` so `sf data upsert bulk` can resolve parent Accounts (`FPF-1001` through `FPF-1015`) and Product Lines (`FPF-PL-3001` through `FPF-PL-3010`)
 - `sample_opportunities.csv` — 8 fictional FreshPath Foods distribution opportunities linked by `Account.External_Id__c` (`FPF-1001` through `FPF-1015`)
+- `sample_cases.csv` — 6 fictional FreshPath Foods retailer support Cases linked by `Account.External_Id__c` for Harbor & Vine Markets, Blue Heron Fresh Mart, Copper Kettle Grocers, and Cedar Hollow Market
 - `account_dataloader_mapping.sdl` — Data Loader field mapping for the account file
 - `store_visit_dataloader_mapping.sdl` — Data Loader field mapping for the visit file
 - `order_request_dataloader_mapping.sdl` — Data Loader field mapping for the order request file
 - `product_line_dataloader_mapping.sdl` — Data Loader field mapping for the product line file
 - `store_product_assortment_dataloader_mapping.sdl` — Data Loader field mapping for the assortment file, using CSV headers `Account__r.External_Id__c` and `Product_Line__r.External_Id__c`
 - `opportunity_dataloader_mapping.sdl` — Data Loader field mapping for the opportunity file, using CSV header `Account.External_Id__c`
+- `case_dataloader_mapping.sdl` — Data Loader field mapping for the Case file, using CSV header `Account.External_Id__c`
 
 `sample_retail_accounts.csv` uses full US state names and `BillingCountry=United States` so it loads on orgs with State and Country/Territory Picklists enabled. The CSV files use LF line endings so `sf data upsert bulk` can read them without conversion.
 
@@ -24,6 +26,8 @@ All records in this folder are fictional. They were created for Data Loader prac
 `product_lines.csv` uses Category values Dairy & Cheese, Fresh Produce, Deli & Prepared, Beverages, Bakery, and Plant-Based. `store_product_assortments.csv` keeps Active rows at Wholesale Unit Price greater than 0 and Shelf Facings of at least 1 so they pass `Active_Assortment_Price_Facings`.
 
 `sample_opportunities.csv` uses Opportunity field API names `StageName`, `CloseDate`, `Amount`, `Program_Type__c`, `Estimated_Weekly_Volume__c`, and `Target_Shelf_Date__c`. Program Type values are New Store Setup, Seasonal Program, and Restock Agreement. Close Dates are in 2027. Rows in Proposal/Price Quote, Negotiation/Review, and Closed Won include a Target Shelf Date so they pass `Require_Target_Shelf_Date_At_Proposal`. After import, set Record Type to Distribution Program so the FreshPath Distribution Program Path appears on those records.
+
+`sample_cases.csv` uses Case field API names `Status`, `Origin`, `Priority`, `Issue_Category__c`, `Cold_Chain_Temp_F__c`, `Description`, `Resolution_Summary__c`, and `RecordType.DeveloperName`. Status values are New, Working, Escalated, and Closed. The Cold Chain Issue row includes Cold Chain Temp F so it passes `Require_Temp_For_Cold_Chain_Case`. The Closed row includes Resolution Summary so it passes `Require_Resolution_Summary_On_Close`. Enable assignment rules on insert so `FreshPath Retailer Case Routing` can assign queue-owned Cases.
 
 ## Import order
 
@@ -34,5 +38,6 @@ All records in this folder are fictional. They were created for Data Loader prac
 5. Insert `product_lines.csv` into Product Line.
 6. Insert `store_product_assortments.csv` into Store Product Assortment.
 7. Insert `sample_opportunities.csv` into Opportunity.
+8. Insert `sample_cases.csv` into Case.
 
-The visit and order request files use `Account_External_Id__c` so Data Loader can find the parent Account without Salesforce record Ids. The assortment file uses Bulk API relationship headers `Account__r.External_Id__c` and `Product_Line__r.External_Id__c`. The opportunity file uses `Account.External_Id__c` for the same parent lookup.
+The visit and order request files use `Account_External_Id__c` so Data Loader can find the parent Account without Salesforce record Ids. The assortment file uses Bulk API relationship headers `Account__r.External_Id__c` and `Product_Line__r.External_Id__c`. The opportunity and Case files use `Account.External_Id__c` for the same parent lookup.

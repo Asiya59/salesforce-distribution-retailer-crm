@@ -1,12 +1,12 @@
 # FreshPath Foods Distribution & Retailer CRM
 
-This repository is a Salesforce Administrator portfolio project for a fictional company, **FreshPath Foods**. FreshPath is a regional food distributor that sells to grocery and retail accounts. The org model tracks distributor accounts, sales opportunities, store visits, product order requests, product lines, and store assortments.
+This repository is a Salesforce Administrator portfolio project for a fictional company, **FreshPath Foods**. FreshPath is a regional food distributor that sells to grocery and retail accounts. The org model tracks distributor accounts, sales opportunities, store visits, product order requests, product lines, store assortments, and retailer support cases.
 
 All names, accounts, and sample records are fictional. This project does not contain real employer, customer, or confidential data.
 
 ## Executive summary
 
-v0.6.0 upgrades `FreshPath_Retailer_Account_Page` to Dynamic Forms, Conditional Component Visibility, Dynamic Actions, and Account Flow Quick Actions on top of the v0.5.0 Custom Metadata Type release. v0.5.0 added `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation`. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
+v0.7.0 adds Service Cloud retailer support Case management: support process `FreshPath_Retailer_Support`, record type `Retailer_Support_Case`, Case queues and assignment rule `FreshPath Retailer Case Routing`, cold-chain and close validation, and record-triggered Flow `Case_Cold_Chain_Urgent_Escalation`. v0.6.0 upgrades `FreshPath_Retailer_Account_Page` to Dynamic Forms, Conditional Component Visibility, Dynamic Actions, and Account Flow Quick Actions on top of the v0.5.0 Custom Metadata Type release. v0.5.0 added `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation`. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
 
 A hiring manager can review the metadata, sample data, security model, UAT plan, and skills matrix in this repository without org access.
 
@@ -127,7 +127,10 @@ erDiagram
     ACCOUNT ||--o{ STORE_PRODUCT_ASSORTMENT : "master-detail"
     PRODUCT_LINE ||--o{ STORE_PRODUCT_ASSORTMENT : "master-detail"
     ACCOUNT ||--o{ TASK : "follow-up"
+    ACCOUNT ||--o{ CASE : "support"
+    PRODUCT_ORDER_REQUEST ||--o{ CASE : "Affected_Order_Request__c"
     OPPORTUNITY ||--o{ TASK : "onboarding"
+    CASE ||--o{ TASK : "cold-chain review"
     ACCOUNT }o--o| RETAILER_TIER_SLA : "Distributor_Tier__c"
 
     ACCOUNT {
@@ -188,9 +191,18 @@ erDiagram
         boolean Cold_Chain_Priority__c
         textarea SLA_Summary__c
     }
+
+    CASE {
+        string CaseNumber
+        picklist Status
+        picklist Issue_Category__c
+        lookup Affected_Order_Request__c
+        number Cold_Chain_Temp_F__c
+        textarea Resolution_Summary__c
+    }
 ```
 
-`Store_Product_Assortment__c` is the many-to-many junction between Account and Product Line. `Retailer_Tier_SLA__mdt` stores Gold, Silver, and Bronze SLA values that Flow reads by `Account.Distributor_Tier__c`.
+`Store_Product_Assortment__c` is the many-to-many junction between Account and Product Line. `Retailer_Tier_SLA__mdt` stores Gold, Silver, and Bronze SLA values that Flow reads by `Account.Distributor_Tier__c`. Case uses standard Account lookup plus `Affected_Order_Request__c` to the related Product Order Request.
 
 ## Salesforce Admin skills matrix
 
@@ -198,13 +210,14 @@ erDiagram
 | --- | --- |
 | Custom objects and relationships | Lookup, master-detail, and many-to-many junction |
 | Formula and roll-up summary fields | Account visit metrics, assortment revenue, days until delivery |
-| Validation rules | Visit notes, order quantity, delivery date, active assortment price and facings |
-| Flow automation | 7 active Flows: record-triggered, screen, and scheduled |
+| Validation rules | Visit notes, order quantity, delivery date, active assortment price and facings, cold-chain temperature, Case resolution summary |
+| Flow automation | 8 active Flows: record-triggered, screen, and scheduled |
+| Service Cloud Case management | Support process, Retailer Support Case record type, queues, assignment rule, Case record page |
 | Custom Metadata Types | Retailer Tier SLA records drive visit cadence, follow-up days, and large-order thresholds |
 | Security and governance | Roles, permission sets, permission set group, sharing rules, FLS, custom metadata access |
 | Approval and duplicates | Large order approval and Account matching/duplicate rules |
 | Reports and dashboards | Public report folder, 4 reports, logged-in user dashboard |
-| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account Dynamic Forms page, Opportunity record page |
+| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account Dynamic Forms page, Opportunity record page, Case record page |
 | Dynamic Forms and visibility | Account field sections, Gold Tier and Visit Follow-Up banners, Dynamic Actions, Flow Quick Actions |
 | Sales process and Path | Opportunity sales process, Distribution Program record type, Path key fields, and Guidance for Success |
 | Data management | Fictional CSVs with External Id upserts |
@@ -223,6 +236,7 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 | `Weekly_Overdue_Store_Visit_Reminder` | Scheduled, Mondays 8:00 | Creates a Weekly Store Visit Check-In Task for FreshPath Accounts with no visits |
 | `Create_Product_Order_Request` | Screen Flow | Lets a field rep create a Product Order Request and shows a confirmation screen |
 | `Order_Request_Tier_SLA_Escalation` | Record-triggered after save | Creates a Tier SLA Escalation Review Task when a Submitted request meets the Account tier large-order threshold |
+| `Case_Cold_Chain_Urgent_Escalation` | Record-triggered after save | Sets Case Priority to High and creates an Urgent Cold-Chain Quality Review Task when Issue Category is Cold Chain Issue and Status is not Closed |
 
 ## Account Dynamic Forms, banners, and Quick Actions
 
@@ -240,6 +254,15 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 - Path `FreshPath_Distribution_Program_Path` shows up to five key fields and Guidance for Success on each open stage and Closed Won.
 - Lightning record page `FreshPath_Opportunity_Record_Page` includes the highlights panel, Path, record detail, related lists, and activity timeline.
 - Compact layout `FreshPath_Opportunity_Compact_Layout` and list view `FreshPath_Distribution_Pipeline` support the Opportunity highlights panel and open pipeline review.
+
+## Service Cloud retailer support Cases
+
+- Support process `FreshPath_Retailer_Support` uses New (default), Working, Escalated, and Closed.
+- Record type `Retailer_Support_Case` binds that support process and exposes Issue Category values Cold Chain Issue, Delivery Delay, Short Shipment, Damaged Goods, Billing Discrepancy, and Merchandising Request.
+- Assignment rule `FreshPath Retailer Case Routing` sends Cold Chain Issue and Damaged Goods Cases to `Cold_Chain_Support_Queue`, and Delivery Delay, Short Shipment, and Billing Discrepancy Cases to `Retailer_Orders_Support_Queue`.
+- Validation requires Cold Chain Temp F on Cold Chain Issue Cases and Resolution Summary when Status is Closed.
+- Flow `Case_Cold_Chain_Urgent_Escalation` sets Priority to High and creates an Urgent Cold-Chain Quality Review Task due the next day.
+- Lightning record page `FreshPath_Case_Record_Page` includes highlights, details, related lists, and the activity timeline. List views `Cold_Chain_Open_Cases` and `FreshPath_Retailer_Support_Cases` support queue review. The FreshPath Distribution CRM app includes the Cases tab.
 
 ## Security and governance
 
@@ -266,7 +289,7 @@ Dashboard `FreshPath_Field_Snapshot` lives in `FreshPath_Dashboards` and uses `d
 
 ## UAT verification summary
 
-Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, and Day 13 Account Dynamic Forms checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions. The Dec 25, 2026 read-only live pass recorded PASS for UAT-101, UAT-102, UAT-103, UAT-104 Follow-Up Due visibility, and UAT-105 launch verification. The Active (&lt;30d) banner-hidden check and Flow submit path were not run, and no test records were created, edited, or deleted.
+Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Account Dynamic Forms checks, and Day 14 Service Cloud Case checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions. The Dec 25, 2026 read-only live pass recorded PASS for UAT-101, UAT-102, UAT-103, UAT-104 Follow-Up Due visibility, and UAT-105 launch verification. The Active (&lt;30d) banner-hidden check and Flow submit path were not run, and no test records were created, edited, or deleted. Day 14 cases UAT-106 through UAT-111 cover the Case support process and record type, queues and assignment rule, Cold Chain Temp validation, Resolution Summary on Close validation, Cold-Chain Urgent Escalation Flow, and Case record page / list views.
 
 Existing sample CSV rows still pass the expanded validation rules: follow-up and low-score visits already have notes, and every sample order request has a positive quantity.
 
@@ -301,7 +324,7 @@ sf project deploy start --source-dir force-app --target-org freshpath-dev
 sf org assign permset --name Distribution_CRM_Admin --target-org freshpath-dev
 ```
 
-6. In Setup, confirm all seven Flows are Active. If a Flow is inactive after deploy, activate it.
+6. In Setup, confirm all eight Flows are Active. If a Flow is inactive after deploy, activate it.
 7. Open the App Launcher and switch to **FreshPath Distribution CRM**.
 8. Import sample data with Data Loader in this order:
    - `data/sample_retail_accounts.csv` → Account
@@ -310,6 +333,7 @@ sf org assign permset --name Distribution_CRM_Admin --target-org freshpath-dev
    - `data/product_lines.csv` → Product Line
    - `data/store_product_assortments.csv` → Store Product Assortment
    - `data/sample_opportunities.csv` → Opportunity
+   - `data/sample_cases.csv` → Case
 
 After each later change in the org, retrieve the metadata and commit it:
 
@@ -322,9 +346,9 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 - [Architecture](docs/ARCHITECTURE.md) — data model, security, and automation
 - [Security model](docs/SECURITY_MODEL.md) — profiles, permission sets, roles, OWD, and FLS
 - [Admin skills matrix](docs/ADMIN_SKILLS_MATRIX.md) — job requirements mapped to metadata files
-- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, Day 12 Custom Metadata Type checks, and Day 13 Dynamic Forms checks
+- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Dynamic Forms checks, and Day 14 Service Cloud Case checks
 - [UAT test plan](docs/UAT_TEST_PLAN.md) — v0.3.0 end-to-end checks
-- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process, Day 12 tier SLA automation, and Day 13 Account Dynamic Forms
+- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process, Day 12 tier SLA automation, Day 13 Account Dynamic Forms, and Day 14 Service Cloud Case management
 - [Changelog](CHANGELOG.md)
 
 ## Screenshots

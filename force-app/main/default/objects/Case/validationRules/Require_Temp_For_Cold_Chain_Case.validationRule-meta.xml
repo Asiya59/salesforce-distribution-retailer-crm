@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Temp_For_Cold_Chain_Case</fullName>
+    <active>true</active>
+    <description>Requires a recorded Fahrenheit temperature when Issue Category is Cold Chain Issue.</description>
+    <errorConditionFormula>ISPICKVAL(Issue_Category__c, "Cold Chain Issue") &amp;&amp; ISBLANK(Cold_Chain_Temp_F__c)</errorConditionFormula>
+    <errorDisplayField>Cold_Chain_Temp_F__c</errorDisplayField>
+    <errorMessage>Cold Chain Temp F is required when Issue Category is Cold Chain Issue.</errorMessage>
+</ValidationRule>

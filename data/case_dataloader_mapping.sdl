@@ -1,0 +1,15 @@
+# FreshPath Foods sample Case insert mapping
+# Import accounts first. This mapping uses the Account External Id relationship.
+# Left side = CSV column, right side = Salesforce field API name
+# Use this file in Data Loader after choosing Insert and Case.
+# Enable assignment rules so FreshPath Retailer Case Routing can send cases to queues.
+Subject=Subject
+Account.External_Id__c=Account.External_Id__c
+Status=Status
+Origin=Origin
+Priority=Priority
+Issue_Category__c=Issue_Category__c
+Cold_Chain_Temp_F__c=Cold_Chain_Temp_F__c
+Description=Description
+Resolution_Summary__c=Resolution_Summary__c
+RecordType.DeveloperName=RecordType.DeveloperName

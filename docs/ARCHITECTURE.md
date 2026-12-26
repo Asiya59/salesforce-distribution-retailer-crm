@@ -1,6 +1,6 @@
 # Architecture
 
-FreshPath Foods is a fictional regional food distributor. This Salesforce org model supports the sales team that manages grocery and retail accounts, logs store visits, and tracks product order requests.
+FreshPath Foods is a fictional regional food distributor. This Salesforce org model supports the sales team that manages grocery and retail accounts, logs store visits, tracks product order requests, and handles retailer support cases.
 
 No real customer, employer, or confidential data is used in this project.
 
@@ -16,6 +16,9 @@ erDiagram
     ACCOUNT ||--o{ STORE_PRODUCT_ASSORTMENT : "master-detail"
     PRODUCT_LINE ||--o{ STORE_PRODUCT_ASSORTMENT : "master-detail"
     ACCOUNT ||--o{ TASK : "follow-up"
+    ACCOUNT ||--o{ CASE : "support"
+    PRODUCT_ORDER_REQUEST ||--o{ CASE : "Affected_Order_Request__c"
+    CASE ||--o{ TASK : "cold-chain review"
     ACCOUNT }o--o| RETAILER_TIER_SLA : "Distributor_Tier__c"
 
     ACCOUNT {
@@ -81,6 +84,15 @@ erDiagram
         boolean Cold_Chain_Priority__c
         textarea SLA_Summary__c
     }
+
+    CASE {
+        string CaseNumber
+        picklist Status
+        picklist Issue_Category__c
+        lookup Affected_Order_Request__c
+        number Cold_Chain_Temp_F__c
+        textarea Resolution_Summary__c
+    }
 ```
 
 ### Account
@@ -131,17 +143,25 @@ Account roll-up summaries count visits, store the latest `Visit_Date__c`, and co
 
 Gold uses a 14-day visit cadence, 2-day follow-up, threshold 250, and cold-chain priority. Silver uses 30 days, 4-day follow-up, threshold 150, and cold-chain priority. Bronze uses 60 days, 7-day follow-up, threshold 100, and standard fulfillment.
 
+### Case
+
+Case tracks fictional FreshPath Foods retailer support work. Support process `FreshPath_Retailer_Support` uses New, Working, Escalated, and Closed. Record type `Retailer_Support_Case` binds that process and exposes Issue Category values Cold Chain Issue, Delivery Delay, Short Shipment, Damaged Goods, Billing Discrepancy, and Merchandising Request.
+
+Custom fields capture Issue Category, Affected Order Request, Cold Chain Temp F, and Resolution Summary. Validation rule `Require_Temp_For_Cold_Chain_Case` requires Cold Chain Temp F when Issue Category is Cold Chain Issue. Validation rule `Require_Resolution_Summary_On_Close` requires Resolution Summary when Status is Closed.
+
+Assignment rule `FreshPath Retailer Case Routing` sends Cold Chain Issue and Damaged Goods Cases to `Cold_Chain_Support_Queue`, and Delivery Delay, Short Shipment, and Billing Discrepancy Cases to `Retailer_Orders_Support_Queue`. Lightning record page `FreshPath_Case_Record_Page` shows highlights, details, related lists, and the activity timeline.
+
 ## Security model
 
 This project uses permission sets for access instead of cloning profiles.
 
 | Permission set | Intended user | Access pattern |
 | --- | --- | --- |
-| Distribution CRM Admin | Salesforce Admin | Create, read, edit, delete, view all, and modify all on the CRM objects. Can edit credit limit and distributor tier. |
-| FreshPath Operations Admin | Operations admin | Same administration pattern, including Product Line and Store Product Assortment. |
-| Field Sales Rep Access | Field sales | Create, read, and edit accounts, opportunities, visits, and order requests. Cannot delete records. Can view credit limit and distributor tier, but cannot edit those fields. |
-| FreshPath Field Rep | Field sales | Least-privilege field access, including product lines and assortments. Included in `FreshPath_Field_Operations_PSG`. |
-| FreshPath Executive Read Only | Executives | Read-only access across FreshPath objects, fields, and tabs. |
+| Distribution CRM Admin | Salesforce Admin | Create, read, edit, delete, view all, and modify all on the CRM objects, including Case. Can edit credit limit and distributor tier. |
+| FreshPath Operations Admin | Operations admin | Same administration pattern, including Product Line, Store Product Assortment, and Case. |
+| Field Sales Rep Access | Field sales | Create, read, and edit accounts, opportunities, visits, order requests, and Cases. Cannot delete records. Can view credit limit and distributor tier, but cannot edit those fields. |
+| FreshPath Field Rep | Field sales | Least-privilege field access, including product lines, assortments, and Cases. Included in `FreshPath_Field_Operations_PSG`. |
+| FreshPath Executive Read Only | Executives | Read-only access across FreshPath objects, fields, and tabs, including Case. |
 
 Role hierarchy, sharing rules, OWD, and FLS details are in [Security model](SECURITY_MODEL.md).
 
@@ -170,9 +190,11 @@ The start condition uses "only when a record is updated to meet the condition re
 
 `Order_Request_Tier_SLA_Escalation` is a record-triggered after-save Flow on `Product_Order_Request__c`. It runs when Request Status becomes Submitted. The Flow gets the related Account, reads `Distributor_Tier__c`, and loads the matching `Retailer_Tier_SLA__mdt` record. When Requested Quantity is greater than or equal to `Large_Order_Threshold_Qty__c`, it creates a high-priority Tier SLA Escalation Review Task for the Account owner. The Task due date is today plus the tier `Follow_Up_Task_Days__c` value. The start condition uses "only when a record is updated to meet the condition requirements," so later edits to the same Submitted request do not create duplicate escalation Tasks.
 
+`Case_Cold_Chain_Urgent_Escalation` is a record-triggered after-save Flow on Case. It runs when Issue Category is Cold Chain Issue and Status is not Closed. The Flow updates the triggering Case to Priority High and creates a high-priority Task with subject `Urgent Cold-Chain Quality Review`, related to the Case, due one day after today. The Task description includes the Case Subject and Cold Chain Temp F. The start condition uses "only when a record is updated to meet the condition requirements," so later edits to the same open cold-chain Case do not create duplicate Tasks.
+
 Approval process `Large_Order_Request_Approval` routes Submitted requests with quantity 50 or more. The submitter picks the approver, so no username is stored in metadata.
 
-The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Opportunities, Retail Store Visits, Product Order Requests, Product Lines, Store Product Assortments, Tasks, Reports, and Dashboards. Permission sets grant visibility to that app.
+The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Opportunities, Cases, Retail Store Visits, Product Order Requests, Product Lines, Store Product Assortments, Tasks, Reports, and Dashboards. Permission sets grant visibility to that app.
 
 ## Deployment notes
 
