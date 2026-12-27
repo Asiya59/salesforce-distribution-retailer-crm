@@ -1,6 +1,6 @@
 # Architecture
 
-FreshPath Foods is a fictional regional food distributor. This Salesforce org model supports the sales team that manages grocery and retail accounts, logs store visits, tracks product order requests, and handles retailer support cases.
+FreshPath Foods is a fictional regional food distributor. This Salesforce org model supports the sales team that intakes new retailer Leads, manages grocery and retail accounts, logs store visits, tracks product order requests, and handles retailer support cases.
 
 No real customer, employer, or confidential data is used in this project.
 
@@ -10,6 +10,8 @@ Standard Sales Cloud objects hold the core commercial relationship. Custom objec
 
 ```mermaid
 erDiagram
+    LEAD ||--o{ TASK : "high-volume intake"
+    LEAD }o--o| ACCOUNT : "converts to"
     ACCOUNT ||--o{ OPPORTUNITY : "has"
     ACCOUNT ||--o{ RETAIL_STORE_VISIT : "master-detail"
     ACCOUNT ||--o{ PRODUCT_ORDER_REQUEST : "lookup"
@@ -20,6 +22,16 @@ erDiagram
     PRODUCT_ORDER_REQUEST ||--o{ CASE : "Affected_Order_Request__c"
     CASE ||--o{ TASK : "cold-chain review"
     ACCOUNT }o--o| RETAILER_TIER_SLA : "Distributor_Tier__c"
+
+    LEAD {
+        string Company
+        picklist Status
+        picklist Retailer_Segment__c
+        number Estimated_Weekly_Cases__c
+        number Store_Count__c
+        boolean Cold_Chain_Required__c
+        picklist Preferred_Distributor_Tier__c
+    }
 
     ACCOUNT {
         string Name
@@ -95,6 +107,14 @@ erDiagram
     }
 ```
 
+### Lead
+
+Lead captures fictional FreshPath Foods new-retailer intake. Custom fields store Retailer Segment, Estimated Weekly Cases, Store Count, Cold Chain Required, and Preferred Distributor Tier. Preferred Distributor Tier uses Gold, Silver, and Bronze to match `Account.Distributor_Tier__c`. Field history tracks Status, `Retailer_Segment__c`, and `Estimated_Weekly_Cases__c`.
+
+Validation rule `Require_Weekly_Cases_When_Qualified` requires Estimated Weekly Cases when Status is Working - Contacted or Closed - Converted. Assignment rule `FreshPath Lead Routing` sends Leads with Estimated Weekly Cases 200 or more or Store Count 5 or more to `New_Retailer_Leads_Queue`, with a fallback entry to the same queue. Lightning record page `FreshPath_Lead_Record_Page` shows highlights, details, related lists, and the activity timeline.
+
+Lead conversion field mapping is a manual Setup step. Restricted picklist `Account.Distributor_Tier__c` cannot receive `Preferred_Distributor_Tier__c` until that Account field is unrestricted. `Store_Count__c` can map to `Account.Active_Retail_Locations__c` after both Number fields share precision and scale.
+
 ### Account
 
 Account is the distributor or retail customer. Custom fields capture:
@@ -157,11 +177,11 @@ This project uses permission sets for access instead of cloning profiles.
 
 | Permission set | Intended user | Access pattern |
 | --- | --- | --- |
-| Distribution CRM Admin | Salesforce Admin | Create, read, edit, delete, view all, and modify all on the CRM objects, including Case. Can edit credit limit and distributor tier. |
-| FreshPath Operations Admin | Operations admin | Same administration pattern, including Product Line, Store Product Assortment, and Case. |
-| Field Sales Rep Access | Field sales | Create, read, and edit accounts, opportunities, visits, order requests, and Cases. Cannot delete records. Can view credit limit and distributor tier, but cannot edit those fields. |
-| FreshPath Field Rep | Field sales | Least-privilege field access, including product lines, assortments, and Cases. Included in `FreshPath_Field_Operations_PSG`. |
-| FreshPath Executive Read Only | Executives | Read-only access across FreshPath objects, fields, and tabs, including Case. |
+| Distribution CRM Admin | Salesforce Admin | Create, read, edit, delete, view all, and modify all on the CRM objects, including Lead and Case. Can edit credit limit and distributor tier. |
+| FreshPath Operations Admin | Operations admin | Same administration pattern, including Product Line, Store Product Assortment, Lead, and Case. |
+| Field Sales Rep Access | Field sales | Create, read, and edit accounts, Leads, opportunities, visits, order requests, and Cases. Cannot delete records. Can view credit limit and distributor tier, but cannot edit those fields. |
+| FreshPath Field Rep | Field sales | Least-privilege field access, including product lines, assortments, Leads, and Cases. Included in `FreshPath_Field_Operations_PSG`. |
+| FreshPath Executive Read Only | Executives | Read-only access across FreshPath objects, fields, and tabs, including Lead and Case. |
 
 Role hierarchy, sharing rules, OWD, and FLS details are in [Security model](SECURITY_MODEL.md).
 
@@ -192,9 +212,11 @@ The start condition uses "only when a record is updated to meet the condition re
 
 `Case_Cold_Chain_Urgent_Escalation` is a record-triggered after-save Flow on Case. It runs when Issue Category is Cold Chain Issue and Status is not Closed. The Flow updates the triggering Case to Priority High and creates a high-priority Task with subject `Urgent Cold-Chain Quality Review`, related to the Case, due one day after today. The Task description includes the Case Subject and Cold Chain Temp F. The start condition uses "only when a record is updated to meet the condition requirements," so later edits to the same open cold-chain Case do not create duplicate Tasks.
 
+`Lead_High_Volume_Intake_Task` is a record-triggered after-save Flow on Lead. It runs on create when Estimated Weekly Cases is 200 or more. The Flow creates a high-priority Task with subject `High-Volume Retailer Lead — call within 1 business day`, related to the Lead through WhoId, due one day after today. The Task owner is left as the running user so queue-owned Leads do not fail Task create.
+
 Approval process `Large_Order_Request_Approval` routes Submitted requests with quantity 50 or more. The submitter picks the approver, so no username is stored in metadata.
 
-The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Opportunities, Cases, Retail Store Visits, Product Order Requests, Product Lines, Store Product Assortments, Tasks, Reports, and Dashboards. Permission sets grant visibility to that app.
+The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Leads, Opportunities, Cases, Retail Store Visits, Product Order Requests, Product Lines, Store Product Assortments, Tasks, Reports, and Dashboards. Permission sets grant visibility to that app.
 
 ## Deployment notes
 

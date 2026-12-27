@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <description>Creates a High-Volume Retailer Lead call Task due the next day when a new Lead has Estimated Weekly Cases of 200 or more.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>High_Volume_Call_Due_Date</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} + 1</expression>
+    </formulas>
+    <formulas>
+        <name>High_Volume_Task_Description</name>
+        <dataType>String</dataType>
+        <expression>&quot;Call this high-volume FreshPath Foods retailer Lead within 1 business day. Company: &quot; &amp; BLANKVALUE({!$Record.Company}, &quot;(no company)&quot;) &amp; &quot;. Estimated Weekly Cases: &quot; &amp; TEXT({!$Record.Estimated_Weekly_Cases__c})</expression>
+    </formulas>
+    <interviewLabel>Lead High Volume Intake Task {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead High Volume Intake Task</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_High_Volume_Intake_Task</name>
+        <label>Create High Volume Intake Task</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>High_Volume_Call_Due_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>High_Volume_Task_Description</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>High-Volume Retailer Lead — call within 1 business day</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhoId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Create_High_Volume_Intake_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Estimated_Weekly_Cases__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <numberValue>200.0</numberValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

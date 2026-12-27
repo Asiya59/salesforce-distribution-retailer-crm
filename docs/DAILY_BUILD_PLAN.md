@@ -131,8 +131,25 @@ Status: **Completed** in v0.7.0. Earlier Day 14 release-notes polish from v0.3.0
 - Day 14 UAT cases UAT-106 through UAT-111.
 - Live deploy ID `0Afg800000RsF5lCAF` (**149/149 components**, 0 errors, Dec 26, 2026) and screenshots `18` and `19`.
 
+## Day 15 — Lead Management and New Retailer Intake
+
+Status: **Built** in v0.8.0. Live deploy and UAT are pending the maintainer verification pass.
+
+- Lead custom fields `Retailer_Segment__c`, `Estimated_Weekly_Cases__c`, `Store_Count__c`, `Cold_Chain_Required__c`, and `Preferred_Distributor_Tier__c`.
+- Field history tracking on Lead Status, Retailer Segment, and Estimated Weekly Cases.
+- Queue `New_Retailer_Leads_Queue` and active assignment rule `FreshPath Lead Routing`.
+- Validation rule `Require_Weekly_Cases_When_Qualified`.
+- Record-triggered Flow `Lead_High_Volume_Intake_Task`.
+- Lead layout, compact layout, list views, Lightning record page, and Leads tab on FreshPath Distribution CRM.
+- Lead object and field access on the five FreshPath permission sets.
+- Fictional `data/sample_leads.csv` and `data/lead_dataloader_mapping.sdl`.
+- Lead conversion field mapping documented as a manual Setup step.
+- Day 15 UAT cases UAT-112 through UAT-119.
+- Live deploy ID: _placeholder_. Screenshots `20` and `21`: _placeholders_.
+
 ## Next verification
 
+- Day 15 live deploy, UAT-112 through UAT-119, and screenshots `20` and `21` are pending. Deploy ID placeholder remains in `CHANGELOG.md` and `docs/UAT_TEST_CASES.md`.
 - Day 14 live UAT UAT-106 through UAT-111 is recorded as PASS in `docs/UAT_TEST_CASES.md`.
 - Day 13 live read-only UAT is recorded in `docs/UAT_TEST_CASES.md`. Remaining optional checks: hide the Visit Follow-Up Alert banner after a visit in the last 30 days, and submit the Flow Quick Actions if a later pass is allowed to create records.
 - Earlier cases in `docs/UAT_TEST_CASES.md` and `docs/UAT_TEST_PLAN.md` remain available for a full regression pass.

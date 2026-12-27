@@ -16,17 +16,19 @@ Least privilege stays easier to review when profile clones are avoided. A recrui
 
 | Permission set | Intended user | Access pattern |
 | --- | --- | --- |
-| `Distribution_CRM_Admin` | Salesforce Admin | Create, read, edit, delete, view all, and modify all on CRM objects. Can edit credit limit and distributor tier. |
-| `FreshPath_Operations_Admin` | Operations admin | Same administration pattern as Distribution CRM Admin, including Product Line and Store Product Assortment. |
+| `Distribution_CRM_Admin` | Salesforce Admin | Create, read, edit, delete, view all, and modify all on CRM objects, including Lead. Can edit credit limit and distributor tier. |
+| `FreshPath_Operations_Admin` | Operations admin | Same administration pattern as Distribution CRM Admin, including Product Line, Store Product Assortment, and Lead. |
 | `Field_Sales_Rep_Access` | Field sales | Create, read, and edit. Cannot delete. Credit Limit, Distributor Tier, and External Id stay read-only. |
-| `FreshPath_Field_Rep` | Field sales | Same least-privilege pattern as Field Sales Rep Access, including the v0.3.0 objects. Included in the permission set group. |
-| `FreshPath_Executive_Read_Only` | Executives and reviewers | Read-only across FreshPath objects, fields, and tabs. View All on CRM objects so leadership can review pipeline and visits. |
+| `FreshPath_Field_Rep` | Field sales | Same least-privilege pattern as Field Sales Rep Access, including the v0.3.0 objects and Lead. Included in the permission set group. |
+| `FreshPath_Executive_Read_Only` | Executives and reviewers | Read-only across FreshPath objects, fields, and tabs, including Lead. View All on CRM objects so leadership can review pipeline, Leads, and visits. |
 
 Required fields and master-detail relationship fields are omitted from field permissions because Salesforce does not allow field-level security on those fields. Roll-up summary and formula fields are readable and not editable.
 
 Each FreshPath permission set grants `recordTypeVisibilities` for `Opportunity.Distribution_Program` and `Case.Retailer_Support_Case`. Permission sets can make the record type visible. Default record type assignment remains a profile setting and is not stored in this repository.
 
 Case object permissions follow the same pattern as the other CRM objects: admins and operations admins receive create, read, edit, delete, view all, and modify all; field reps receive create, read, and edit; executives receive read-only access with View All. The four Case custom fields are editable for admins, operations, and field reps, and read-only for executives.
+
+Lead object permissions follow that same pattern. The five Lead custom fields `Retailer_Segment__c`, `Estimated_Weekly_Cases__c`, `Store_Count__c`, `Cold_Chain_Required__c`, and `Preferred_Distributor_Tier__c` are editable for admins, operations, and field reps, and read-only for executives. Required Lead fields such as Last Name, Company, and Status are omitted from field permissions because Salesforce does not allow field-level security on those fields.
 
 Each FreshPath permission set also grants `customMetadataTypeAccesses` for `Retailer_Tier_SLA__mdt`. That access lets assigned users read the Gold, Silver, and Bronze SLA records used by `Order_Request_Tier_SLA_Escalation`.
 
@@ -52,6 +54,7 @@ Users higher in the hierarchy inherit access to records owned by users below the
 | --- | --- | --- | --- |
 | Account | Org default (typically Public Read/Write in Developer Edition) | Org default | Standard Sales Cloud account |
 | Opportunity | Controlled by parent Account or org default | Org default | Follows Account ownership |
+| Lead | Org default | Org default | Standard Sales Cloud Lead; assignment rules route new retailer Leads to `New_Retailer_Leads_Queue` |
 | Case | Org default | Org default | Standard Service Cloud Case; assignment rules route retailer Cases to queues |
 | `Retail_Store_Visit__c` | Controlled by Parent | Controlled by Parent | Master-detail to Account |
 | `Product_Order_Request__c` | Public Read/Write | Private | Lookup to Account so requests can be tracked independently |

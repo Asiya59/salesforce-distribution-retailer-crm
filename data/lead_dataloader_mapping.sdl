@@ -1,0 +1,22 @@
+# FreshPath Foods sample Lead insert mapping
+# Left side = CSV column, right side = Salesforce field API name
+# Use this file in Data Loader after choosing Insert and Lead.
+# Enable assignment rules so FreshPath Lead Routing can send Leads to New Retailer Leads Queue.
+# Do not insert Closed - Converted rows. Conversion is a separate Lead Convert action.
+FirstName=FirstName
+LastName=LastName
+Company=Company
+Title=Title
+Email=Email
+Phone=Phone
+Status=Status
+LeadSource=LeadSource
+City=City
+State=State
+Country=Country
+Retailer_Segment__c=Retailer_Segment__c
+Estimated_Weekly_Cases__c=Estimated_Weekly_Cases__c
+Store_Count__c=Store_Count__c
+Cold_Chain_Required__c=Cold_Chain_Required__c
+Preferred_Distributor_Tier__c=Preferred_Distributor_Tier__c
+Description=Description
