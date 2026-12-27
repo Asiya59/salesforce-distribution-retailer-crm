@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are placeholders for the v0.8.0 Lead Management release pending the maintainer live verification pass. All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` remain placeholders for the v0.8.0 Lead Management release (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). The Salesforce browser session needs a re-login before those captures. All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -25,8 +25,8 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `17-account-log-store-visit-quick-action.png` | `Log Store Visit` Flow Quick Action modal launched from Harbor & Vine Markets (`Log_Retail_Store_Visit`) |
 | `18-case-cold-chain-record-page.png` | Case `00001026` Harbor & Vine cold-chain Case on FreshPath Case Record Page: Status New, Priority High, Cold Chain Temp F `46.5`, Owner Cold Chain Support Queue, and Task `Urgent Cold-Chain Quality Review` |
 | `19-cases-freshpath-support-list.png` | `FreshPath Retailer Support Cases` list view with Cases `00001026`, `00001027`, and `00001028` |
-| `20-lead-high-volume-record-page.png` | Placeholder. High-volume FreshPath Lead on `FreshPath_Lead_Record_Page` after Day 15 live verification |
-| `21-leads-freshpath-new-retailer-list.png` | Placeholder. `FreshPath New Retailer Leads` list view after Day 15 live verification |
+| `20-lead-high-volume-record-page.png` | Placeholder. High-volume FreshPath Lead on `FreshPath_Lead_Record_Page` after Day 15 screenshot pass |
+| `21-leads-freshpath-new-retailer-list.png` | Placeholder. `FreshPath New Retailer Leads` list view after Day 15 screenshot pass |
 
 ## 01 — Retail Store Visits list
 

@@ -133,7 +133,7 @@ Status: **Completed** in v0.7.0. Earlier Day 14 release-notes polish from v0.3.0
 
 ## Day 15 — Lead Management and New Retailer Intake
 
-Status: **Built** in v0.8.0. Live deploy and UAT are pending the maintainer verification pass.
+Status: **Deployed** in v0.8.0. Live deploy ID `0Afg800000RxWFdCAN` (**166/166 components**, 0 errors, Dec 27, 2026). Screenshots `20` and `21` remain pending.
 
 - Lead custom fields `Retailer_Segment__c`, `Estimated_Weekly_Cases__c`, `Store_Count__c`, `Cold_Chain_Required__c`, and `Preferred_Distributor_Tier__c`.
 - Field history tracking on Lead Status, Retailer Segment, and Estimated Weekly Cases.
@@ -145,11 +145,12 @@ Status: **Built** in v0.8.0. Live deploy and UAT are pending the maintainer veri
 - Fictional `data/sample_leads.csv` and `data/lead_dataloader_mapping.sdl`.
 - Lead conversion field mapping documented as a manual Setup step.
 - Day 15 UAT cases UAT-112 through UAT-119.
-- Live deploy ID: _placeholder_. Screenshots `20` and `21`: _placeholders_.
+- Live deploy ID `0Afg800000RxWFdCAN` (**166/166 components**, 0 errors, Dec 27, 2026). Screenshots `20` and `21`: _placeholders_.
 
 ## Next verification
 
-- Day 15 live deploy, UAT-112 through UAT-119, and screenshots `20` and `21` are pending. Deploy ID placeholder remains in `CHANGELOG.md` and `docs/UAT_TEST_CASES.md`.
+- Day 15 live deploy ID `0Afg800000RxWFdCAN` is recorded. UAT-112, UAT-113, UAT-114, UAT-115, and UAT-119 PASS. UAT-116 and UAT-117 remain pending screenshots `20` and `21`. UAT-118 FLS review is still pending.
+- Sample Lead bulk load does not apply assignment rules; imported Leads stay with the loading user.
 - Day 14 live UAT UAT-106 through UAT-111 is recorded as PASS in `docs/UAT_TEST_CASES.md`.
 - Day 13 live read-only UAT is recorded in `docs/UAT_TEST_CASES.md`. Remaining optional checks: hide the Visit Follow-Up Alert banner after a visit in the last 30 days, and submit the Flow Quick Actions if a later pass is allowed to create records.
 - Earlier cases in `docs/UAT_TEST_CASES.md` and `docs/UAT_TEST_PLAN.md` remain available for a full regression pass.
