@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>High_Volume_Retailer_Leads</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Retailer_Segment__c</columns>
+    <columns>Estimated_Weekly_Cases__c</columns>
+    <columns>Store_Count__c</columns>
+    <columns>Preferred_Distributor_Tier__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Estimated_Weekly_Cases__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>200</value>
+    </filters>
+    <label>High Volume Retailer Leads</label>
+</ListView>

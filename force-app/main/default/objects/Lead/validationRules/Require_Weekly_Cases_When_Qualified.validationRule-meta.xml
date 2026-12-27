@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Weekly_Cases_When_Qualified</fullName>
+    <active>true</active>
+    <description>Requires Estimated Weekly Cases when a FreshPath Foods Lead is Working - Contacted or Closed - Converted.</description>
+    <errorConditionFormula>OR(ISPICKVAL(Status, &quot;Working - Contacted&quot;), ISPICKVAL(Status, &quot;Closed - Converted&quot;)) &amp;&amp; ISBLANK(Estimated_Weekly_Cases__c)</errorConditionFormula>
+    <errorDisplayField>Estimated_Weekly_Cases__c</errorDisplayField>
+    <errorMessage>Estimated Weekly Cases is required when Lead Status is Working - Contacted or Closed - Converted.</errorMessage>
+</ValidationRule>

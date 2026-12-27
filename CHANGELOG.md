@@ -2,6 +2,30 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.8.0] - 2026-12-27
+
+### Added
+
+- Lead custom fields `Retailer_Segment__c`, `Estimated_Weekly_Cases__c`, `Store_Count__c`, `Cold_Chain_Required__c`, and `Preferred_Distributor_Tier__c` (Gold/Silver/Bronze, matching `Account.Distributor_Tier__c`)
+- Lead field history tracking on Status, `Retailer_Segment__c`, and `Estimated_Weekly_Cases__c`
+- Queue `New_Retailer_Leads_Queue` and active Lead assignment rule `FreshPath Lead Routing` for Estimated Weekly Cases 200 or more, Store Count 5 or more, with a fallback entry to the same queue
+- Lead validation rule `Require_Weekly_Cases_When_Qualified` that requires Estimated Weekly Cases when Status is Working - Contacted or Closed - Converted
+- Record-triggered Flow `Lead_High_Volume_Intake_Task` that creates a High-priority Task `High-Volume Retailer Lead — call within 1 business day` on Lead create when Estimated Weekly Cases is 200 or more
+- Lead page layout `FreshPath Retailer Lead Layout`, compact layout `FreshPath_Lead_Compact_Layout`, list views `High_Volume_Retailer_Leads` and `FreshPath_New_Retailer_Leads`, and Lightning record page `FreshPath_Lead_Record_Page`
+- Leads tab on `FreshPath_Distribution_CRM`
+- Fictional `data/sample_leads.csv` with 8 FreshPath Foods retailer Leads and `data/lead_dataloader_mapping.sdl`
+- Day 15 UAT cases UAT-112 through UAT-119 for assignment, weekly-cases validation, high-volume intake Task, list views, record page, and Lead FLS
+
+### Changed
+
+- Granted Lead object permissions and the five new Lead custom field permissions on `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only` (read-only for Executive, read/edit for the others)
+- Set the Lead View override to `FreshPath_Lead_Record_Page` for Large form factor and assigned `FreshPath_Lead_Compact_Layout` as the Lead default
+- Left Lead conversion field mapping as a manual Setup step because `Account.Distributor_Tier__c` is a restricted picklist and LeadConvertSettings can replace org-wide conversion options
+- Updated README, skills matrix, architecture notes, security model, sample data notes, and the build plan for the v0.8.0 Lead Management and New Retailer Intake release
+- Documented the verified v0.8.0 live deploy (**166/166 components**, 0 errors, Deploy ID `0Afg800000RxWFdCAN`, Dec 27, 2026)
+- Recorded Day 15 live UAT: UAT-112, UAT-113, UAT-114, UAT-115, UAT-116, UAT-117, and UAT-119 PASS. `data/sample_leads.csv` loaded 8 Leads with 0 failed via `sf data import bulk`. Bulk load does not apply assignment rules, so those records stay with the loading user. A Lead inserted via Apex with the default assignment rule header, 260 weekly cases, and 3 stores was owned by New Retailer Leads Queue. `Require_Weekly_Cases_When_Qualified` blocked Working - Contacted with blank Estimated Weekly Cases and allowed the same status with 50 cases. Flow `Lead_High_Volume_Intake_Task` created 4 High-priority High-Volume Retailer Lead Tasks: 1 for the Apex 260-case Lead and 3 for sample Leads at or above 200 weekly cases. A 50-case Lead created 0 tasks. UAT-118 FLS review was not part of this pass
+- Added live Developer Edition screenshots `20` and `21` for the Priya Shah / Redcedar Regional Grocers Lead record page and the `FreshPath New Retailer Leads` list view
+
 ## [0.7.0] - 2026-12-26
 
 ### Added
