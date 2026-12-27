@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` remain placeholders for the v0.8.0 Lead Management release (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). The Salesforce browser session needs a re-login before those captures. All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are from v0.8.0 (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -25,8 +25,8 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `17-account-log-store-visit-quick-action.png` | `Log Store Visit` Flow Quick Action modal launched from Harbor & Vine Markets (`Log_Retail_Store_Visit`) |
 | `18-case-cold-chain-record-page.png` | Case `00001026` Harbor & Vine cold-chain Case on FreshPath Case Record Page: Status New, Priority High, Cold Chain Temp F `46.5`, Owner Cold Chain Support Queue, and Task `Urgent Cold-Chain Quality Review` |
 | `19-cases-freshpath-support-list.png` | `FreshPath Retailer Support Cases` list view with Cases `00001026`, `00001027`, and `00001028` |
-| `20-lead-high-volume-record-page.png` | Placeholder. High-volume FreshPath Lead on `FreshPath_Lead_Record_Page` after Day 15 screenshot pass |
-| `21-leads-freshpath-new-retailer-list.png` | Placeholder. `FreshPath New Retailer Leads` list view after Day 15 screenshot pass |
+| `20-lead-high-volume-record-page.png` | Lead Priya Shah / Redcedar Regional Grocers on FreshPath Lead Record Page: Open - Not Contacted, Regional Chain, 320 weekly cases, 12 stores, Gold, and Task `High-Volume Retailer Lead — call within 1 business day` |
+| `21-leads-freshpath-new-retailer-list.png` | `FreshPath New Retailer Leads` list view with 9 fictional Open - Not Contacted and Working - Contacted rows |
 
 ## 01 — Retail Store Visits list
 
@@ -160,10 +160,14 @@ Proves the Case list view. `FreshPath Retailer Support Cases` shows 3 fictional 
 
 ## 20 — High-volume Lead record page
 
-Placeholder for the Day 15 live capture. After verification, this screenshot should show a fictional high-volume FreshPath Lead on `FreshPath_Lead_Record_Page` with Retailer Segment, Estimated Weekly Cases, Store Count, Preferred Distributor Tier, and the High-Volume Retailer Lead Task.
+![Priya Shah / Redcedar Regional Grocers Lead on FreshPath Lead Record Page with high-volume intake Task](20-lead-high-volume-record-page.png)
+
+Proves v0.8.0 Lead Management from Deploy ID `0Afg800000RxWFdCAN` (166/166 components). FreshPath Distribution CRM Leads tab shows Lead Priya Shah for Redcedar Regional Grocers on `FreshPath_Lead_Record_Page`: Company Redcedar Regional Grocers, Lead Status Open - Not Contacted, Retailer Segment Regional Chain, Estimated Weekly Cases `320`, Store Count `12`, Preferred Distributor Tier Gold, Details tab, and activity timeline Task `High-Volume Retailer Lead — call within 1 business day`.
 
 ## 21 — FreshPath New Retailer Leads list view
 
-Placeholder for the Day 15 live capture. After verification, this screenshot should show `FreshPath New Retailer Leads` with fictional Open - Not Contacted and Working - Contacted Lead rows.
+![FreshPath New Retailer Leads list view with 9 fictional Lead rows](21-leads-freshpath-new-retailer-list.png)
+
+Proves the Lead list view. `FreshPath New Retailer Leads` shows 9 fictional Open - Not Contacted and Working - Contacted rows with Retailer Segment, Estimated Weekly Cases, Store Count, Cold Chain Required, and Preferred Distributor Tier.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.
