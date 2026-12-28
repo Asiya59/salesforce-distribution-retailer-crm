@@ -20,7 +20,8 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.9.0 Service and Lead Intake Reporting release
 - Set LeadList report scope to `org` because Metadata API rejects `organization` for Lead reports
 - Added Metric indicator colors and breakpoints on `FreshPath_Service_Intake_Dashboard` so the High Volume Leads component deploys
-- Recorded Day 16 as completed in v0.9.0. Live deploy ID is a placeholder until the branch is deployed to the Developer Edition org
+- Documented the verified v0.9.0 live deploy (**172/172 components**, 0 errors, Deploy ID `0Afg800000S5u6JCAR`, Dec 28, 2026)
+- Recorded Day 16 live report UAT: UAT-120, UAT-121, UAT-122, and UAT-123 PASS via Analytics API. Open Retailer Cases by Issue Category returned 2 open Cases (Cold Chain Issue 1, Short Shipment 1). Cold Chain Cases by Priority returned 1 Case (High, average temperature 46.5 F). Leads by Retailer Segment returned 10 Leads and 1,705 total weekly cases (Regional Chain 730, Foodservice 240, Independent Grocer 230, Specialty Market 105, Convenience 90, blank 310). High Volume Leads by Status returned 4 Leads and 1,230 weekly cases (Open - Not Contacted 990, Working - Contacted 240). Dashboard `FreshPath_Service_Intake_Dashboard` (`01Zg8000005l7pZEAQ`) exists. UAT-124 dashboard-render verification stays pending screenshots `22` and `23`
 
 ## [0.8.0] - 2026-12-27
 

@@ -149,7 +149,7 @@ Status: **Completed** in v0.8.0. Live deploy ID `0Afg800000RxWFdCAN` (**166/166 
 
 ## Day 16 — Service and Lead Intake Reporting
 
-Status: **Completed in v0.9.0**. Live deploy ID: `PENDING` (to be filled after the live org deploy).
+Status: **Completed in v0.9.0**. Live deploy ID `0Afg800000S5u6JCAR` (**172/172 components**, 0 errors, Dec 28, 2026).
 
 - Public report folder `FreshPath_Service_Reports` with the same Public / ReadWrite pattern as `FreshPath_Field_Reports`.
 - Summary report `Open_Retailer_Cases_by_Issue_Category` (`CaseList`, open Cases, grouped by Issue Category).
@@ -159,11 +159,11 @@ Status: **Completed in v0.9.0**. Live deploy ID: `PENDING` (to be filled after t
 - Dashboard `FreshPath_Service_Intake_Dashboard` in `FreshPath_Dashboards`, `LoggedInUser`, title FreshPath Service & Intake Dashboard, with four components.
 - Existing report and dashboard access is unchanged; no new permission set metadata.
 - Day 16 UAT cases UAT-120 through UAT-124.
-- Live deploy ID placeholder: `PENDING`.
+- Live deploy ID `0Afg800000S5u6JCAR` (**172/172 components**, 0 errors, Dec 28, 2026). UAT-120 through UAT-123 PASS. UAT-124 dashboard-render verification is pending screenshots `22` and `23`.
 
 ## Next verification
 
-- Day 16 v0.9.0 metadata is in the repository. Live deploy ID is still `PENDING`. After deploy, run UAT-120 through UAT-124 and add screenshots under `docs/screenshots/`.
+- Day 16 live deploy ID `0Afg800000S5u6JCAR` is recorded. UAT-120, UAT-121, UAT-122, and UAT-123 PASS. Dashboard `FreshPath_Service_Intake_Dashboard` (`01Zg8000005l7pZEAQ`) is live. UAT-124 dashboard-render verification is pending screenshots `22` and `23`.
 - Day 15 live deploy ID `0Afg800000RxWFdCAN` is recorded. UAT-112, UAT-113, UAT-114, UAT-115, UAT-116, UAT-117, and UAT-119 PASS. Screenshots `20` and `21` are in `docs/screenshots/`. UAT-118 FLS review is still pending.
 - Sample Lead bulk load does not apply assignment rules; imported Leads stay with the loading user.
 - Day 14 live UAT UAT-106 through UAT-111 is recorded as PASS in `docs/UAT_TEST_CASES.md`.
