@@ -84,6 +84,7 @@ Sharing rule metadata lives in `sharingRules/Account.sharingRules-meta.xml`. No 
 - Approval process `Product_Order_Request__c.Large_Order_Request_Approval` uses an ad-hoc approver. The submitter picks the reviewer, so no username is stored in metadata.
 - Duplicate rule `Account.FreshPath_Retailer_Duplicate_Rule` allows save with alert and report.
 - Dashboard `FreshPath_Field_Snapshot` uses `LoggedInUser` so each viewer sees data through their own sharing.
+- Dashboard `FreshPath_Service_Intake_Dashboard` uses the same `LoggedInUser` pattern for Case and Lead intake reports in public folder `FreshPath_Service_Reports`.
 
 ## Assignment after deploy
 

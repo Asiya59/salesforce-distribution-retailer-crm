@@ -2,6 +2,28 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.9.0] - 2026-12-28
+
+### Added
+
+- Public report folder `FreshPath_Service_Reports` (`FreshPath Service Reports`) with Read/Write public folder access, matching `FreshPath_Field_Reports`
+- Summary report `Open_Retailer_Cases_by_Issue_Category` on standard report type `CaseList`, filtered to open Cases (`CLOSED` equals False), grouped by `Case.Issue_Category__c`
+- Summary report `Cold_Chain_Cases_by_Priority` on `CaseList`, filtered to Issue Category Cold Chain Issue, grouped by Priority, with `Case.Cold_Chain_Temp_F__c` and an Average aggregate
+- Summary report `Leads_by_Retailer_Segment` on standard report type `LeadList`, grouped by `Lead.Retailer_Segment__c`, with Sum of `Lead.Estimated_Weekly_Cases__c`
+- Summary report `High_Volume_Leads_by_Status` on `LeadList`, filtered to Estimated Weekly Cases 200 or more, grouped by Status, with Sum of Estimated Weekly Cases
+- Dashboard `FreshPath_Dashboards/FreshPath_Service_Intake_Dashboard` titled FreshPath Service & Intake Dashboard, `dashboardType` `LoggedInUser`, with Donut, Column, Bar, and Metric components sourced from the four service and intake reports
+- Day 16 UAT cases UAT-120 through UAT-124 for the four reports, the dashboard components, and public folder sharing visible to admin
+
+### Changed
+
+- Left existing permission sets unchanged because Reports and Dashboards access already comes from the assigned profile and the FreshPath Distribution CRM app tabs
+- Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.9.0 Service and Lead Intake Reporting release
+- Set LeadList report scope to `org` because Metadata API rejects `organization` for Lead reports
+- Added Metric indicator colors and breakpoints on `FreshPath_Service_Intake_Dashboard` so the High Volume Leads component deploys
+- Documented the verified v0.9.0 live deploy (**172/172 components**, 0 errors, Deploy ID `0Afg800000S5u6JCAR`, Dec 28, 2026)
+- Recorded Day 16 live report UAT: UAT-120, UAT-121, UAT-122, and UAT-123 PASS via Analytics API. Open Retailer Cases by Issue Category returned 2 open Cases (Cold Chain Issue 1, Short Shipment 1). Cold Chain Cases by Priority returned 1 Case (High, average temperature 46.5 F). Leads by Retailer Segment returned 10 Leads and 1,705 total weekly cases (Regional Chain 730, Foodservice 240, Independent Grocer 230, Specialty Market 105, Convenience 90, blank 310). High Volume Leads by Status returned 4 Leads and 1,230 weekly cases (Open - Not Contacted 990, Working - Contacted 240). UAT-124 PASS. Live dashboard `FreshPath_Service_Intake_Dashboard` (`01Zg8000005l7pZEAQ`) renders all 4 components, and Leads by Retailer Segment report `00Og800000CE0XXEA1` renders 10 Leads totaling 1,705 estimated weekly cases
+- Added live Developer Edition screenshots `22` and `23` for the FreshPath Service & Intake Dashboard and the Leads by Retailer Segment report
+
 ## [0.8.0] - 2026-12-27
 
 ### Added
