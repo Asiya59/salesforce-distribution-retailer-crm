@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are from v0.8.0 (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are from v0.8.0 (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). Captures `22` and `23` are from v0.9.0 (Deploy ID `0Afg800000S5u6JCAR`, **172/172** components, Dec 28, 2026). All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -27,6 +27,8 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `19-cases-freshpath-support-list.png` | `FreshPath Retailer Support Cases` list view with Cases `00001026`, `00001027`, and `00001028` |
 | `20-lead-high-volume-record-page.png` | Lead Priya Shah / Redcedar Regional Grocers on FreshPath Lead Record Page: Open - Not Contacted, Regional Chain, 320 weekly cases, 12 stores, Gold, and Task `High-Volume Retailer Lead — call within 1 business day` |
 | `21-leads-freshpath-new-retailer-list.png` | `FreshPath New Retailer Leads` list view with 9 fictional Open - Not Contacted and Working - Contacted rows |
+| `22-service-intake-dashboard.png` | Dashboard `FreshPath Service & Intake Dashboard` with four live components: open Cases donut, Cold Chain priority chart, Leads by Retailer Segment bar chart totaling 1,705 weekly cases, and High Volume Leads metric of 4 |
+| `23-leads-by-retailer-segment-report.png` | `Leads by Retailer Segment` summary report with 10 fictional Leads totaling 1,705 Estimated Weekly Cases |
 
 ## 01 — Retail Store Visits list
 
@@ -169,5 +171,17 @@ Proves v0.8.0 Lead Management from Deploy ID `0Afg800000RxWFdCAN` (166/166 compo
 ![FreshPath New Retailer Leads list view with 9 fictional Lead rows](21-leads-freshpath-new-retailer-list.png)
 
 Proves the Lead list view. `FreshPath New Retailer Leads` shows 9 fictional Open - Not Contacted and Working - Contacted rows with Retailer Segment, Estimated Weekly Cases, Store Count, Cold Chain Required, and Preferred Distributor Tier.
+
+## 22 — FreshPath Service and Intake Dashboard
+
+![FreshPath Service and Intake Dashboard with four live components](22-service-intake-dashboard.png)
+
+Proves v0.9.0 reports and dashboards from Deploy ID `0Afg800000S5u6JCAR` (172/172 components). `FreshPath Service & Intake Dashboard` runs as the logged-in user and shows Open Retailer Cases by Issue Category (donut, 2 cases), Cold Chain Cases by Priority (1 High), Leads by Retailer Segment (bar chart totaling 1,705 weekly cases across 6 groups), and High Volume Leads by Status (metric of 4).
+
+## 23 — Leads by Retailer Segment report
+
+![Leads by Retailer Segment summary report with 10 leads and 1,705 estimated weekly cases](23-leads-by-retailer-segment-report.png)
+
+Proves the Lead intake summary report. `Leads by Retailer Segment` (`00Og800000CE0XXEA1`) groups 10 fictional FreshPath Leads and totals Estimated Weekly Cases at `1,705`.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.
