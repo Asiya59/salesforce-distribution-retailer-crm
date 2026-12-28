@@ -2,6 +2,24 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.9.0] - 2026-12-28
+
+### Added
+
+- Public report folder `FreshPath_Service_Reports` (`FreshPath Service Reports`) with Read/Write public folder access, matching `FreshPath_Field_Reports`
+- Summary report `Open_Retailer_Cases_by_Issue_Category` on standard report type `CaseList`, filtered to open Cases (`CLOSED` equals False), grouped by `Case.Issue_Category__c`
+- Summary report `Cold_Chain_Cases_by_Priority` on `CaseList`, filtered to Issue Category Cold Chain Issue, grouped by Priority, with `Case.Cold_Chain_Temp_F__c` and an Average aggregate
+- Summary report `Leads_by_Retailer_Segment` on standard report type `LeadList`, grouped by `Lead.Retailer_Segment__c`, with Sum of `Lead.Estimated_Weekly_Cases__c`
+- Summary report `High_Volume_Leads_by_Status` on `LeadList`, filtered to Estimated Weekly Cases 200 or more, grouped by Status, with Sum of Estimated Weekly Cases
+- Dashboard `FreshPath_Dashboards/FreshPath_Service_Intake_Dashboard` titled FreshPath Service & Intake Dashboard, `dashboardType` `LoggedInUser`, with Donut, Column, Bar, and Metric components sourced from the four service and intake reports
+- Day 16 UAT cases UAT-120 through UAT-124 for the four reports, the dashboard components, and public folder sharing visible to admin
+
+### Changed
+
+- Left existing permission sets unchanged because Reports and Dashboards access already comes from the assigned profile and the FreshPath Distribution CRM app tabs
+- Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.9.0 Service and Lead Intake Reporting release
+- Recorded Day 16 as completed in v0.9.0. Live deploy ID is a placeholder until the branch is deployed to the Developer Edition org
+
 ## [0.8.0] - 2026-12-27
 
 ### Added

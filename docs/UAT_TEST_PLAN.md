@@ -6,7 +6,7 @@ Tester: _______________________
 Org alias: ____________________  
 Test date: ____________________
 
-Starter UAT cases from earlier releases remain in [`UAT_TEST_CASES.md`](UAT_TEST_CASES.md). Day 11 Path and sales process checks are UAT-88 through UAT-95 in that file. Day 12 Custom Metadata Type and tier SLA checks are UAT-96 through UAT-100. Day 13 Account Dynamic Forms, conditional banner, and Flow Quick Action checks are UAT-101 through UAT-105. Day 14 Service Cloud retailer support Case checks are UAT-106 through UAT-111. Day 15 Lead Management and New Retailer Intake checks are UAT-112 through UAT-119.
+Starter UAT cases from earlier releases remain in [`UAT_TEST_CASES.md`](UAT_TEST_CASES.md). Day 11 Path and sales process checks are UAT-88 through UAT-95 in that file. Day 12 Custom Metadata Type and tier SLA checks are UAT-96 through UAT-100. Day 13 Account Dynamic Forms, conditional banner, and Flow Quick Action checks are UAT-101 through UAT-105. Day 14 Service Cloud retailer support Case checks are UAT-106 through UAT-111. Day 15 Lead Management and New Retailer Intake checks are UAT-112 through UAT-119. Day 16 Service and Lead Intake Reporting checks are UAT-120 through UAT-124.
 
 ## 1. Deploy and data load
 

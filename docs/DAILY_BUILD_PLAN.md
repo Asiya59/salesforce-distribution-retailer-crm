@@ -147,8 +147,23 @@ Status: **Completed** in v0.8.0. Live deploy ID `0Afg800000RxWFdCAN` (**166/166 
 - Day 15 UAT cases UAT-112 through UAT-119.
 - Live deploy ID `0Afg800000RxWFdCAN` (**166/166 components**, 0 errors, Dec 27, 2026) and screenshots `20` and `21`.
 
+## Day 16 — Service and Lead Intake Reporting
+
+Status: **Completed in v0.9.0**. Live deploy ID: `PENDING` (to be filled after the live org deploy).
+
+- Public report folder `FreshPath_Service_Reports` with the same Public / ReadWrite pattern as `FreshPath_Field_Reports`.
+- Summary report `Open_Retailer_Cases_by_Issue_Category` (`CaseList`, open Cases, grouped by Issue Category).
+- Summary report `Cold_Chain_Cases_by_Priority` (`CaseList`, Cold Chain Issue, grouped by Priority, Cold Chain Temp F column).
+- Summary report `Leads_by_Retailer_Segment` (`LeadList`, grouped by Retailer Segment, Sum of Estimated Weekly Cases).
+- Summary report `High_Volume_Leads_by_Status` (`LeadList`, Estimated Weekly Cases 200 or more, grouped by Status).
+- Dashboard `FreshPath_Service_Intake_Dashboard` in `FreshPath_Dashboards`, `LoggedInUser`, title FreshPath Service & Intake Dashboard, with four components.
+- Existing report and dashboard access is unchanged; no new permission set metadata.
+- Day 16 UAT cases UAT-120 through UAT-124.
+- Live deploy ID placeholder: `PENDING`.
+
 ## Next verification
 
+- Day 16 v0.9.0 metadata is in the repository. Live deploy ID is still `PENDING`. After deploy, run UAT-120 through UAT-124 and add screenshots under `docs/screenshots/`.
 - Day 15 live deploy ID `0Afg800000RxWFdCAN` is recorded. UAT-112, UAT-113, UAT-114, UAT-115, UAT-116, UAT-117, and UAT-119 PASS. Screenshots `20` and `21` are in `docs/screenshots/`. UAT-118 FLS review is still pending.
 - Sample Lead bulk load does not apply assignment rules; imported Leads stay with the loading user.
 - Day 14 live UAT UAT-106 through UAT-111 is recorded as PASS in `docs/UAT_TEST_CASES.md`.

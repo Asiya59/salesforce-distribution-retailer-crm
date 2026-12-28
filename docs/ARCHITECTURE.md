@@ -218,6 +218,17 @@ Approval process `Large_Order_Request_Approval` routes Submitted requests with q
 
 The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Leads, Opportunities, Cases, Retail Store Visits, Product Order Requests, Product Lines, Store Product Assortments, Tasks, Reports, and Dashboards. Permission sets grant visibility to that app.
 
+## Reports and dashboards
+
+Public folder `FreshPath_Field_Reports` holds the v0.3.0 field reports. Public folder `FreshPath_Service_Reports` holds four summary reports for retailer support and new-retailer intake:
+
+- `Open_Retailer_Cases_by_Issue_Category` — open Cases grouped by Issue Category
+- `Cold_Chain_Cases_by_Priority` — Cold Chain Issue Cases grouped by Priority, with Cold Chain Temp F
+- `Leads_by_Retailer_Segment` — Leads grouped by Retailer Segment, summing Estimated Weekly Cases
+- `High_Volume_Leads_by_Status` — Leads with Estimated Weekly Cases 200 or more, grouped by Status
+
+Dashboard `FreshPath_Field_Snapshot` and dashboard `FreshPath_Service_Intake_Dashboard` both live in `FreshPath_Dashboards` and use `LoggedInUser`. The service and intake dashboard charts the four Day 16 reports with Donut, Column, Bar, and Metric components.
+
 ## Deployment notes
 
 Metadata lives in `force-app/main/default` and deploys with Salesforce CLI. After deploy, assign the admin permission set, activate the flow if the org left it inactive, then import the sample CSV files with Data Loader.

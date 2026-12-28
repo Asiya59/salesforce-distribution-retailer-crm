@@ -6,7 +6,7 @@ All names, accounts, and sample records are fictional. This project does not con
 
 ## Executive summary
 
-v0.8.0 adds Lead Management and New Retailer Intake: Lead custom fields, field history, queue `New_Retailer_Leads_Queue`, assignment rule `FreshPath Lead Routing`, weekly-cases validation, and record-triggered Flow `Lead_High_Volume_Intake_Task`. v0.7.0 adds Service Cloud retailer support Case management: support process `FreshPath_Retailer_Support`, record type `Retailer_Support_Case`, Case queues and assignment rule `FreshPath Retailer Case Routing`, cold-chain and close validation, and record-triggered Flow `Case_Cold_Chain_Urgent_Escalation`. v0.6.0 upgrades `FreshPath_Retailer_Account_Page` to Dynamic Forms, Conditional Component Visibility, Dynamic Actions, and Account Flow Quick Actions on top of the v0.5.0 Custom Metadata Type release. v0.5.0 added `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation`. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
+v0.9.0 adds Service and Lead Intake Reporting: public folder `FreshPath_Service_Reports`, four summary Case and Lead reports, and logged-in user dashboard `FreshPath_Service_Intake_Dashboard`. v0.8.0 adds Lead Management and New Retailer Intake: Lead custom fields, field history, queue `New_Retailer_Leads_Queue`, assignment rule `FreshPath Lead Routing`, weekly-cases validation, and record-triggered Flow `Lead_High_Volume_Intake_Task`. v0.7.0 adds Service Cloud retailer support Case management: support process `FreshPath_Retailer_Support`, record type `Retailer_Support_Case`, Case queues and assignment rule `FreshPath Retailer Case Routing`, cold-chain and close validation, and record-triggered Flow `Case_Cold_Chain_Urgent_Escalation`. v0.6.0 upgrades `FreshPath_Retailer_Account_Page` to Dynamic Forms, Conditional Component Visibility, Dynamic Actions, and Account Flow Quick Actions on top of the v0.5.0 Custom Metadata Type release. v0.5.0 added `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation`. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
 
 A hiring manager can review the metadata, sample data, security model, UAT plan, and skills matrix in this repository without org access.
 
@@ -25,6 +25,7 @@ Verified deployment summary from the live Developer Edition org (`freshpath-dev`
 - v0.6.0 deploy completed cleanly: **130/130 components**, 0 errors (Deploy ID `0Afg800000RnimjCAB`, Dec 25, 2026)
 - v0.7.0 deploy completed cleanly: **149/149 components**, 0 errors (Deploy ID `0Afg800000RsF5lCAF`, Dec 26, 2026)
 - v0.8.0 deploy completed cleanly: **166/166 components**, 0 errors (Deploy ID `0Afg800000RxWFdCAN`, Dec 27, 2026)
+- v0.9.0 Service and Lead Intake Reporting metadata is in this repository. Live deploy ID is pending.
 - 8/8 fictional FreshPath Foods Leads loaded from `data/sample_leads.csv` via `sf data import bulk`. Bulk load does not apply assignment rules, so those Leads stay with the loading user
 - Day 15 live UAT: UAT-112, UAT-113, UAT-114, UAT-115, UAT-116, UAT-117, and UAT-119 PASS. Apex Lead insert with the default assignment rule header, 260 weekly cases, and 3 stores assigned Owner to New Retailer Leads Queue. `Require_Weekly_Cases_When_Qualified` blocked Working - Contacted with blank Estimated Weekly Cases and allowed 50 cases. Flow `Lead_High_Volume_Intake_Task` created 4 High-priority High-Volume Retailer Lead Tasks. Screenshots `20` and `21` verify the Lead record page and `FreshPath New Retailer Leads` list view. UAT-118 FLS review was not part of this pass
 - Case record type `Retailer_Support_Case` (`012g8000006eUaDAAU`) Active
@@ -253,7 +254,7 @@ erDiagram
 | Custom Metadata Types | Retailer Tier SLA records drive visit cadence, follow-up days, and large-order thresholds |
 | Security and governance | Roles, permission sets, permission set group, sharing rules, FLS, custom metadata access |
 | Approval and duplicates | Large order approval and Account matching/duplicate rules |
-| Reports and dashboards | Public report folder, 4 reports, logged-in user dashboard |
+| Reports and dashboards | Public field and service report folders, 8 summary reports, two logged-in user dashboards |
 | Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account Dynamic Forms page, Opportunity record page, Case record page, Lead record page |
 | Dynamic Forms and visibility | Account field sections, Gold Tier and Visit Follow-Up banners, Dynamic Actions, Flow Quick Actions |
 | Sales process and Path | Opportunity sales process, Distribution Program record type, Path key fields, and Guidance for Success |
@@ -325,7 +326,7 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 
 Details are in [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md). No metadata file stores a username.
 
-## Reports and dashboard
+## Reports and dashboards
 
 Public folder `FreshPath_Field_Reports`:
 
@@ -334,11 +335,18 @@ Public folder `FreshPath_Field_Reports`:
 - `Open_Opportunities_by_Stage` — `Opportunity`
 - `Retailer_Product_Assortment` — custom report type `Retailer_Product_Assortments__c`
 
-Dashboard `FreshPath_Field_Snapshot` lives in `FreshPath_Dashboards` and uses `dashboardType` `LoggedInUser`.
+Public folder `FreshPath_Service_Reports`:
+
+- `Open_Retailer_Cases_by_Issue_Category` — `CaseList`, open Cases grouped by Issue Category
+- `Cold_Chain_Cases_by_Priority` — `CaseList`, Cold Chain Issue Cases grouped by Priority, with Cold Chain Temp F
+- `Leads_by_Retailer_Segment` — `LeadList`, grouped by Retailer Segment, Sum of Estimated Weekly Cases
+- `High_Volume_Leads_by_Status` — `LeadList`, Estimated Weekly Cases 200 or more, grouped by Status
+
+Dashboards `FreshPath_Field_Snapshot` and `FreshPath_Service_Intake_Dashboard` live in `FreshPath_Dashboards` and use `dashboardType` `LoggedInUser`. The service and intake dashboard title is FreshPath Service & Intake Dashboard.
 
 ## UAT verification summary
 
-Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Account Dynamic Forms checks, Day 14 Service Cloud Case checks, and Day 15 Lead Management checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions. The Dec 25, 2026 read-only live pass recorded PASS for UAT-101, UAT-102, UAT-103, UAT-104 Follow-Up Due visibility, and UAT-105 launch verification. The Active (&lt;30d) banner-hidden check and Flow submit path were not run, and no test records were created, edited, or deleted. Day 14 cases UAT-106 through UAT-111 cover the Case support process and record type, queues and assignment rule, Cold Chain Temp validation, Resolution Summary on Close validation, Cold-Chain Urgent Escalation Flow, and Case record page / list views. The Dec 26, 2026 live pass on Deploy ID `0Afg800000RsF5lCAF` recorded PASS for UAT-106 through UAT-111. Day 15 cases UAT-112 through UAT-119 cover Lead assignment, weekly-cases validation, high-volume intake Task, list views, record page, and Lead FLS. The Dec 27, 2026 live pass on Deploy ID `0Afg800000RxWFdCAN` recorded PASS for UAT-112, UAT-113, UAT-114, UAT-115, UAT-116, UAT-117, and UAT-119. Screenshots `20` and `21` verify the Lead record page and list view. UAT-118 FLS review was not part of this pass.
+Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Account Dynamic Forms checks, Day 14 Service Cloud Case checks, Day 15 Lead Management checks, and Day 16 Service and Lead Intake Reporting checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions. The Dec 25, 2026 read-only live pass recorded PASS for UAT-101, UAT-102, UAT-103, UAT-104 Follow-Up Due visibility, and UAT-105 launch verification. The Active (&lt;30d) banner-hidden check and Flow submit path were not run, and no test records were created, edited, or deleted. Day 14 cases UAT-106 through UAT-111 cover the Case support process and record type, queues and assignment rule, Cold Chain Temp validation, Resolution Summary on Close validation, Cold-Chain Urgent Escalation Flow, and Case record page / list views. The Dec 26, 2026 live pass on Deploy ID `0Afg800000RsF5lCAF` recorded PASS for UAT-106 through UAT-111. Day 15 cases UAT-112 through UAT-119 cover Lead assignment, weekly-cases validation, high-volume intake Task, list views, record page, and Lead FLS. The Dec 27, 2026 live pass on Deploy ID `0Afg800000RxWFdCAN` recorded PASS for UAT-112, UAT-113, UAT-114, UAT-115, UAT-116, UAT-117, and UAT-119. Screenshots `20` and `21` verify the Lead record page and list view. UAT-118 FLS review was not part of this pass. Day 16 cases UAT-120 through UAT-124 cover the four service and intake reports, the four dashboard components, and public folder sharing. Those cases stay pending until the v0.9.0 live deploy.
 
 Existing sample CSV rows still pass the expanded validation rules: follow-up and low-score visits already have notes, and every sample order request has a positive quantity.
 
@@ -396,9 +404,9 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 - [Architecture](docs/ARCHITECTURE.md) — data model, security, and automation
 - [Security model](docs/SECURITY_MODEL.md) — profiles, permission sets, roles, OWD, and FLS
 - [Admin skills matrix](docs/ADMIN_SKILLS_MATRIX.md) — job requirements mapped to metadata files
-- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Dynamic Forms checks, Day 14 Service Cloud Case checks, and Day 15 Lead Management checks
+- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Dynamic Forms checks, Day 14 Service Cloud Case checks, Day 15 Lead Management checks, and Day 16 Service and Lead Intake Reporting checks
 - [UAT test plan](docs/UAT_TEST_PLAN.md) — v0.3.0 end-to-end checks
-- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process, Day 12 tier SLA automation, Day 13 Account Dynamic Forms, Day 14 Service Cloud Case management, and Day 15 Lead Management
+- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process, Day 12 tier SLA automation, Day 13 Account Dynamic Forms, Day 14 Service Cloud Case management, Day 15 Lead Management, and Day 16 Service and Lead Intake Reporting
 - [Changelog](CHANGELOG.md)
 
 ## Screenshots
