@@ -28,7 +28,7 @@
     </groupingsDown>
     <name>Leads by Retailer Segment</name>
     <reportType>LeadList</reportType>
-    <scope>organization</scope>
+    <scope>org</scope>
     <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>

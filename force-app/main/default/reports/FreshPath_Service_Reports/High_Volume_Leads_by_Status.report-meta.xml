@@ -37,7 +37,7 @@
     </groupingsDown>
     <name>High Volume Leads by Status</name>
     <reportType>LeadList</reportType>
-    <scope>organization</scope>
+    <scope>org</scope>
     <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>

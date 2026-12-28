@@ -18,6 +18,8 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 
 - Left existing permission sets unchanged because Reports and Dashboards access already comes from the assigned profile and the FreshPath Distribution CRM app tabs
 - Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.9.0 Service and Lead Intake Reporting release
+- Set LeadList report scope to `org` because Metadata API rejects `organization` for Lead reports
+- Added Metric indicator colors and breakpoints on `FreshPath_Service_Intake_Dashboard` so the High Volume Leads component deploys
 - Recorded Day 16 as completed in v0.9.0. Live deploy ID is a placeholder until the branch is deployed to the Developer Edition org
 
 ## [0.8.0] - 2026-12-27

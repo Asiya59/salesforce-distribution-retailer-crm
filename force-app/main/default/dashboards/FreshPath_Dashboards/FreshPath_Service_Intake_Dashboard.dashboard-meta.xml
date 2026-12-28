@@ -82,6 +82,11 @@
                 <componentType>Metric</componentType>
                 <displayUnits>Auto</displayUnits>
                 <header>High Volume Leads by Status</header>
+                <indicatorBreakpoint1>2.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>5.0</indicatorBreakpoint2>
+                <indicatorHighColor>#54C254</indicatorHighColor>
+                <indicatorLowColor>#C25454</indicatorLowColor>
+                <indicatorMiddleColor>#C2C254</indicatorMiddleColor>
                 <metricLabel>High-Volume Leads</metricLabel>
                 <report>FreshPath_Service_Reports/High_Volume_Leads_by_Status</report>
             </dashboardComponent>
