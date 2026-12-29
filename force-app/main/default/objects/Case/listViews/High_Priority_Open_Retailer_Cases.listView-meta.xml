@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Escalated_Retailer_Cases</fullName>
+    <fullName>High_Priority_Open_Retailer_Cases</fullName>
     <columns>CASES.CASE_NUMBER</columns>
     <columns>CASES.SUBJECT</columns>
     <columns>ACCOUNT.NAME</columns>
@@ -10,9 +10,14 @@
     <columns>CASES.CREATED_DATE</columns>
     <filterScope>Everything</filterScope>
     <filters>
-        <field>CASES.ESCALATED</field>
+        <field>CASES.PRIORITY</field>
         <operation>equals</operation>
-        <value>1</value>
+        <value>High</value>
     </filters>
-    <label>Escalated Retailer Cases</label>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>High Priority Open Retailer Cases</label>
 </ListView>

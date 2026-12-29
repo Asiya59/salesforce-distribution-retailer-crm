@@ -10,9 +10,9 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Text email template `FreshPath_Case_Escalation_Notice` with merge fields `Case.CaseNumber`, `Case.Subject`, `Case.Priority`, and `Case.Issue_Category__c`
 - Text email template `FreshPath_Case_Received_Acknowledgment` for a new fictional FreshPath Foods retailer support Case
 - Active Case escalation rule `FreshPath Retailer Case Escalation`. Entry 1 escalates open High Priority Cold Chain Issue Retailer Support Cases after 2 business hours on Default business hours, starting at Case creation, and reassigns them to `Cold_Chain_Support_Queue` with the escalation notice template. Entry 2 escalates other open High Priority Retailer Support Cases after 8 hours on Default business hours and reassigns them to `Retailer_Orders_Support_Queue`
-- Case list view `Escalated_Retailer_Cases` filtered to Escalated equals true, without an Escalated display column
+- Case list view `High_Priority_Open_Retailer_Cases` filtered to Priority High and Closed equals 0, using the same `CASES.CLOSED` token as `Cold_Chain_Open_Cases`
 - Read-only `IsEscalated` field on `FreshPath Retailer Support Layout`
-- Day 17 UAT cases UAT-125 through UAT-130 for the active rule, both rule entries, template merge fields, the escalated list view, and Escalated field visibility
+- Day 17 UAT cases UAT-125 through UAT-130 for the active rule, both rule entries, template merge fields, the High Priority Open Retailer Cases list view, and Escalated field visibility
 
 ### Changed
 
@@ -21,6 +21,7 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.10.0 Case Escalation Rules and Support Email Templates release
 - Recorded Day 17 live deploy ID as PENDING. The maintainer will deploy this metadata and report any Metadata API errors
 - Removed unresolved list view column `CASES.ESCALATED` from `Escalated_Retailer_Cases` after live deploy failed with `Could not resolve list view column: CASES.ESCALATED`. The Escalated filter stays on the view
+- Replaced `Escalated_Retailer_Cases` with `High_Priority_Open_Retailer_Cases` after redeploy failed because filter field `CASES.ESCALATED` also could not be resolved. The new view filters `CASES.PRIORITY` equals High and `CASES.CLOSED` equals 0
 
 ## [0.9.0] - 2026-12-28
 
