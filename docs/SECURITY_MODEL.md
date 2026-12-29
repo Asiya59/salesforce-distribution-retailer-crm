@@ -55,7 +55,7 @@ Users higher in the hierarchy inherit access to records owned by users below the
 | Account | Org default (typically Public Read/Write in Developer Edition) | Org default | Standard Sales Cloud account |
 | Opportunity | Controlled by parent Account or org default | Org default | Follows Account ownership |
 | Lead | Org default | Org default | Standard Sales Cloud Lead; assignment rules route new retailer Leads to `New_Retailer_Leads_Queue` |
-| Case | Org default | Org default | Standard Service Cloud Case; assignment rules route retailer Cases to queues |
+| Case | Org default | Org default | Standard Service Cloud Case; assignment rules route retailer Cases to queues, and the escalation rule reassigns overdue High Priority Cases to those queues |
 | `Retail_Store_Visit__c` | Controlled by Parent | Controlled by Parent | Master-detail to Account |
 | `Product_Order_Request__c` | Public Read/Write | Private | Lookup to Account so requests can be tracked independently |
 | `Product_Line__c` | Public Read/Write | Private | Catalog data used by many stores |
@@ -85,6 +85,7 @@ Sharing rule metadata lives in `sharingRules/Account.sharingRules-meta.xml`. No 
 - Duplicate rule `Account.FreshPath_Retailer_Duplicate_Rule` allows save with alert and report.
 - Dashboard `FreshPath_Field_Snapshot` uses `LoggedInUser` so each viewer sees data through their own sharing.
 - Dashboard `FreshPath_Service_Intake_Dashboard` uses the same `LoggedInUser` pattern for Case and Lead intake reports in public folder `FreshPath_Service_Reports`.
+- Escalation rule `FreshPath Retailer Case Escalation` reassigns Cases to queues and uses Classic template `FreshPath_Case_Escalation_Notice`. The rule does not store a notify-to username or notify email.
 
 ## Assignment after deploy
 

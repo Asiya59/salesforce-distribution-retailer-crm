@@ -1,0 +1,8 @@
+A FreshPath Foods retailer support Case has been escalated.
+
+Case Number: {!Case.CaseNumber}
+Subject: {!Case.Subject}
+Priority: {!Case.Priority}
+Issue Category: {!Case.Issue_Category__c}
+
+Please review this Case and continue the retailer support work.

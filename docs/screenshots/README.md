@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are from v0.8.0 (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). Captures `22` and `23` are from v0.9.0 (Deploy ID `0Afg800000S5u6JCAR`, **172/172** components, Dec 28, 2026). All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are from v0.8.0 (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). Captures `22` and `23` are from v0.9.0 (Deploy ID `0Afg800000S5u6JCAR`, **172/172** components, Dec 28, 2026). Captures `24` and `25` are from v0.10.0 (Deploy ID `0Afg800000SFcb8CAD`, **178/178** components, Dec 29, 2026). All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -29,6 +29,8 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `21-leads-freshpath-new-retailer-list.png` | `FreshPath New Retailer Leads` list view with 9 fictional Open - Not Contacted and Working - Contacted rows |
 | `22-service-intake-dashboard.png` | Dashboard `FreshPath Service & Intake Dashboard` with four live components: open Cases donut, Cold Chain priority chart, Leads by Retailer Segment bar chart totaling 1,705 weekly cases, and High Volume Leads metric of 4 |
 | `23-leads-by-retailer-segment-report.png` | `Leads by Retailer Segment` summary report with 10 fictional Leads totaling 1,705 Estimated Weekly Cases |
+| `24-case-escalation-rule.png` | Setup Case Escalation Rule `FreshPath Retailer Case Escalation` Active with 2 rule entries |
+| `25-cases-high-priority-open-list.png` | `High Priority Open Retailer Cases` list view with Case `00001026` Harbor & Vine Markets New / High / Cold Chain Issue |
 
 ## 01 — Retail Store Visits list
 
@@ -183,5 +185,17 @@ Proves v0.9.0 reports and dashboards from Deploy ID `0Afg800000S5u6JCAR` (172/17
 ![Leads by Retailer Segment summary report with 10 leads and 1,705 estimated weekly cases](23-leads-by-retailer-segment-report.png)
 
 Proves the Lead intake summary report. `Leads by Retailer Segment` (`00Og800000CE0XXEA1`) groups 10 fictional FreshPath Leads and totals Estimated Weekly Cases at `1,705`.
+
+## 24 — FreshPath Retailer Case Escalation rule
+
+![Setup Case Escalation Rule FreshPath Retailer Case Escalation Active with two rule entries](24-case-escalation-rule.png)
+
+Proves v0.10.0 Case escalation from Deploy ID `0Afg800000SFcb8CAD` (178/178 components). Setup shows `FreshPath Retailer Case Escalation` Active with 2 rule entries: Case Record Type equals Retailer Support Case, Priority equals High, Closed equals False, with Issue Category Cold Chain Issue on entry 1 and not equal to Cold Chain Issue on entry 2.
+
+## 25 — High Priority Open Retailer Cases list view
+
+![High Priority Open Retailer Cases list view with Case 00001026](25-cases-high-priority-open-list.png)
+
+Proves the High Priority open Case list view. `High Priority Open Retailer Cases` (`00Bg800000cXuojEAC`) shows 1 Case: `00001026` Harbor & Vine Cold Chain Temp Excursion - Dairy Pallet, Harbor & Vine Markets, New, High, Cold Chain Issue.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.

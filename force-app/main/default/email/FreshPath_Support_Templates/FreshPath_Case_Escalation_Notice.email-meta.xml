@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Classic text notice used when a FreshPath Foods retailer support Case is escalated.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>FreshPath Case Escalation Notice</name>
+    <style>none</style>
+    <subject>FreshPath Case Escalation: {!Case.CaseNumber}</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

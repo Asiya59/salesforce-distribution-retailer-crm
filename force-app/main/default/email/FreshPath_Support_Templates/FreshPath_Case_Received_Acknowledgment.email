@@ -1,0 +1,8 @@
+Thank you for contacting FreshPath Foods retailer support.
+
+We received Case {!Case.CaseNumber}.
+Subject: {!Case.Subject}
+Priority: {!Case.Priority}
+Issue Category: {!Case.Issue_Category__c}
+
+A FreshPath support queue will review this Case and follow up.
