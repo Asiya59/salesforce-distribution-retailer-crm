@@ -19,7 +19,9 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Confirmed the repository had no existing Case escalation rule before adding the single active rule `FreshPath Retailer Case Escalation`
 - Left notify-to usernames, notify emails, and other user-specific escalation fields out of the rule metadata
 - Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.10.0 Case Escalation Rules and Support Email Templates release
-- Recorded Day 17 live deploy ID as PENDING. The maintainer will deploy this metadata and report any Metadata API errors
+- Documented the verified v0.10.0 live deploy (**178/178 components**, 0 errors, Deploy ID `0Afg800000SFcb8CAD`, Dec 29, 2026)
+- Recorded Day 17 live UAT: UAT-125, UAT-126, UAT-127, UAT-128, and UAT-129 PASS. Escalation rule `FreshPath Retailer Case Escalation` is Active with both entries. Both Classic email templates are available. List view `High Priority Open Retailer Cases` (`00Bg800000cXuojEAC`) shows 1 Case (`00001026` Harbor & Vine Cold Chain Temp Excursion - Dairy Pallet, New, High, Cold Chain Issue). UAT-130 timer pass was not run
+- Added live Developer Edition screenshots `24` and `25` for the FreshPath Retailer Case Escalation rule and the High Priority Open Retailer Cases list view
 - Removed unresolved list view column `CASES.ESCALATED` from `Escalated_Retailer_Cases` after live deploy failed with `Could not resolve list view column: CASES.ESCALATED`. The Escalated filter stays on the view
 - Replaced `Escalated_Retailer_Cases` with `High_Priority_Open_Retailer_Cases` after redeploy failed because filter field `CASES.ESCALATED` also could not be resolved. The new view filters `CASES.PRIORITY` equals High and `CASES.CLOSED` equals 0
 

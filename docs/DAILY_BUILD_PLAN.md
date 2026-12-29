@@ -163,7 +163,7 @@ Status: **Completed in v0.9.0**. Live deploy ID `0Afg800000S5u6JCAR` (**172/172 
 
 ## Day 17 — Case Escalation Rules and Support Email Templates
 
-Status: **In progress** in v0.10.0. Live deploy ID `PENDING`.
+Status: **Completed in v0.10.0**. Live deploy ID `0Afg800000SFcb8CAD` (**178/178 components**, 0 errors, Dec 29, 2026).
 
 - Classic email template folder `FreshPath_Support_Templates` with Public / ReadOnly access.
 - Text templates `FreshPath_Case_Escalation_Notice` and `FreshPath_Case_Received_Acknowledgment`, both available for use.
@@ -173,11 +173,11 @@ Status: **In progress** in v0.10.0. Live deploy ID `PENDING`.
 - Escalation metadata does not use notify-to usernames or other user-specific fields.
 - Case list view `High Priority Open Retailer Cases` filtered to Priority High and open Cases (`CASES.CLOSED` equals 0), plus read-only Escalated on the Case layout.
 - Day 17 UAT cases UAT-125 through UAT-130.
-- Live deploy ID `PENDING`.
+- Live deploy ID `0Afg800000SFcb8CAD` (**178/178 components**, 0 errors, Dec 29, 2026). UAT-125 through UAT-129 PASS. UAT-130 timer pass was not run. Screenshots `24` and `25` verify the escalation rule and the High Priority Open Retailer Cases list view.
 
 ## Next verification
 
-- Day 17 live deploy ID is `PENDING`. After deploy, run UAT-125 through UAT-130.
+- Day 17 live deploy ID `0Afg800000SFcb8CAD` is recorded. UAT-125 through UAT-129 PASS. Screenshots `24` and `25` are in `docs/screenshots/`. UAT-130 timer pass was not run.
 - Day 16 live deploy ID `0Afg800000S5u6JCAR` is recorded. UAT-120 through UAT-124 PASS. Screenshots `22` and `23` are in `docs/screenshots/`.
 - Day 15 live deploy ID `0Afg800000RxWFdCAN` is recorded. UAT-112, UAT-113, UAT-114, UAT-115, UAT-116, UAT-117, and UAT-119 PASS. Screenshots `20` and `21` are in `docs/screenshots/`. UAT-118 FLS review is still pending.
 - Sample Lead bulk load does not apply assignment rules; imported Leads stay with the loading user.
