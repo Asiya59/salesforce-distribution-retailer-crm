@@ -2,6 +2,25 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.10.0] - 2026-12-29
+
+### Added
+
+- Classic email template folder `FreshPath_Support_Templates` (`FreshPath Support Templates`) with Public / ReadOnly access
+- Text email template `FreshPath_Case_Escalation_Notice` with merge fields `Case.CaseNumber`, `Case.Subject`, `Case.Priority`, and `Case.Issue_Category__c`
+- Text email template `FreshPath_Case_Received_Acknowledgment` for a new fictional FreshPath Foods retailer support Case
+- Active Case escalation rule `FreshPath Retailer Case Escalation`. Entry 1 escalates open High Priority Cold Chain Issue Retailer Support Cases after 2 business hours on Default business hours, starting at Case creation, and reassigns them to `Cold_Chain_Support_Queue` with the escalation notice template. Entry 2 escalates other open High Priority Retailer Support Cases after 8 hours on Default business hours and reassigns them to `Retailer_Orders_Support_Queue`
+- Case list view `Escalated_Retailer_Cases` filtered to Escalated equals true
+- Read-only `IsEscalated` field on `FreshPath Retailer Support Layout`
+- Day 17 UAT cases UAT-125 through UAT-130 for the active rule, both rule entries, template merge fields, the escalated list view, and Escalated field visibility
+
+### Changed
+
+- Confirmed the repository had no existing Case escalation rule before adding the single active rule `FreshPath Retailer Case Escalation`
+- Left notify-to usernames, notify emails, and other user-specific escalation fields out of the rule metadata
+- Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.10.0 Case Escalation Rules and Support Email Templates release
+- Recorded Day 17 live deploy ID as PENDING. The maintainer will deploy this metadata and report any Metadata API errors
+
 ## [0.9.0] - 2026-12-28
 
 ### Added
