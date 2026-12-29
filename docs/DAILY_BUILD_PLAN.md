@@ -171,7 +171,7 @@ Status: **In progress** in v0.10.0. Live deploy ID `PENDING`.
 - Entry 1: open High Priority Cold Chain Issue Retailer Support Cases escalate after 2 business hours on Default business hours, start at Case creation, and reassign to `Cold_Chain_Support_Queue` with the escalation notice template.
 - Entry 2: other open High Priority Retailer Support Cases escalate after 8 hours on Default business hours and reassign to `Retailer_Orders_Support_Queue`.
 - Escalation metadata does not use notify-to usernames or other user-specific fields.
-- Case list view `Escalated Retailer Cases` filtered to Escalated equals true, plus read-only Escalated on the Case layout.
+- Case list view `Escalated Retailer Cases` filtered to Escalated equals true, plus read-only Escalated on the Case layout. The list view does not use `CASES.ESCALATED` as a display column.
 - Day 17 UAT cases UAT-125 through UAT-130.
 - Live deploy ID `PENDING`.
 
