@@ -32,6 +32,8 @@ Lead object permissions follow that same pattern. The five Lead custom fields `R
 
 Each FreshPath permission set also grants `customMetadataTypeAccesses` for `Retailer_Tier_SLA__mdt`. That access lets assigned users read the Gold, Silver, and Bronze SLA records used by `Order_Request_Tier_SLA_Escalation`.
 
+`Distribution_CRM_Admin`, `FreshPath_Operations_Admin`, `FreshPath_Field_Rep`, and `Field_Sales_Rep_Access` grant `flowAccesses` for Screen Flow `Resolve_Retailer_Case`. `FreshPath_Executive_Read_Only` does not receive that Flow access because executives cannot edit or close Cases.
+
 ## Role hierarchy
 
 ```
@@ -86,6 +88,7 @@ Sharing rule metadata lives in `sharingRules/Account.sharingRules-meta.xml`. No 
 - Dashboard `FreshPath_Field_Snapshot` uses `LoggedInUser` so each viewer sees data through their own sharing.
 - Dashboard `FreshPath_Service_Intake_Dashboard` uses the same `LoggedInUser` pattern for Case and Lead intake reports in public folder `FreshPath_Service_Reports`.
 - Escalation rule `FreshPath Retailer Case Escalation` reassigns Cases to queues and uses Classic template `FreshPath_Case_Escalation_Notice`. The rule does not store a notify-to username or notify email.
+- Auto-response rule `FreshPath Retailer Case Acknowledgment` uses Classic template `FreshPath_Case_Received_Acknowledgment` and sender name FreshPath Foods Support. The rule does not store a username. The From address is set in Setup after deploy when the org requires a verified Organization-Wide Email Address.
 
 ## Assignment after deploy
 

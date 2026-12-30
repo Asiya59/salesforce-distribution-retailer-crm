@@ -2,6 +2,26 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.11.0] - 2026-12-30
+
+### Added
+
+- Active Screen Flow `Resolve_Retailer_Case` (API 61.0) with input variable `recordId`. The Flow loads the Case, collects a required Closing Outcome and Resolution Summary, then updates Status to Closed and writes `Resolution_Summary__c` so `Require_Resolution_Summary_On_Close` is satisfied
+- Fault path on Get Case and Update Case, plus a Case Not Found decision, that shows a friendly Case Resolution Error screen
+- Case Flow Quick Action `Case.Resolve_Retailer_Case` labeled Resolve Retailer Case
+- Dynamic Actions on `FreshPath_Case_Record_Page` highlights: Resolve Retailer Case, Edit, Change Owner, Delete, and Clone
+- Resolve Retailer Case on `FreshPath Retailer Support Layout` Salesforce Mobile and Lightning Experience actions, with Edit, Change Owner, Delete, and Clone
+- Active Case auto-response rule `FreshPath Retailer Case Acknowledgment` with an entry for Retailer Support Case record type that uses Classic template `FreshPath_Support_Templates/FreshPath_Case_Received_Acknowledgment`
+- Flow access for `Resolve_Retailer_Case` on `Distribution_CRM_Admin`, `FreshPath_Operations_Admin`, `FreshPath_Field_Rep`, and `Field_Sales_Rep_Access`
+- Day 18 UAT cases UAT-131 through UAT-135 for the quick-action happy path, Resolution Summary close validation, active auto-response rule, Case page action visibility, and the fault path
+
+### Changed
+
+- Left `senderEmail` out of the auto-response rule metadata because the From address must be a verified Organization-Wide Email Address in the target org. After deploy, set the From address in Setup > Auto-Response Rules if the org requires a verified sender. The rule uses fictional sender name FreshPath Foods Support and does not store a username
+- Left `FreshPath_Executive_Read_Only` without Flow access because that permission set cannot edit or close Cases
+- Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.11.0 Retailer Case Resolution Screen Flow and Case Auto-Response Rule release
+- Live deploy ID, Day 18 UAT results, and screenshots are pending live verification
+
 ## [0.10.0] - 2026-12-29
 
 ### Added
