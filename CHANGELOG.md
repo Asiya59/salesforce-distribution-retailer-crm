@@ -2,6 +2,29 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.11.0] - 2026-12-30
+
+### Added
+
+- Active Screen Flow `Resolve_Retailer_Case` (API 61.0) with input variable `recordId`. The Flow loads the Case, collects a required Closing Outcome and Resolution Summary, then updates Status to Closed and writes `Resolution_Summary__c` so `Require_Resolution_Summary_On_Close` is satisfied
+- Fault path on Get Case and Update Case, plus a Case Not Found decision, that shows a friendly Case Resolution Error screen
+- Case Flow Quick Action `Case.Resolve_Retailer_Case` labeled Resolve Retailer Case
+- Dynamic Actions on `FreshPath_Case_Record_Page` highlights: Resolve Retailer Case, Edit, Change Owner, Delete, and Clone
+- Resolve Retailer Case on `FreshPath Retailer Support Layout` Salesforce Mobile and Lightning Experience actions, with Edit, Change Owner, Delete, and Clone
+- Flow access for `Resolve_Retailer_Case` on `Distribution_CRM_Admin`, `FreshPath_Operations_Admin`, `FreshPath_Field_Rep`, and `Field_Sales_Rep_Access`
+- Day 18 UAT cases UAT-131 through UAT-135 for the quick-action happy path, Resolution Summary close validation, the manual auto-response Setup follow-up, Case page action visibility, and the fault path
+
+### Changed
+
+- Removed Case auto-response rule metadata from the deploy. Live deploy failed because `senderEmail` is required, a fictional From address is rejected, and this Developer Edition org has no verified Organization-Wide Email Address. No personal email is stored in the repository
+- Documented Case auto-response rule `FreshPath Retailer Case Acknowledgment` as a manual Setup step after a verified Organization-Wide Email Address exists. The entry should match Retailer Support Case and use Classic template `FreshPath_Support_Templates/FreshPath_Case_Received_Acknowledgment`
+- Left `FreshPath_Executive_Read_Only` without Flow access because that permission set cannot edit or close Cases
+- Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.11.0 Retailer Case Resolution Screen Flow and Quick Action release
+- Documented the verified v0.11.0 live deploy to `freshpath-dev` (**180/180 components**, 0 errors, Deploy ID `0Afg800000SQakTCAT`, Dec 30, 2026)
+- Recorded Day 18 live UAT: UAT-131, UAT-132, and UAT-134 PASS. Flow `Resolve_Retailer_Case` is Active (version 2). Quick Action `Resolve Retailer Case` is on FreshPath Case Record Page and FreshPath Retailer Support Layout. Closing a Case without Resolution Summary is blocked with `Resolution Summary is required when Case Status is Closed.` Case `00001031` Maple Row Market Damaged Yogurt Case Pack closed through the Flow with Closing Outcome `Resolved - Replacement Shipped`; SOQL confirmed Status Closed and `Resolution_Summary__c` saved. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass
+- Added live Developer Edition screenshots `26` and `27` for the Resolve Retailer Case Flow modal and Case `00001031` after close
+- Known follow-up: `Resolution_Summary__c` is not yet visible on the Case record page or FreshPath Retailer Support Layout. The Flow saves the value correctly
+
 ## [0.10.0] - 2026-12-29
 
 ### Added
