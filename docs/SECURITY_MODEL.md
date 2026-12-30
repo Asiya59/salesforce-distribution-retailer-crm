@@ -88,7 +88,7 @@ Sharing rule metadata lives in `sharingRules/Account.sharingRules-meta.xml`. No 
 - Dashboard `FreshPath_Field_Snapshot` uses `LoggedInUser` so each viewer sees data through their own sharing.
 - Dashboard `FreshPath_Service_Intake_Dashboard` uses the same `LoggedInUser` pattern for Case and Lead intake reports in public folder `FreshPath_Service_Reports`.
 - Escalation rule `FreshPath Retailer Case Escalation` reassigns Cases to queues and uses Classic template `FreshPath_Case_Escalation_Notice`. The rule does not store a notify-to username or notify email.
-- Auto-response rule `FreshPath Retailer Case Acknowledgment` uses Classic template `FreshPath_Case_Received_Acknowledgment` and sender name FreshPath Foods Support. The rule does not store a username. The From address is set in Setup after deploy when the org requires a verified Organization-Wide Email Address.
+- Case auto-response rule `FreshPath Retailer Case Acknowledgment` is a manual Setup follow-up. It uses Classic template `FreshPath_Case_Received_Acknowledgment`. The rule does not store a username or a personal email. Create it only after a verified Organization-Wide Email Address exists.
 
 ## Assignment after deploy
 

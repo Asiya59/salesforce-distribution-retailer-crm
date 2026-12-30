@@ -11,16 +11,16 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Case Flow Quick Action `Case.Resolve_Retailer_Case` labeled Resolve Retailer Case
 - Dynamic Actions on `FreshPath_Case_Record_Page` highlights: Resolve Retailer Case, Edit, Change Owner, Delete, and Clone
 - Resolve Retailer Case on `FreshPath Retailer Support Layout` Salesforce Mobile and Lightning Experience actions, with Edit, Change Owner, Delete, and Clone
-- Active Case auto-response rule `FreshPath Retailer Case Acknowledgment` with an entry for Retailer Support Case record type that uses Classic template `FreshPath_Support_Templates/FreshPath_Case_Received_Acknowledgment`
 - Flow access for `Resolve_Retailer_Case` on `Distribution_CRM_Admin`, `FreshPath_Operations_Admin`, `FreshPath_Field_Rep`, and `Field_Sales_Rep_Access`
-- Day 18 UAT cases UAT-131 through UAT-135 for the quick-action happy path, Resolution Summary close validation, active auto-response rule, Case page action visibility, and the fault path
+- Day 18 UAT cases UAT-131 through UAT-135 for the quick-action happy path, Resolution Summary close validation, the manual auto-response Setup follow-up, Case page action visibility, and the fault path
 
 ### Changed
 
-- Left `senderEmail` out of the auto-response rule metadata because the From address must be a verified Organization-Wide Email Address in the target org. After deploy, set the From address in Setup > Auto-Response Rules if the org requires a verified sender. The rule uses fictional sender name FreshPath Foods Support and does not store a username
+- Removed Case auto-response rule metadata from the deploy. Live deploy failed because `senderEmail` is required, a fictional From address is rejected, and this Developer Edition org has no verified Organization-Wide Email Address. No personal email is stored in the repository
+- Documented Case auto-response rule `FreshPath Retailer Case Acknowledgment` as a manual Setup step after a verified Organization-Wide Email Address exists. The entry should match Retailer Support Case and use Classic template `FreshPath_Support_Templates/FreshPath_Case_Received_Acknowledgment`
 - Left `FreshPath_Executive_Read_Only` without Flow access because that permission set cannot edit or close Cases
-- Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.11.0 Retailer Case Resolution Screen Flow and Case Auto-Response Rule release
-- Live deploy ID, Day 18 UAT results, and screenshots are pending live verification
+- Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.11.0 Retailer Case Resolution Screen Flow and Quick Action release
+- Live deploy ID, Day 18 UAT results, and screenshots are pending live verification. UAT-133 is Not run - requires verified Org-Wide Email Address
 
 ## [0.10.0] - 2026-12-29
 
