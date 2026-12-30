@@ -177,7 +177,7 @@ Status: **Completed in v0.10.0**. Live deploy ID `0Afg800000SFcb8CAD` (**178/178
 
 ## Day 18 — Retailer Case Resolution Screen Flow and Quick Action
 
-Status: **Metadata ready in v0.11.0**. Live deploy ID, UAT results, and screenshots are pending live verification.
+Status: **Completed in v0.11.0**. Live deploy ID `0Afg800000SQakTCAT` (**180/180 components**, 0 errors, Dec 30, 2026).
 
 - Active Screen Flow `Resolve_Retailer_Case` with input `recordId`. Screens collect required Closing Outcome and Resolution Summary, then set Status Closed and write `Resolution_Summary__c`.
 - Fault path and Case Not Found path show a friendly Case Resolution Error screen.
@@ -185,7 +185,10 @@ Status: **Metadata ready in v0.11.0**. Live deploy ID, UAT results, and screensh
 - Dynamic Actions on `FreshPath_Case_Record_Page` and matching actions on `FreshPath Retailer Support Layout`.
 - Flow access for `Resolve_Retailer_Case` on the admin, operations, and field-rep permission sets. Executive read-only stays without close access.
 - Day 18 UAT cases UAT-131 through UAT-135.
-- Live deploy ID: pending live verification. Screenshots: pending live verification.
+- Live deploy ID `0Afg800000SQakTCAT` (**180/180 components**, 0 errors, Dec 30, 2026). Flow `Resolve_Retailer_Case` is Active (version 2). Quick Action `Resolve Retailer Case` is on FreshPath Case Record Page and FreshPath Retailer Support Layout.
+- UAT-131, UAT-132, and UAT-134 PASS. Case `00001031` Maple Row Market Damaged Yogurt Case Pack closed through the Flow. Close without Resolution Summary is blocked. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass.
+- Screenshots `26` and `27` verify the Flow modal and the Closed Case.
+- Known follow-up: `Resolution_Summary__c` is not yet visible on the Case record page or layout. The Flow saves the value correctly.
 
 ### Manual Setup follow-up — Case auto-response rule
 
@@ -204,7 +207,7 @@ UAT-133 stays **Not run - requires verified Org-Wide Email Address** until that 
 
 ## Next verification
 
-- Day 18 live deploy ID, UAT-131, UAT-132, UAT-134, UAT-135, and screenshots are pending live verification. UAT-133 is Not run - requires verified Org-Wide Email Address.
+- Day 18 live deploy ID `0Afg800000SQakTCAT` is recorded. UAT-131, UAT-132, and UAT-134 PASS. Screenshots `26` and `27` are in `docs/screenshots/`. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass. Known follow-up: add `Resolution_Summary__c` to the Case record page and FreshPath Retailer Support Layout.
 
 - Day 17 live deploy ID `0Afg800000SFcb8CAD` is recorded. UAT-125 through UAT-129 PASS. Screenshots `24` and `25` are in `docs/screenshots/`. UAT-130 timer pass was not run.
 - Day 16 live deploy ID `0Afg800000S5u6JCAR` is recorded. UAT-120 through UAT-124 PASS. Screenshots `22` and `23` are in `docs/screenshots/`.

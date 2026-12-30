@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are from v0.8.0 (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). Captures `22` and `23` are from v0.9.0 (Deploy ID `0Afg800000S5u6JCAR`, **172/172** components, Dec 28, 2026). Captures `24` and `25` are from v0.10.0 (Deploy ID `0Afg800000SFcb8CAD`, **178/178** components, Dec 29, 2026). Day 18 / v0.11.0 screenshots are pending live verification. All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are from v0.8.0 (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). Captures `22` and `23` are from v0.9.0 (Deploy ID `0Afg800000S5u6JCAR`, **172/172** components, Dec 28, 2026). Captures `24` and `25` are from v0.10.0 (Deploy ID `0Afg800000SFcb8CAD`, **178/178** components, Dec 29, 2026). Captures `26` and `27` are from v0.11.0 (Deploy ID `0Afg800000SQakTCAT`, **180/180** components, Dec 30, 2026). All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -31,6 +31,8 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `23-leads-by-retailer-segment-report.png` | `Leads by Retailer Segment` summary report with 10 fictional Leads totaling 1,705 Estimated Weekly Cases |
 | `24-case-escalation-rule.png` | Setup Case Escalation Rule `FreshPath Retailer Case Escalation` Active with 2 rule entries |
 | `25-cases-high-priority-open-list.png` | `High Priority Open Retailer Cases` list view with Case `00001026` Harbor & Vine Markets New / High / Cold Chain Issue |
+| `26-resolve-retailer-case-flow.png` | Resolve Retailer Case Flow modal on Case `00001031` with Closing Outcome `Resolved - Replacement Shipped` and Resolution Summary filled |
+| `27-case-closed-via-flow.png` | Case `00001031` Maple Row Market Damaged Yogurt Case Pack Closed on FreshPath Case Record Page with Resolve Retailer Case highlights action |
 
 ## 01 — Retail Store Visits list
 
@@ -197,5 +199,17 @@ Proves v0.10.0 Case escalation from Deploy ID `0Afg800000SFcb8CAD` (178/178 comp
 ![High Priority Open Retailer Cases list view with Case 00001026](25-cases-high-priority-open-list.png)
 
 Proves the High Priority open Case list view. `High Priority Open Retailer Cases` (`00Bg800000cXuojEAC`) shows 1 Case: `00001026` Harbor & Vine Cold Chain Temp Excursion - Dairy Pallet, Harbor & Vine Markets, New, High, Cold Chain Issue.
+
+## 26 — Resolve Retailer Case Flow
+
+![Resolve Retailer Case Flow modal on Case 00001031 with Closing Outcome and Resolution Summary](26-resolve-retailer-case-flow.png)
+
+Proves v0.11.0 Case resolution from Deploy ID `0Afg800000SQakTCAT` (180/180 components). Resolve Retailer Case launches on Case `00001031` Maple Row Market Damaged Yogurt Case Pack. Closing Outcome is `Resolved - Replacement Shipped` and Resolution Summary is filled.
+
+## 27 — Case closed through Resolve Retailer Case
+
+![Case 00001031 Closed on FreshPath Case Record Page with Resolve Retailer Case action](27-case-closed-via-flow.png)
+
+Proves the Case close path. Case `00001031` Maple Row Market Damaged Yogurt Case Pack shows Status Closed, Date/Time Closed `12/30/2026, 8:05 AM`, and highlights actions Resolve Retailer Case, Edit, Change Owner, Delete, and Clone. `Resolution_Summary__c` saved in the org and is not yet visible on this record page.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.
