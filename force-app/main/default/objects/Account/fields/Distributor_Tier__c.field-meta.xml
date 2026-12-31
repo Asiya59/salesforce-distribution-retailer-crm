@@ -4,7 +4,7 @@
     <description>Service tier for a FreshPath Foods retail distributor account.</description>
     <label>Distributor Tier</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

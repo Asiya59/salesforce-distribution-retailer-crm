@@ -26,7 +26,7 @@ Required fields and master-detail relationship fields are omitted from field per
 
 Each FreshPath permission set grants `recordTypeVisibilities` for `Opportunity.Distribution_Program` and `Case.Retailer_Support_Case`. Permission sets can make the record type visible. Default record type assignment remains a profile setting and is not stored in this repository.
 
-Case object permissions follow the same pattern as the other CRM objects: admins and operations admins receive create, read, edit, delete, view all, and modify all; field reps receive create, read, and edit; executives receive read-only access with View All. The four Case custom fields are editable for admins, operations, and field reps, and read-only for executives.
+Case object permissions follow the same pattern as the other CRM objects: admins and operations admins receive create, read, edit, delete, view all, and modify all; field reps receive create, read, and edit; executives receive read-only access with View All. The four Case custom fields, including `Resolution_Summary__c`, are editable for admins, operations, and field reps, and read-only for executives.
 
 Lead object permissions follow that same pattern. The five Lead custom fields `Retailer_Segment__c`, `Estimated_Weekly_Cases__c`, `Store_Count__c`, `Cold_Chain_Required__c`, and `Preferred_Distributor_Tier__c` are editable for admins, operations, and field reps, and read-only for executives. Required Lead fields such as Last Name, Company, and Status are omitted from field permissions because Salesforce does not allow field-level security on those fields.
 
@@ -89,6 +89,7 @@ Sharing rule metadata lives in `sharingRules/Account.sharingRules-meta.xml`. No 
 - Dashboard `FreshPath_Service_Intake_Dashboard` uses the same `LoggedInUser` pattern for Case and Lead intake reports in public folder `FreshPath_Service_Reports`.
 - Escalation rule `FreshPath Retailer Case Escalation` reassigns Cases to queues and uses Classic template `FreshPath_Case_Escalation_Notice`. The rule does not store a notify-to username or notify email.
 - Case auto-response rule `FreshPath Retailer Case Acknowledgment` is a manual Setup follow-up. It uses Classic template `FreshPath_Case_Received_Acknowledgment`. The rule does not store a username or a personal email. Create it only after a verified Organization-Wide Email Address exists.
+- Field history tracking records who changed tracked Account, Case, Lead, and Product Order Request fields. History rows are visible on the History related lists after the FreshPath page layouts are assigned.
 
 ## Assignment after deploy
 

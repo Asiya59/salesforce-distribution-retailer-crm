@@ -13,4 +13,5 @@
         <formFactor>Small</formFactor>
         <type>Default</type>
     </actionOverrides>
+    <enableHistory>true</enableHistory>
 </CustomObject>

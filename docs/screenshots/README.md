@@ -210,6 +210,18 @@ Proves v0.11.0 Case resolution from Deploy ID `0Afg800000SQakTCAT` (180/180 comp
 
 ![Case 00001031 Closed on FreshPath Case Record Page with Resolve Retailer Case action](27-case-closed-via-flow.png)
 
-Proves the Case close path. Case `00001031` Maple Row Market Damaged Yogurt Case Pack shows Status Closed, Date/Time Closed `12/30/2026, 8:05 AM`, and highlights actions Resolve Retailer Case, Edit, Change Owner, Delete, and Clone. `Resolution_Summary__c` saved in the org and is not yet visible on this record page.
+Proves the Case close path. Case `00001031` Maple Row Market Damaged Yogurt Case Pack shows Status Closed, Date/Time Closed `12/30/2026, 8:05 AM`, and highlights actions Resolve Retailer Case, Edit, Change Owner, Delete, and Clone. Day 18 live UAT confirmed `Resolution_Summary__c` saved. v0.12.0 adds Resolution Summary to FreshPath Case Record Page Dynamic Forms; capture a new screenshot after the Day 19 deploy.
+
+## 28 — Case field history
+
+![Case 00001027 Case History showing Priority Medium to Low](28-case-field-history.png)
+
+Proves v0.12.0 Case field history from Deploy ID `0Afg800000SYkujCAD` (183/183 components). Case `00001027` Cedar Hollow Short Shipment - Organic Produce Crate shows Case History with Priority changed from Medium to Low on `12/31/2026`.
+
+## 29 — Product Order Request field history
+
+![POR-00000 Product Order Request History showing Requested Quantity 48 to 53](29-por-field-history.png)
+
+Proves v0.12.0 Product Order Request field history from Deploy ID `0Afg800000SYprBCAT` (184/184 components). POR-00000 Product Order Request History shows Requested Quantity changed from 48 to 53 on `12/31/2026`.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.

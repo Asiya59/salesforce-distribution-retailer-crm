@@ -2,6 +2,35 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.12.0] - 2026-12-31
+
+### Added
+
+- Field history tracking on Account, Case, and `Product_Order_Request__c` (`enableHistory=true`)
+- Account history on `Distributor_Tier__c`, `Distribution_Region__c`, `Credit_Limit__c`, and `Active_Retail_Locations__c`
+- Case history on Status, Priority, `Issue_Category__c`, `Cold_Chain_Temp_F__c`, `Affected_Order_Request__c`, and `Resolution_Summary__c`
+- Product Order Request history on `Request_Status__c` (already tracked), plus `Requested_Quantity__c`, `Product_Category__c`, and `Requested_Delivery_Date__c`
+- Account page layout `FreshPath Retailer Account Layout` with Account History related lists
+- Case History related lists already present on `FreshPath Retailer Support Layout`; Product Order Request History related list already present on `Product Order Request Layout`
+- Day 19 UAT cases UAT-136 through UAT-142 for Resolution Summary visibility, Case History, Product Order Request History, Account History, history related lists, FLS, and the manual Case History report
+- Lightning record page `FreshPath_Product_Order_Request_Record_Page` with highlights, details, related lists, Product Order Request History, and the activity timeline
+- Product Order Request Large View override to `FreshPath_Product_Order_Request_Record_Page`
+
+### Changed
+
+- Moved `Resolution_Summary__c` into a Resolution Information section on `FreshPath Retailer Support Layout`. Closing Outcome remains a Screen Flow input and is not a Case field
+- Upgraded `FreshPath_Case_Record_Page` to Dynamic Forms so Resolution Summary, Issue Category, Affected Order Request, and Cold Chain Temp F are visible even when the org still uses the standard Case page layout
+- Confirmed `Case.Resolution_Summary__c` field-level security on the five FreshPath permission sets: read/edit for admin, operations, and field-rep sets; read-only for `FreshPath_Executive_Read_Only`
+- Left Case History report metadata out of this release. Standard report type `CaseAuditHistory` is documented as a manual report in `FreshPath_Service_Reports` after history tracking is enabled
+- Documented page layout assignment as a manual Setup follow-up because profiles are excluded from this repository
+- Added required `ParentId` to `FreshPath Retailer Account Layout` after live deploy `0Afg800000SYkQ5CAL` failed with `Layout must contain an item for required layout field: ParentId`
+- Documented the verified v0.12.0 live deploy to `freshpath-dev` (**184/184 components**, 0 errors, Deploy ID `0Afg800000SYprBCAT`, Dec 31, 2026)
+- Recorded Day 19 live UAT: FieldDefinition shows the tracked fields. Case `00001027` Priority Medium to Low created a CaseHistory row. POR-00000 Requested Quantity 48 to 53 is visible in Product Order Request History. Screenshots `28` and `29` show Case History and Product Order Request History
+- Added `FreshPath_Product_Order_Request_Record_Page` after the live Product Order Request Related tab showed no related lists
+- Removed invalid `force:relatedListSingleContainer` from that page after deploy `0Afg800000SYnKjCAL` failed on `maxRecordsToDisplay`, and kept only `force:relatedListContainer`
+- Added `RelatedEntityHistoryList` to `Product Order Request Layout`. Custom object field history uses that related list; `RelatedHistoryList` is Activity History
+- Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.12.0 Field History Tracking, Audit Trail, and Case Resolution Summary visibility release
+
 ## [0.11.0] - 2026-12-30
 
 ### Added
