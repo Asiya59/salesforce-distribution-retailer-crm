@@ -4,7 +4,7 @@
     <description>Retailer support issue category used for FreshPath Foods case routing.</description>
     <label>Issue Category</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

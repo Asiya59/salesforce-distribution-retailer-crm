@@ -188,7 +188,7 @@ Status: **Completed in v0.11.0**. Live deploy ID `0Afg800000SQakTCAT` (**180/180
 - Live deploy ID `0Afg800000SQakTCAT` (**180/180 components**, 0 errors, Dec 30, 2026). Flow `Resolve_Retailer_Case` is Active (version 2). Quick Action `Resolve Retailer Case` is on FreshPath Case Record Page and FreshPath Retailer Support Layout.
 - UAT-131, UAT-132, and UAT-134 PASS. Case `00001031` Maple Row Market Damaged Yogurt Case Pack closed through the Flow. Close without Resolution Summary is blocked. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass.
 - Screenshots `26` and `27` verify the Flow modal and the Closed Case.
-- Known follow-up: `Resolution_Summary__c` is not yet visible on the Case record page or layout. The Flow saves the value correctly.
+- Known follow-up from the Day 18 live pass: `Resolution_Summary__c` was saved by the Flow and was not visible on the Case record page. Day 19 addresses that visibility gap.
 
 ### Manual Setup follow-up — Case auto-response rule
 
@@ -205,9 +205,40 @@ After a verified Organization-Wide Email Address exists:
 
 UAT-133 stays **Not run - requires verified Org-Wide Email Address** until that Setup step is complete.
 
+## Day 19 — Field History Tracking, Audit Trail, and Case Resolution Summary visibility
+
+Status: **Ready for live deploy in v0.12.0**. Do not merge until the maintainer deploys `force-app` and reports results.
+
+- Keep `Resolution_Summary__c` on `FreshPath Retailer Support Layout` in a Resolution Information section. Closing Outcome is a Flow screen input, not a Case field.
+- Upgrade `FreshPath_Case_Record_Page` to Dynamic Forms sections Case Information, Retailer Support Details, and Description and Resolution so Resolution Summary is visible on the Lightning record page.
+- Confirm `Case.Resolution_Summary__c` FLS on the five FreshPath permission sets.
+- Enable field history tracking on Account, Case, and Product Order Request.
+- Track Account `Distributor_Tier__c`, `Distribution_Region__c`, `Credit_Limit__c`, and `Active_Retail_Locations__c`.
+- Track Case Status, Priority, `Issue_Category__c`, `Cold_Chain_Temp_F__c`, `Affected_Order_Request__c`, and `Resolution_Summary__c`.
+- Track Product Order Request `Request_Status__c`, `Requested_Quantity__c`, `Product_Category__c`, and `Requested_Delivery_Date__c`.
+- Add Account History related lists on new layout `FreshPath Retailer Account Layout`. Case History and Product Order Request History related lists stay on the existing layouts.
+- Case History report on standard report type `CaseAuditHistory` is a manual Setup follow-up.
+- Page layout assignment for Account and Case is a manual Setup follow-up because profiles are excluded from this repository.
+- Day 19 UAT cases UAT-136 through UAT-142.
+
+### Manual Setup follow-up — page layout assignment
+
+Profiles are org-specific and excluded by `.forceignore`. After deploy:
+
+1. Open Setup > Object Manager > Account > Page Layouts > Page Layout Assignment and assign `FreshPath Retailer Account Layout`.
+2. Open Setup > Object Manager > Case > Page Layouts > Page Layout Assignment and assign `FreshPath Retailer Support Layout` for Retailer Support Case.
+3. Confirm Product Order Request uses `Product Order Request Layout`.
+
+Lightning related lists, including History, follow the assigned page layout. Case field visibility no longer depends on that assignment because `FreshPath_Case_Record_Page` uses Dynamic Forms.
+
+### Manual Setup follow-up — Case History report
+
+Create a Case History report in public folder `FreshPath Service Reports` after Case field history tracking is enabled. Use standard report type Case History (`CaseAuditHistory`). Include Case Number, Field / Event, Old Value, New Value, Edit Date, and User. This report is not in deployable metadata for v0.12.0.
+
 ## Next verification
 
-- Day 18 live deploy ID `0Afg800000SQakTCAT` is recorded. UAT-131, UAT-132, and UAT-134 PASS. Screenshots `26` and `27` are in `docs/screenshots/`. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass. Known follow-up: add `Resolution_Summary__c` to the Case record page and FreshPath Retailer Support Layout.
+- Day 19 v0.12.0 metadata is ready for live deploy. After deploy, run UAT-136 through UAT-142, assign the FreshPath Account and Case layouts, and create the manual Case History report if needed.
+- Day 18 live deploy ID `0Afg800000SQakTCAT` is recorded. UAT-131, UAT-132, and UAT-134 PASS. Screenshots `26` and `27` are in `docs/screenshots/`. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass. Day 19 addresses the Resolution Summary visibility follow-up.
 
 - Day 17 live deploy ID `0Afg800000SFcb8CAD` is recorded. UAT-125 through UAT-129 PASS. Screenshots `24` and `25` are in `docs/screenshots/`. UAT-130 timer pass was not run.
 - Day 16 live deploy ID `0Afg800000S5u6JCAR` is recorded. UAT-120 through UAT-124 PASS. Screenshots `22` and `23` are in `docs/screenshots/`.

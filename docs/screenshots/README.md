@@ -210,6 +210,6 @@ Proves v0.11.0 Case resolution from Deploy ID `0Afg800000SQakTCAT` (180/180 comp
 
 ![Case 00001031 Closed on FreshPath Case Record Page with Resolve Retailer Case action](27-case-closed-via-flow.png)
 
-Proves the Case close path. Case `00001031` Maple Row Market Damaged Yogurt Case Pack shows Status Closed, Date/Time Closed `12/30/2026, 8:05 AM`, and highlights actions Resolve Retailer Case, Edit, Change Owner, Delete, and Clone. `Resolution_Summary__c` saved in the org and is not yet visible on this record page.
+Proves the Case close path. Case `00001031` Maple Row Market Damaged Yogurt Case Pack shows Status Closed, Date/Time Closed `12/30/2026, 8:05 AM`, and highlights actions Resolve Retailer Case, Edit, Change Owner, Delete, and Clone. Day 18 live UAT confirmed `Resolution_Summary__c` saved. v0.12.0 adds Resolution Summary to FreshPath Case Record Page Dynamic Forms; capture a new screenshot after the Day 19 deploy.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.

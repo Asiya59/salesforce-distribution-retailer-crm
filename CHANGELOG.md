@@ -2,6 +2,27 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.12.0] - 2026-12-31
+
+### Added
+
+- Field history tracking on Account, Case, and `Product_Order_Request__c` (`enableHistory=true`)
+- Account history on `Distributor_Tier__c`, `Distribution_Region__c`, `Credit_Limit__c`, and `Active_Retail_Locations__c`
+- Case history on Status, Priority, `Issue_Category__c`, `Cold_Chain_Temp_F__c`, `Affected_Order_Request__c`, and `Resolution_Summary__c`
+- Product Order Request history on `Request_Status__c` (already tracked), plus `Requested_Quantity__c`, `Product_Category__c`, and `Requested_Delivery_Date__c`
+- Account page layout `FreshPath Retailer Account Layout` with Account History related lists
+- Case History related lists already present on `FreshPath Retailer Support Layout`; Product Order Request History related list already present on `Product Order Request Layout`
+- Day 19 UAT cases UAT-136 through UAT-142 for Resolution Summary visibility, Case History, Product Order Request History, Account History, history related lists, FLS, and the manual Case History report
+
+### Changed
+
+- Moved `Resolution_Summary__c` into a Resolution Information section on `FreshPath Retailer Support Layout`. Closing Outcome remains a Screen Flow input and is not a Case field
+- Upgraded `FreshPath_Case_Record_Page` to Dynamic Forms so Resolution Summary, Issue Category, Affected Order Request, and Cold Chain Temp F are visible even when the org still uses the standard Case page layout
+- Confirmed `Case.Resolution_Summary__c` field-level security on the five FreshPath permission sets: read/edit for admin, operations, and field-rep sets; read-only for `FreshPath_Executive_Read_Only`
+- Left Case History report metadata out of this release. Standard report type `CaseAuditHistory` is documented as a manual report in `FreshPath_Service_Reports` after history tracking is enabled
+- Documented page layout assignment as a manual Setup follow-up because profiles are excluded from this repository
+- Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.12.0 Field History Tracking, Audit Trail, and Case Resolution Summary visibility release
+
 ## [0.11.0] - 2026-12-30
 
 ### Added
