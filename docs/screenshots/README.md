@@ -218,4 +218,10 @@ Proves the Case close path. Case `00001031` Maple Row Market Damaged Yogurt Case
 
 Proves v0.12.0 Case field history from Deploy ID `0Afg800000SYkujCAD` (183/183 components). Case `00001027` Cedar Hollow Short Shipment - Organic Produce Crate shows Case History with Priority changed from Medium to Low on `12/31/2026`.
 
+## 29 — Product Order Request field history
+
+![POR-00000 Product Order Request History showing Requested Quantity 48 to 53](29-por-field-history.png)
+
+Proves v0.12.0 Product Order Request field history from Deploy ID `0Afg800000SYprBCAT` (184/184 components). POR-00000 Product Order Request History shows Requested Quantity changed from 48 to 53 on `12/31/2026`.
+
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.

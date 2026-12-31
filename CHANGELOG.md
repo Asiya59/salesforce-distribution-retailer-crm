@@ -24,9 +24,11 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 - Left Case History report metadata out of this release. Standard report type `CaseAuditHistory` is documented as a manual report in `FreshPath_Service_Reports` after history tracking is enabled
 - Documented page layout assignment as a manual Setup follow-up because profiles are excluded from this repository
 - Added required `ParentId` to `FreshPath Retailer Account Layout` after live deploy `0Afg800000SYkQ5CAL` failed with `Layout must contain an item for required layout field: ParentId`
-- Documented the verified v0.12.0 live deploy to `freshpath-dev` (**183/183 components**, 0 errors, Deploy ID `0Afg800000SYkujCAD`, Dec 31, 2026)
-- Recorded Day 19 live UAT: FieldDefinition shows the tracked fields. Case `00001027` Priority Medium to Low created a CaseHistory row. POR-00000 Requested Quantity 48 to 53 created a `Product_Order_Request__History` row. Screenshot `28` shows Case History on Case `00001027`
-- Added `FreshPath_Product_Order_Request_Record_Page` after the live Product Order Request Related tab showed no related lists and History was reported as missing from the assigned layout
+- Documented the verified v0.12.0 live deploy to `freshpath-dev` (**184/184 components**, 0 errors, Deploy ID `0Afg800000SYprBCAT`, Dec 31, 2026)
+- Recorded Day 19 live UAT: FieldDefinition shows the tracked fields. Case `00001027` Priority Medium to Low created a CaseHistory row. POR-00000 Requested Quantity 48 to 53 is visible in Product Order Request History. Screenshots `28` and `29` show Case History and Product Order Request History
+- Added `FreshPath_Product_Order_Request_Record_Page` after the live Product Order Request Related tab showed no related lists
+- Removed invalid `force:relatedListSingleContainer` from that page after deploy `0Afg800000SYnKjCAL` failed on `maxRecordsToDisplay`, and kept only `force:relatedListContainer`
+- Added `RelatedEntityHistoryList` to `Product Order Request Layout`. Custom object field history uses that related list; `RelatedHistoryList` is Activity History
 - Updated README, skills matrix, architecture notes, security model, UAT plan, and the build plan for the v0.12.0 Field History Tracking, Audit Trail, and Case Resolution Summary visibility release
 
 ## [0.11.0] - 2026-12-30

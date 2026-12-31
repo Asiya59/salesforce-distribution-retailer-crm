@@ -207,7 +207,7 @@ UAT-133 stays **Not run - requires verified Org-Wide Email Address** until that 
 
 ## Day 19 — Field History Tracking, Audit Trail, and Case Resolution Summary visibility
 
-Status: **Live deploy succeeded in v0.12.0**. Deploy ID `0Afg800000SYkujCAD` (**183/183 components**, 0 errors, Dec 31, 2026). First deploy `0Afg800000SYkQ5CAL` failed on missing Account `ParentId`.
+Status: **Live deploy succeeded in v0.12.0**. Final Deploy ID `0Afg800000SYprBCAT` (**184/184 components**, 0 errors, Dec 31, 2026). First deploy `0Afg800000SYkQ5CAL` failed on missing Account `ParentId`. Follow-up deploy `0Afg800000SYnKjCAL` failed on invalid `maxRecordsToDisplay`.
 
 - Keep `Resolution_Summary__c` on `FreshPath Retailer Support Layout` in a Resolution Information section. Closing Outcome is a Flow screen input, not a Case field.
 - Upgrade `FreshPath_Case_Record_Page` to Dynamic Forms sections Case Information, Retailer Support Details, and Description and Resolution so Resolution Summary is visible on the Lightning record page.
@@ -238,7 +238,7 @@ Create a Case History report in public folder `FreshPath Service Reports` after 
 
 ## Next verification
 
-- Day 19 live deploy ID `0Afg800000SYkujCAD` is recorded (**183/183 components**, 0 errors). FieldDefinition shows the tracked fields. Case `00001027` Priority Medium to Low created a CaseHistory row. POR-00000 Requested Quantity 48 to 53 created a history row. Screenshot `28` is in `docs/screenshots/`. Follow-up: deploy `FreshPath_Product_Order_Request_Record_Page` so the Product Order Request Related tab shows History.
+- Day 19 final live deploy ID `0Afg800000SYprBCAT` is recorded (**184/184 components**, 0 errors). FieldDefinition shows the tracked fields. Case `00001027` Priority Medium to Low created a CaseHistory row. POR-00000 Requested Quantity 48 to 53 is visible in Product Order Request History. Screenshots `28` and `29` are in `docs/screenshots/`. Custom object field history uses `RelatedEntityHistoryList`.
 - Day 18 live deploy ID `0Afg800000SQakTCAT` is recorded. UAT-131, UAT-132, and UAT-134 PASS. Screenshots `26` and `27` are in `docs/screenshots/`. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass. Day 19 addresses the Resolution Summary visibility follow-up.
 
 - Day 17 live deploy ID `0Afg800000SFcb8CAD` is recorded. UAT-125 through UAT-129 PASS. Screenshots `24` and `25` are in `docs/screenshots/`. UAT-130 timer pass was not run.
