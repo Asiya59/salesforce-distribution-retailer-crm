@@ -145,7 +145,7 @@ Validation rule `Require_Notes_For_Follow_Up` requires notes when status is Foll
 
 `Product_Order_Request__c` uses a lookup to Account so a request can be tracked without being locked to the Account lifecycle in the same way as a master-detail child. This object is included so the data model shows both relationship types.
 
-Validation rule `Require_Delivery_Date_When_Submitted` requires `Requested_Delivery_Date__c` when `Request_Status__c` is Submitted or Approved. Validation rule `Require_Positive_Quantity` requires Requested Quantity greater than 0. Formula field `Days_Until_Delivery__c` shows days from today until the requested delivery date.
+Validation rule `Require_Delivery_Date_When_Submitted` requires `Requested_Delivery_Date__c` when `Request_Status__c` is Submitted or Approved. Validation rule `Require_Positive_Quantity` requires Requested Quantity greater than 0. Formula field `Days_Until_Delivery__c` shows days from today until the requested delivery date. Lightning record page `FreshPath_Product_Order_Request_Record_Page` is the Large form-factor View override and shows highlights, details, related lists, Product Order Request History, and the activity timeline.
 
 ### Product Line
 
@@ -237,7 +237,7 @@ Dashboard `FreshPath_Field_Snapshot` and dashboard `FreshPath_Service_Intake_Das
 
 ## Field history tracking
 
-Account history tracking covers `Distributor_Tier__c`, `Distribution_Region__c`, `Credit_Limit__c`, and `Active_Retail_Locations__c`. Case history tracking covers Status, Priority, `Issue_Category__c`, `Cold_Chain_Temp_F__c`, `Affected_Order_Request__c`, and `Resolution_Summary__c`. Product Order Request history tracking covers `Request_Status__c`, `Requested_Quantity__c`, `Product_Category__c`, and `Requested_Delivery_Date__c`. Lead history tracking from v0.8.0 remains on Status, `Retailer_Segment__c`, and `Estimated_Weekly_Cases__c`. History related lists sit on the FreshPath Account, Case, and Product Order Request layouts. A Case History report on standard report type `CaseAuditHistory` is a manual Setup follow-up.
+Account history tracking covers `Distributor_Tier__c`, `Distribution_Region__c`, `Credit_Limit__c`, and `Active_Retail_Locations__c`. Case history tracking covers Status, Priority, `Issue_Category__c`, `Cold_Chain_Temp_F__c`, `Affected_Order_Request__c`, and `Resolution_Summary__c`. Product Order Request history tracking covers `Request_Status__c`, `Requested_Quantity__c`, `Product_Category__c`, and `Requested_Delivery_Date__c`. Lead history tracking from v0.8.0 remains on Status, `Retailer_Segment__c`, and `Estimated_Weekly_Cases__c`. History related lists sit on the FreshPath Account, Case, and Product Order Request layouts. `FreshPath_Product_Order_Request_Record_Page` includes the related lists component and a Product Order Request History related list. A Case History report on standard report type `CaseAuditHistory` is a manual Setup follow-up.
 
 ## Deployment notes
 

@@ -207,7 +207,7 @@ UAT-133 stays **Not run - requires verified Org-Wide Email Address** until that 
 
 ## Day 19 — Field History Tracking, Audit Trail, and Case Resolution Summary visibility
 
-Status: **Ready for live deploy in v0.12.0**. Do not merge until the maintainer deploys `force-app` and reports results.
+Status: **Live deploy succeeded in v0.12.0**. Deploy ID `0Afg800000SYkujCAD` (**183/183 components**, 0 errors, Dec 31, 2026). First deploy `0Afg800000SYkQ5CAL` failed on missing Account `ParentId`.
 
 - Keep `Resolution_Summary__c` on `FreshPath Retailer Support Layout` in a Resolution Information section. Closing Outcome is a Flow screen input, not a Case field.
 - Upgrade `FreshPath_Case_Record_Page` to Dynamic Forms sections Case Information, Retailer Support Details, and Description and Resolution so Resolution Summary is visible on the Lightning record page.
@@ -217,6 +217,7 @@ Status: **Ready for live deploy in v0.12.0**. Do not merge until the maintainer 
 - Track Case Status, Priority, `Issue_Category__c`, `Cold_Chain_Temp_F__c`, `Affected_Order_Request__c`, and `Resolution_Summary__c`.
 - Track Product Order Request `Request_Status__c`, `Requested_Quantity__c`, `Product_Category__c`, and `Requested_Delivery_Date__c`.
 - Add Account History related lists on new layout `FreshPath Retailer Account Layout`. Case History and Product Order Request History related lists stay on the existing layouts.
+- Add Lightning record page `FreshPath_Product_Order_Request_Record_Page` with related lists and Product Order Request History, and set it as the Large View override. The live Related tab had no related lists because this object had no FreshPath record page.
 - Case History report on standard report type `CaseAuditHistory` is a manual Setup follow-up.
 - Page layout assignment for Account and Case is a manual Setup follow-up because profiles are excluded from this repository.
 - Day 19 UAT cases UAT-136 through UAT-142.
@@ -227,7 +228,7 @@ Profiles are org-specific and excluded by `.forceignore`. After deploy:
 
 1. Open Setup > Object Manager > Account > Page Layouts > Page Layout Assignment and assign `FreshPath Retailer Account Layout`.
 2. Open Setup > Object Manager > Case > Page Layouts > Page Layout Assignment and assign `FreshPath Retailer Support Layout` for Retailer Support Case.
-3. Confirm Product Order Request uses `Product Order Request Layout`.
+3. Confirm Product Order Request uses `Product Order Request Layout`. After the follow-up deploy, confirm Product Order Request opens `FreshPath_Product_Order_Request_Record_Page`.
 
 Lightning related lists, including History, follow the assigned page layout. Case field visibility no longer depends on that assignment because `FreshPath_Case_Record_Page` uses Dynamic Forms.
 
@@ -237,7 +238,7 @@ Create a Case History report in public folder `FreshPath Service Reports` after 
 
 ## Next verification
 
-- Day 19 v0.12.0 metadata is ready for live deploy. After deploy, run UAT-136 through UAT-142, assign the FreshPath Account and Case layouts, and create the manual Case History report if needed.
+- Day 19 live deploy ID `0Afg800000SYkujCAD` is recorded (**183/183 components**, 0 errors). FieldDefinition shows the tracked fields. Case `00001027` Priority Medium to Low created a CaseHistory row. POR-00000 Requested Quantity 48 to 53 created a history row. Screenshot `28` is in `docs/screenshots/`. Follow-up: deploy `FreshPath_Product_Order_Request_Record_Page` so the Product Order Request Related tab shows History.
 - Day 18 live deploy ID `0Afg800000SQakTCAT` is recorded. UAT-131, UAT-132, and UAT-134 PASS. Screenshots `26` and `27` are in `docs/screenshots/`. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass. Day 19 addresses the Resolution Summary visibility follow-up.
 
 - Day 17 live deploy ID `0Afg800000SFcb8CAD` is recorded. UAT-125 through UAT-129 PASS. Screenshots `24` and `25` are in `docs/screenshots/`. UAT-130 timer pass was not run.
