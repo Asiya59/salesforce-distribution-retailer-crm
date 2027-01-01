@@ -1,0 +1,20 @@
+# FreshPath Foods sample Contact insert mapping
+# Import accounts first. This mapping uses the Account External Id relationship.
+# Left side = CSV column, right side = Salesforce field API name
+# Use this file in Data Loader after choosing Insert and Contact.
+# Certified rows include Certification Expiration Date so they pass Require_Cert_Expiration_When_Certified.
+# Receiving Lead rows include Phone or MobilePhone so they pass Receiving_Lead_Requires_Phone.
+# Preferred Contact Method Email rows include Email so they pass Require_Email_When_Preferred_Email.
+FirstName=FirstName
+LastName=LastName
+Account.External_Id__c=Account.External_Id__c
+Title=Title
+Email=Email
+Phone=Phone
+MobilePhone=MobilePhone
+Retailer_Contact_Role__c=Retailer_Contact_Role__c
+Preferred_Contact_Method__c=Preferred_Contact_Method__c
+Primary_Store_Contact__c=Primary_Store_Contact__c
+Cold_Chain_Receiving_Certified__c=Cold_Chain_Receiving_Certified__c
+Certification_Expiration_Date__c=Certification_Expiration_Date__c
+Description=Description

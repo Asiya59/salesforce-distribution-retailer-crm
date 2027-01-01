@@ -12,6 +12,7 @@ All records in this folder are fictional. They were created for Data Loader prac
 - `sample_opportunities.csv` — 8 fictional FreshPath Foods distribution opportunities linked by `Account.External_Id__c` (`FPF-1001` through `FPF-1015`)
 - `sample_cases.csv` — 6 fictional FreshPath Foods retailer support Cases linked by `Account.External_Id__c` for Harbor & Vine Markets, Blue Heron Fresh Mart, Copper Kettle Grocers, and Cedar Hollow Market
 - `sample_leads.csv` — 8 fictional FreshPath Foods new-retailer Leads with `example.com` emails and a mix of Estimated Weekly Cases above and below 200
+- `sample_contacts.csv` — 12 fictional FreshPath Foods retailer Contacts linked by `Account.External_Id__c` (`FPF-1001` through `FPF-1014`) with `example.com` emails
 - `account_dataloader_mapping.sdl` — Data Loader field mapping for the account file
 - `store_visit_dataloader_mapping.sdl` — Data Loader field mapping for the visit file
 - `order_request_dataloader_mapping.sdl` — Data Loader field mapping for the order request file
@@ -20,6 +21,7 @@ All records in this folder are fictional. They were created for Data Loader prac
 - `opportunity_dataloader_mapping.sdl` — Data Loader field mapping for the opportunity file, using CSV header `Account.External_Id__c`
 - `case_dataloader_mapping.sdl` — Data Loader field mapping for the Case file, using CSV header `Account.External_Id__c`
 - `lead_dataloader_mapping.sdl` — Data Loader field mapping for the Lead file
+- `contact_dataloader_mapping.sdl` — Data Loader field mapping for the Contact file, using CSV header `Account.External_Id__c`
 
 `sample_retail_accounts.csv` uses full US state names and `BillingCountry=United States` so it loads on orgs with State and Country/Territory Picklists enabled. The CSV files use LF line endings so `sf data upsert bulk` can read them without conversion.
 
@@ -33,6 +35,8 @@ All records in this folder are fictional. They were created for Data Loader prac
 
 `sample_leads.csv` uses Lead field API names `Retailer_Segment__c`, `Estimated_Weekly_Cases__c`, `Store_Count__c`, `Cold_Chain_Required__c`, and `Preferred_Distributor_Tier__c`. Status values are Open - Not Contacted, Working - Contacted, and Closed - Not Converted. Working - Contacted rows include Estimated Weekly Cases so they pass `Require_Weekly_Cases_When_Qualified`. Closed - Converted is omitted because Data Loader insert cannot create converted Leads. Enable assignment rules on insert so `FreshPath Lead Routing` can assign queue-owned Leads. The Dec 27, 2026 live load used `sf data import bulk` and inserted 8 Leads with 0 failed. Bulk load does not apply assignment rules, so those records stay with the loading user.
 
+`sample_contacts.csv` uses Contact field API names `Retailer_Contact_Role__c`, `Preferred_Contact_Method__c`, `Primary_Store_Contact__c`, `Cold_Chain_Receiving_Certified__c`, and `Certification_Expiration_Date__c`. Role values are Store Manager, Category Buyer, Receiving Lead, Accounts Payable, and Owner/Executive. Preferred Contact Method values are Email, Phone, and Mobile. Email-preferred rows include Email so they pass `Require_Email_When_Preferred_Email`. Certified rows include Certification Expiration Date so they pass `Require_Cert_Expiration_When_Certified`. Receiving Lead rows include Phone or MobilePhone so they pass `Receiving_Lead_Requires_Phone`. Certified rows with expiration dates in January 2027 can create `Renew cold-chain receiving certification` Tasks when Flow `Contact_Cold_Chain_Cert_Expiry_Task` is Active and the load date is within 30 days of those expiration dates.
+
 ## Import order
 
 1. Deploy the Salesforce metadata first so the custom fields and objects exist.
@@ -44,5 +48,6 @@ All records in this folder are fictional. They were created for Data Loader prac
 7. Insert `sample_opportunities.csv` into Opportunity.
 8. Insert `sample_cases.csv` into Case.
 9. Insert `sample_leads.csv` into Lead.
+10. Insert `sample_contacts.csv` into Contact.
 
-The visit and order request files use `Account_External_Id__c` so Data Loader can find the parent Account without Salesforce record Ids. The assortment file uses Bulk API relationship headers `Account__r.External_Id__c` and `Product_Line__r.External_Id__c`. The opportunity and Case files use `Account.External_Id__c` for the same parent lookup.
+The visit and order request files use `Account_External_Id__c` so Data Loader can find the parent Account without Salesforce record Ids. The assortment file uses Bulk API relationship headers `Account__r.External_Id__c` and `Product_Line__r.External_Id__c`. The opportunity, Case, and Contact files use `Account.External_Id__c` for the same parent lookup.

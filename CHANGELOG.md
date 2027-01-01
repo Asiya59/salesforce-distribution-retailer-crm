@@ -2,6 +2,32 @@
 
 All notable changes to this Salesforce Admin portfolio are recorded here.
 
+## [0.13.0] - 2027-01-01
+
+### Added
+
+- Contact custom fields `Retailer_Contact_Role__c` (restricted picklist: Store Manager, Category Buyer, Receiving Lead, Accounts Payable, Owner/Executive), `Preferred_Contact_Method__c` (restricted picklist: Email, Phone, Mobile), `Primary_Store_Contact__c` (checkbox, default false), `Cold_Chain_Receiving_Certified__c` (checkbox), and `Certification_Expiration_Date__c` (date)
+- Field history tracking on Contact for `Retailer_Contact_Role__c`, `Primary_Store_Contact__c`, `Cold_Chain_Receiving_Certified__c`, and `Certification_Expiration_Date__c`
+- Contact validation rules `Require_Email_When_Preferred_Email`, `Require_Cert_Expiration_When_Certified`, and `Receiving_Lead_Requires_Phone`
+- Active record-triggered Flow `Contact_Cold_Chain_Cert_Expiry_Task` (API 61.0, after-save, create and update) that creates Task `Renew cold-chain receiving certification` for the Contact owner when Cold Chain Receiving Certified is true and Certification Expiration Date is within the next 30 days and the Contact newly meets those conditions. The Task uses WhoId for the Contact and WhatId for the Account, and is due 7 days before expiration or today if that date is sooner
+- Fault path on the Flow Task create that captures `$Flow.FaultMessage`
+- Contact page layout `FreshPath Retailer Contact Layout` with a Retailer Contact Details section and Contact History related lists
+- Compact layout `FreshPath_Contact_Compact` (Name, Account, Role, Phone, Email, Primary Store Contact), assigned as the Contact default
+- Contact list views `FreshPath_Primary_Store_Contacts` and `FreshPath_Cold_Chain_Certified_Contacts`
+- Contacts tab on `FreshPath_Distribution_CRM`
+- Fictional `data/sample_contacts.csv` with 12 FreshPath Foods retailer Contacts linked by `Account.External_Id__c` and `data/contact_dataloader_mapping.sdl`
+- Day 20 UAT cases UAT-143 through UAT-155 for Contact validation, Flow Task creation, list views, compact layout, FLS, sample data load, and field history
+
+### Changed
+
+- Granted Contact object permissions and the five Contact custom field permissions on `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only` (read/edit for admin, operations, and field-rep sets; read-only for Executive)
+- Documented Contact page layout assignment as a manual Setup follow-up because profiles are excluded from this repository. After deploy, assign `FreshPath Retailer Contact Layout` to the System Administrator profile in Setup. The live org had System Administrator on the standard Contact Layout until that assignment
+- Changed Contact list view checkbox filters on `FreshPath_Primary_Store_Contacts` and `FreshPath_Cold_Chain_Certified_Contacts` from `True` to `1` after live deploy `0Afg800000Sbk3lCAB` failed with `Use "0" or "1"`
+- Documented the verified v0.13.0 live deploy to `freshpath-dev` (**198/198 components**, 0 errors, Deploy ID `0Afg800000Sbk8bCAB`, Jan 1, 2027)
+- Recorded Day 20 live UAT: 12/12 fictional Contacts loaded. All 3 Contact validation rules blocked bad saves and allowed good ones. Flow `Contact_Cold_Chain_Cert_Expiry_Task` created 4 High-priority `Renew cold-chain receiving certification` Tasks with the correct due dates. Lila Brennan’s Task is due Jan 11 for certification expiration `2027-01-18`
+- Added live Developer Edition screenshots `30` and `31` for the FreshPath Cold Chain Certified Contacts list view and Lila Brennan’s Contact record with the renewal Task
+- Updated README, skills matrix, architecture notes, security model, sample data notes, UAT plan, and the build plan for the v0.13.0 Retailer Contact Management release
+
 ## [0.12.0] - 2026-12-31
 
 ### Added

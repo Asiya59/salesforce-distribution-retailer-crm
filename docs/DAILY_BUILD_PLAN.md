@@ -232,12 +232,38 @@ Profiles are org-specific and excluded by `.forceignore`. After deploy:
 
 Lightning related lists, including History, follow the assigned page layout. Case field visibility no longer depends on that assignment because `FreshPath_Case_Record_Page` uses Dynamic Forms.
 
+## Day 20 — Retailer Contact Management
+
+Status: **Live deploy succeeded in v0.13.0**. Deploy ID `0Afg800000Sbk8bCAB` (**198/198 components**, 0 errors, Jan 1, 2027). First deploy `0Afg800000Sbk3lCAB` failed on Contact list view checkbox filters.
+
+- Contact custom fields `Retailer_Contact_Role__c`, `Preferred_Contact_Method__c`, `Primary_Store_Contact__c`, `Cold_Chain_Receiving_Certified__c`, and `Certification_Expiration_Date__c`.
+- Field history tracking on Contact Role, Primary Store Contact, Cold Chain Receiving Certified, and Certification Expiration Date.
+- Validation rules `Require_Email_When_Preferred_Email`, `Require_Cert_Expiration_When_Certified`, and `Receiving_Lead_Requires_Phone`.
+- Record-triggered Flow `Contact_Cold_Chain_Cert_Expiry_Task` that creates Task `Renew cold-chain receiving certification` when a certified Contact has an expiration date within the next 30 days and newly meets those conditions.
+- Contact layout `FreshPath Retailer Contact Layout`, compact layout `FreshPath_Contact_Compact`, and list views `FreshPath_Primary_Store_Contacts` and `FreshPath_Cold_Chain_Certified_Contacts`.
+- Contacts tab on FreshPath Distribution CRM.
+- Contact object and field access on the five FreshPath permission sets.
+- Fictional `data/sample_contacts.csv` and `data/contact_dataloader_mapping.sdl`.
+- Page layout assignment for Contact is a manual Setup follow-up because profiles are excluded from this repository.
+- Day 20 UAT cases UAT-143 through UAT-155.
+
+### Manual Setup follow-up — Contact page layout assignment
+
+Profiles are org-specific and excluded by `.forceignore`. After deploy:
+
+1. Open Setup > Object Manager > Contact > Page Layouts > Page Layout Assignment and assign `FreshPath Retailer Contact Layout` to the System Administrator profile. The live Day 20 org had System Administrator on the standard Contact Layout until that assignment.
+2. Confirm compact layout `FreshPath_Contact_Compact` is the Contact default. The metadata sets `compactLayoutAssignment` on Contact.
+3. Open FreshPath Distribution CRM and confirm the Contacts tab is visible.
+
+Lightning Contact highlights use the assigned compact layout. Contact History appears after field history tracking is enabled and the FreshPath Contact layout is assigned.
+
 ### Manual Setup follow-up — Case History report
 
 Create a Case History report in public folder `FreshPath Service Reports` after Case field history tracking is enabled. Use standard report type Case History (`CaseAuditHistory`). Include Case Number, Field / Event, Old Value, New Value, Edit Date, and User. This report is not in deployable metadata for v0.12.0.
 
 ## Next verification
 
+- Day 20 live deploy ID `0Afg800000Sbk8bCAB` is recorded (**198/198 components**, 0 errors). 12/12 fictional Contacts loaded. All 3 Contact validation rules blocked bad saves and allowed good ones. Flow `Contact_Cold_Chain_Cert_Expiry_Task` created 4 High-priority renewal Tasks. Screenshots `30` and `31` are in `docs/screenshots/`.
 - Day 19 final live deploy ID `0Afg800000SYprBCAT` is recorded (**184/184 components**, 0 errors). FieldDefinition shows the tracked fields. Case `00001027` Priority Medium to Low created a CaseHistory row. POR-00000 Requested Quantity 48 to 53 is visible in Product Order Request History. Screenshots `28` and `29` are in `docs/screenshots/`. Custom object field history uses `RelatedEntityHistoryList`.
 - Day 18 live deploy ID `0Afg800000SQakTCAT` is recorded. UAT-131, UAT-132, and UAT-134 PASS. Screenshots `26` and `27` are in `docs/screenshots/`. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass. Day 19 addresses the Resolution Summary visibility follow-up.
 

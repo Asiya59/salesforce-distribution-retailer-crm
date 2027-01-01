@@ -1,12 +1,12 @@
 # FreshPath Foods Distribution & Retailer CRM
 
-This repository is a Salesforce Administrator portfolio project for a fictional company, **FreshPath Foods**. FreshPath is a regional food distributor that sells to grocery and retail accounts. The org model tracks new retailer Leads, distributor accounts, sales opportunities, store visits, product order requests, product lines, store assortments, and retailer support cases.
+This repository is a Salesforce Administrator portfolio project for a fictional company, **FreshPath Foods**. FreshPath is a regional food distributor that sells to grocery and retail accounts. The org model tracks new retailer Leads, retailer Contacts, distributor accounts, sales opportunities, store visits, product order requests, product lines, store assortments, and retailer support cases.
 
 All names, accounts, and sample records are fictional. This project does not contain real employer, customer, or confidential data.
 
 ## Executive summary
 
-v0.12.0 adds Field History Tracking, Audit Trail, and Case Resolution Summary visibility: Account, Case, and Product Order Request history tracking, History related lists, and Resolution Summary on FreshPath Case Record Page Dynamic Forms. v0.11.0 adds Retailer Case Resolution Screen Flow and Quick Action: Screen Flow `Resolve_Retailer_Case` and Case Quick Action `Resolve_Retailer_Case`. Case auto-response rule `FreshPath Retailer Case Acknowledgment` is a manual Setup follow-up after a verified Organization-Wide Email Address exists. v0.10.0 adds Case Escalation Rules and Support Email Templates: Classic folder `FreshPath_Support_Templates`, text templates `FreshPath_Case_Escalation_Notice` and `FreshPath_Case_Received_Acknowledgment`, and active escalation rule `FreshPath Retailer Case Escalation`. v0.9.0 adds Service and Lead Intake Reporting: public folder `FreshPath_Service_Reports`, four summary Case and Lead reports, and logged-in user dashboard `FreshPath_Service_Intake_Dashboard`. v0.8.0 adds Lead Management and New Retailer Intake: Lead custom fields, field history, queue `New_Retailer_Leads_Queue`, assignment rule `FreshPath Lead Routing`, weekly-cases validation, and record-triggered Flow `Lead_High_Volume_Intake_Task`. v0.7.0 adds Service Cloud retailer support Case management: support process `FreshPath_Retailer_Support`, record type `Retailer_Support_Case`, Case queues and assignment rule `FreshPath Retailer Case Routing`, cold-chain and close validation, and record-triggered Flow `Case_Cold_Chain_Urgent_Escalation`. v0.6.0 upgrades `FreshPath_Retailer_Account_Page` to Dynamic Forms, Conditional Component Visibility, Dynamic Actions, and Account Flow Quick Actions on top of the v0.5.0 Custom Metadata Type release. v0.5.0 added `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation`. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
+v0.13.0 adds Retailer Contact Management: Contact custom fields for role, preferred method, primary store contact, and cold-chain receiving certification; Contact validation rules; record-triggered Flow `Contact_Cold_Chain_Cert_Expiry_Task`; FreshPath Retailer Contact Layout; compact layout `FreshPath_Contact_Compact`; and Contact list views. v0.12.0 adds Field History Tracking, Audit Trail, and Case Resolution Summary visibility: Account, Case, and Product Order Request history tracking, History related lists, and Resolution Summary on FreshPath Case Record Page Dynamic Forms. v0.11.0 adds Retailer Case Resolution Screen Flow and Quick Action: Screen Flow `Resolve_Retailer_Case` and Case Quick Action `Resolve_Retailer_Case`. Case auto-response rule `FreshPath Retailer Case Acknowledgment` is a manual Setup follow-up after a verified Organization-Wide Email Address exists. v0.10.0 adds Case Escalation Rules and Support Email Templates: Classic folder `FreshPath_Support_Templates`, text templates `FreshPath_Case_Escalation_Notice` and `FreshPath_Case_Received_Acknowledgment`, and active escalation rule `FreshPath Retailer Case Escalation`. v0.9.0 adds Service and Lead Intake Reporting: public folder `FreshPath_Service_Reports`, four summary Case and Lead reports, and logged-in user dashboard `FreshPath_Service_Intake_Dashboard`. v0.8.0 adds Lead Management and New Retailer Intake: Lead custom fields, field history, queue `New_Retailer_Leads_Queue`, assignment rule `FreshPath Lead Routing`, weekly-cases validation, and record-triggered Flow `Lead_High_Volume_Intake_Task`. v0.7.0 adds Service Cloud retailer support Case management: support process `FreshPath_Retailer_Support`, record type `Retailer_Support_Case`, Case queues and assignment rule `FreshPath Retailer Case Routing`, cold-chain and close validation, and record-triggered Flow `Case_Cold_Chain_Urgent_Escalation`. v0.6.0 upgrades `FreshPath_Retailer_Account_Page` to Dynamic Forms, Conditional Component Visibility, Dynamic Actions, and Account Flow Quick Actions on top of the v0.5.0 Custom Metadata Type release. v0.5.0 added `Retailer_Tier_SLA__mdt`, Gold/Silver/Bronze SLA records, and record-triggered Flow `Order_Request_Tier_SLA_Escalation`. v0.4.0 added the FreshPath Foods Opportunity sales process, Distribution Program record type, Path Assistant, and Opportunity Lightning record page. v0.3.0 added many-to-many assortment modeling, roll-up summaries, expanded validation, four new Flows, role hierarchy, permission set groups, approval, duplicate management, reports, a logged-in user dashboard, and a custom Account Lightning record page.
 
 A hiring manager can review the metadata, sample data, security model, UAT plan, and skills matrix in this repository without org access.
 
@@ -29,6 +29,8 @@ Verified deployment summary from the live Developer Edition org (`freshpath-dev`
 - v0.10.0 deploy completed cleanly: **178/178 components**, 0 errors (Deploy ID `0Afg800000SFcb8CAD`, Dec 29, 2026)
 - v0.11.0 deploy completed cleanly: **180/180 components**, 0 errors (Deploy ID `0Afg800000SQakTCAT`, Dec 30, 2026)
 - v0.12.0 deploy completed cleanly: **184/184 components**, 0 errors (Deploy ID `0Afg800000SYprBCAT`, Dec 31, 2026). First Day 19 deploy `0Afg800000SYkQ5CAL` failed because Account layout required `ParentId`. Redeploy `0Afg800000SYkujCAD` succeeded at 183/183. Follow-up deploy `0Afg800000SYnKjCAL` failed on invalid `maxRecordsToDisplay`; the final deploy succeeded after that property and the duplicate History component were removed and `RelatedEntityHistoryList` was added to the Product Order Request layout
+- v0.13.0 deploy completed cleanly: **198/198 components**, 0 errors (Deploy ID `0Afg800000Sbk8bCAB`, Jan 1, 2027). First Day 20 deploy `0Afg800000Sbk3lCAB` failed because Contact list view checkbox filters used `True`; the filters now use `1`
+- Day 20 live UAT: 12/12 fictional Contacts loaded. All 3 Contact validation rules blocked bad saves and allowed good ones. Flow `Contact_Cold_Chain_Cert_Expiry_Task` created 4 High-priority `Renew cold-chain receiving certification` Tasks with the correct due dates. Lila Brennan’s Task is due Jan 11 for certification expiration `2027-01-18`. Screenshots `30` and `31` verify the FreshPath Cold Chain Certified Contacts list view and Lila Brennan’s Contact record with the renewal Task. After deploy, assign `FreshPath Retailer Contact Layout` to the System Administrator profile. Profiles stay out of this repository
 - Day 19 live UAT: FieldDefinition shows the tracked Account, Case, and Product Order Request fields. Case `00001027` Priority Medium to Low created a CaseHistory row. Screenshot `28` shows Case History on Case `00001027`. POR-00000 Requested Quantity 48 to 53 is visible in Product Order Request History. Screenshot `29` shows that history list. Custom object field history uses `RelatedEntityHistoryList`; `RelatedHistoryList` is Activity History
 - Day 18 live UAT: UAT-131, UAT-132, and UAT-134 PASS. Flow `Resolve_Retailer_Case` is Active (version 2). Quick Action `Resolve Retailer Case` is on FreshPath Case Record Page and FreshPath Retailer Support Layout. Closing a Case without Resolution Summary is blocked with `Resolution Summary is required when Case Status is Closed.` Case `00001031` Maple Row Market Damaged Yogurt Case Pack closed through the Flow with Closing Outcome `Resolved - Replacement Shipped`; SOQL confirmed Status Closed and `Resolution_Summary__c` saved. Screenshots `26` and `27` verify the Flow modal and the Closed Case. UAT-133 is Not run - requires verified Org-Wide Email Address. Day 18 known follow-up: `Resolution_Summary__c` was saved by the Flow but not visible on the Case record page. v0.12.0 puts Resolution Summary on FreshPath Case Record Page Dynamic Forms and FreshPath Retailer Support Layout
 - Day 17 live UAT: UAT-125, UAT-126, UAT-127, UAT-128, and UAT-129 PASS. Escalation rule `FreshPath Retailer Case Escalation` is Active with both entries. Both Classic email templates are available. List view `High Priority Open Retailer Cases` (`00Bg800000cXuojEAC`) shows 1 Case: `00001026` Harbor & Vine Cold Chain Temp Excursion - Dairy Pallet, New, High, Cold Chain Issue. Screenshots `24` and `25` verify the escalation rule and the list view. UAT-130 timer pass was not run
@@ -181,12 +183,22 @@ These captures are from the verified Developer Edition org. Each one maps to a S
 
 *29 — Product Order Request field history. POR-00000 Product Order Request History shows Requested Quantity changed from 48 to 53 on `12/31/2026`.*
 
+![FreshPath Cold Chain Certified Contacts list view with 7 fictional Contacts](docs/screenshots/30-contact-cold-chain-list-view.png)
+
+*30 — Contact list view. `FreshPath Cold Chain Certified Contacts` shows 7 fictional certified Contacts with Account Name, Retailer Contact Role, Phone, Email, Cold Chain Receiving Certified, and Certification Expiration Date.*
+
+![Lila Brennan Contact record with Retailer Contact Details and Renew cold-chain receiving certification Task due Jan 11](docs/screenshots/31-contact-record-cert-task.png)
+
+*31 — Contact record and cert-expiry Task. Lila Brennan at Harbor & Vine Markets shows FreshPath Contact Compact highlights, Retailer Contact Details, Cold Chain Receiving Certified, Certification Expiration Date `1/18/2027`, and activity Task `Renew cold-chain receiving certification` due Jan 11.*
+
 ## Data model
 
 ```mermaid
 erDiagram
     LEAD ||--o{ TASK : "high-volume intake"
     LEAD }o--o| ACCOUNT : "converts to"
+    ACCOUNT ||--o{ CONTACT : "has"
+    CONTACT ||--o{ TASK : "cert renewal"
     ACCOUNT ||--o{ OPPORTUNITY : "has"
     ACCOUNT ||--o{ RETAIL_STORE_VISIT : "master-detail"
     ACCOUNT ||--o{ PRODUCT_ORDER_REQUEST : "lookup"
@@ -207,6 +219,15 @@ erDiagram
         number Store_Count__c
         boolean Cold_Chain_Required__c
         picklist Preferred_Distributor_Tier__c
+    }
+
+    CONTACT {
+        string LastName
+        picklist Retailer_Contact_Role__c
+        picklist Preferred_Contact_Method__c
+        boolean Primary_Store_Contact__c
+        boolean Cold_Chain_Receiving_Certified__c
+        date Certification_Expiration_Date__c
     }
 
     ACCOUNT {
@@ -278,7 +299,7 @@ erDiagram
     }
 ```
 
-`Store_Product_Assortment__c` is the many-to-many junction between Account and Product Line. `Retailer_Tier_SLA__mdt` stores Gold, Silver, and Bronze SLA values that Flow reads by `Account.Distributor_Tier__c`. Case uses standard Account lookup plus `Affected_Order_Request__c` to the related Product Order Request. Lead captures new retailer intake and can convert to Account, Contact, and Opportunity.
+`Store_Product_Assortment__c` is the many-to-many junction between Account and Product Line. `Retailer_Tier_SLA__mdt` stores Gold, Silver, and Bronze SLA values that Flow reads by `Account.Distributor_Tier__c`. Case uses standard Account lookup plus `Affected_Order_Request__c` to the related Product Order Request. Lead captures new retailer intake and can convert to Account, Contact, and Opportunity. Contact stores retailer store roles, preferred outreach, primary store contacts, and cold-chain receiving certification.
 
 ## Salesforce Admin skills matrix
 
@@ -286,16 +307,17 @@ erDiagram
 | --- | --- |
 | Custom objects and relationships | Lookup, master-detail, and many-to-many junction |
 | Formula and roll-up summary fields | Account visit metrics, assortment revenue, days until delivery |
-| Validation rules | Visit notes, order quantity, delivery date, active assortment price and facings, cold-chain temperature, Case resolution summary |
-| Flow automation | 10 active Flows: record-triggered, screen, and scheduled |
+| Validation rules | Visit notes, order quantity, delivery date, active assortment price and facings, cold-chain temperature, Case resolution summary, Contact email, certification expiration, and Receiving Lead phone |
+| Flow automation | 11 active Flows: record-triggered, screen, and scheduled |
 | Lead management | New retailer Lead fields, history tracking, queue, assignment rule, validation, intake Flow, Lead record page |
-| Field history tracking | Account, Case, Lead, and Product Order Request history tracking with History related lists |
+| Contact management | Retailer Contact role, preferred method, primary store flag, cold-chain certification, validation, cert-expiry Flow, layout, compact layout, and list views |
+| Field history tracking | Account, Case, Contact, Lead, and Product Order Request history tracking with History related lists |
 | Service Cloud Case management | Support process, Retailer Support Case record type, queues, assignment rule, escalation rule, Classic email templates, Case resolution Screen Flow, Case record page, Resolution Summary visibility |
 | Custom Metadata Types | Retailer Tier SLA records drive visit cadence, follow-up days, and large-order thresholds |
 | Security and governance | Roles, permission sets, permission set group, sharing rules, FLS, custom metadata access |
 | Approval and duplicates | Large order approval and Account matching/duplicate rules |
 | Reports and dashboards | Public field and service report folders, 8 summary reports, two logged-in user dashboards |
-| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account Dynamic Forms page, Opportunity record page, Case Dynamic Forms record page, Lead record page, Product Order Request record page |
+| Lightning UX | Custom app, tabs, layouts, compact layouts, list views, Account Dynamic Forms page, Opportunity record page, Case Dynamic Forms record page, Lead record page, Product Order Request record page, Contact layout and compact layout |
 | Dynamic Forms and visibility | Account field sections, Case field sections including Resolution Summary, Gold Tier and Visit Follow-Up banners, Dynamic Actions, Flow Quick Actions on Account and Case |
 | Sales process and Path | Opportunity sales process, Distribution Program record type, Path key fields, and Guidance for Success |
 | Data management | Fictional CSVs with External Id upserts |
@@ -317,6 +339,7 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 | `Case_Cold_Chain_Urgent_Escalation` | Record-triggered after save | Sets Case Priority to High and creates an Urgent Cold-Chain Quality Review Task when Issue Category is Cold Chain Issue and Status is not Closed |
 | `Lead_High_Volume_Intake_Task` | Record-triggered after save, create | Creates a High-Volume Retailer Lead call Task due the next day when Estimated Weekly Cases is 200 or more |
 | `Resolve_Retailer_Case` | Screen Flow | Closes a retailer support Case after collecting Closing Outcome and required Resolution Summary |
+| `Contact_Cold_Chain_Cert_Expiry_Task` | Record-triggered after save | Creates a Renew cold-chain receiving certification Task when a certified Contact has an expiration date within the next 30 days |
 
 ## Account Dynamic Forms, banners, and Quick Actions
 
@@ -334,6 +357,17 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 - Path `FreshPath_Distribution_Program_Path` shows up to five key fields and Guidance for Success on each open stage and Closed Won.
 - Lightning record page `FreshPath_Opportunity_Record_Page` includes the highlights panel, Path, record detail, related lists, and activity timeline.
 - Compact layout `FreshPath_Opportunity_Compact_Layout` and list view `FreshPath_Distribution_Pipeline` support the Opportunity highlights panel and open pipeline review.
+
+## Retailer Contact Management
+
+- Contact custom fields capture Retailer Contact Role, Preferred Contact Method, Primary Store Contact, Cold Chain Receiving Certified, and Certification Expiration Date.
+- Field history tracks Retailer Contact Role, Primary Store Contact, Cold Chain Receiving Certified, and Certification Expiration Date.
+- Validation rule `Require_Email_When_Preferred_Email` requires Email when Preferred Contact Method is Email.
+- Validation rule `Require_Cert_Expiration_When_Certified` requires Certification Expiration Date when Cold Chain Receiving Certified is checked.
+- Validation rule `Receiving_Lead_Requires_Phone` requires Phone or Mobile when Retailer Contact Role is Receiving Lead.
+- Flow `Contact_Cold_Chain_Cert_Expiry_Task` creates Task `Renew cold-chain receiving certification` for the Contact owner when a certified Contact has an expiration date within the next 30 days and newly meets those conditions. The Task uses WhoId for the Contact and WhatId for the Account, and is due 7 days before expiration or today if sooner.
+- Page layout `FreshPath Retailer Contact Layout` includes a Retailer Contact Details section. Compact layout `FreshPath_Contact_Compact` is the Contact default. List views `FreshPath_Primary_Store_Contacts` and `FreshPath_Cold_Chain_Certified_Contacts` support store and cold-chain review. The FreshPath Distribution CRM app includes the Contacts tab.
+- Contact page layout assignment is a manual Setup follow-up because profiles are excluded from this repository. After deploy, assign `FreshPath Retailer Contact Layout` to the System Administrator profile. Live captures `30` and `31` are in the screenshot gallery.
 
 ## Lead Management and New Retailer Intake
 
@@ -366,10 +400,11 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 - Case history tracks Status, Priority, Issue Category, Cold Chain Temp F, Affected Order Request, and Resolution Summary.
 - Product Order Request history tracks Request Status, Requested Quantity, Product Category, and Requested Delivery Date.
 - Lead history tracking from v0.8.0 remains on Status, Retailer Segment, and Estimated Weekly Cases.
-- History related lists are on `FreshPath Retailer Account Layout`, `FreshPath Retailer Support Layout`, and `Product Order Request Layout`.
+- Contact history tracks Retailer Contact Role, Primary Store Contact, Cold Chain Receiving Certified, and Certification Expiration Date.
+- History related lists are on `FreshPath Retailer Account Layout`, `FreshPath Retailer Support Layout`, `Product Order Request Layout`, and `FreshPath Retailer Contact Layout`.
 - Custom object field history uses `RelatedEntityHistoryList`. On those layouts, `RelatedHistoryList` is Activity History.
 - Lightning record page `FreshPath_Product_Order_Request_Record_Page` is the Product Order Request Large View override and includes the related lists component.
-- Page layout assignment for Account and Case is a manual Setup follow-up because profiles are excluded from this repository.
+- Page layout assignment for Account, Case, and Contact is a manual Setup follow-up because profiles are excluded from this repository.
 - A Case History report on standard report type Case History is a manual Setup follow-up in `FreshPath_Service_Reports`.
 
 ## Security and governance
@@ -377,6 +412,7 @@ The full mapping from Admin job requirements to file paths is in [`docs/ADMIN_SK
 - Role hierarchy: VP Field Sales → Regional Sales Manager → Field Sales Rep
 - Permission sets: `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Operations_Admin`, `FreshPath_Field_Rep`, `FreshPath_Executive_Read_Only`
 - Lead object and custom field access on those five permission sets (read/edit except Executive read-only)
+- Contact object and custom field access on those five permission sets (read/edit except Executive read-only)
 - Custom Metadata Type access: each FreshPath permission set grants read access to `Retailer_Tier_SLA__mdt`
 - Permission set group: `FreshPath_Field_Operations_PSG`
 - Approval process: `Large_Order_Request_Approval` for Submitted requests with quantity 50 or more, using an ad-hoc approver
@@ -405,7 +441,7 @@ Dashboards `FreshPath_Field_Snapshot` and `FreshPath_Service_Intake_Dashboard` l
 
 ## UAT verification summary
 
-Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Account Dynamic Forms checks, Day 14 Service Cloud Case checks, Day 15 Lead Management checks, Day 16 Service and Lead Intake Reporting checks, Day 17 Case Escalation Rules and Support Email Templates checks, Day 18 Retailer Case Resolution Screen Flow and Quick Action checks, and Day 19 Field History Tracking, Audit Trail, and Case Resolution Summary visibility checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions. The Dec 25, 2026 read-only live pass recorded PASS for UAT-101, UAT-102, UAT-103, UAT-104 Follow-Up Due visibility, and UAT-105 launch verification. The Active (&lt;30d) banner-hidden check and Flow submit path were not run, and no test records were created, edited, or deleted. Day 14 cases UAT-106 through UAT-111 cover the Case support process and record type, queues and assignment rule, Cold Chain Temp validation, Resolution Summary on Close validation, Cold-Chain Urgent Escalation Flow, and Case record page / list views. The Dec 26, 2026 live pass on Deploy ID `0Afg800000RsF5lCAF` recorded PASS for UAT-106 through UAT-111. Day 15 cases UAT-112 through UAT-119 cover Lead assignment, weekly-cases validation, high-volume intake Task, list views, record page, and Lead FLS. The Dec 27, 2026 live pass on Deploy ID `0Afg800000RxWFdCAN` recorded PASS for UAT-112, UAT-113, UAT-114, UAT-115, UAT-116, UAT-117, and UAT-119. Screenshots `20` and `21` verify the Lead record page and list view. UAT-118 FLS review was not part of this pass. Day 16 cases UAT-120 through UAT-124 cover the four service and intake reports, the four dashboard components, and public folder sharing. The Dec 28, 2026 live pass on Deploy ID `0Afg800000S5u6JCAR` recorded PASS for UAT-120, UAT-121, UAT-122, UAT-123, and UAT-124. Screenshots `22` and `23` verify the FreshPath Service & Intake Dashboard and the Leads by Retailer Segment report. Day 17 cases UAT-125 through UAT-130 cover the active escalation rule, both rule entries, template merge fields, the High Priority Open Retailer Cases list view, and Escalated field visibility. The Dec 29, 2026 live pass on Deploy ID `0Afg800000SFcb8CAD` recorded PASS for UAT-125, UAT-126, UAT-127, UAT-128, and UAT-129. Screenshots `24` and `25` verify the escalation rule and the High Priority Open Retailer Cases list view. UAT-130 timer pass was not run. Day 18 cases UAT-131 through UAT-135 cover the Resolve Retailer Case quick action happy path, Resolution Summary close validation, the manual auto-response Setup follow-up, Case page action visibility, and the fault path. The Dec 30, 2026 live pass on Deploy ID `0Afg800000SQakTCAT` recorded PASS for UAT-131, UAT-132, and UAT-134. Screenshots `26` and `27` verify the Resolve Retailer Case Flow modal and Case `00001031` after close. UAT-133 is Not run - requires verified Org-Wide Email Address. Day 19 cases UAT-136 through UAT-142 cover Resolution Summary visibility, Case History, Product Order Request History, Account History, History related lists, Resolution Summary FLS, and the manual Case History report. The Dec 31, 2026 live pass on Deploy ID `0Afg800000SYprBCAT` confirmed tracked fields in FieldDefinition, a CaseHistory row for Case `00001027` Priority Medium to Low, and Product Order Request History for POR-00000 Requested Quantity 48 to 53. Screenshots `28` and `29` verify Case History and Product Order Request History.
+Run [`docs/UAT_TEST_CASES.md`](docs/UAT_TEST_CASES.md) for the starter release, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Account Dynamic Forms checks, Day 14 Service Cloud Case checks, Day 15 Lead Management checks, Day 16 Service and Lead Intake Reporting checks, Day 17 Case Escalation Rules and Support Email Templates checks, Day 18 Retailer Case Resolution Screen Flow and Quick Action checks, Day 19 Field History Tracking, Audit Trail, and Case Resolution Summary visibility checks, and Day 20 Retailer Contact Management checks, and [`docs/UAT_TEST_PLAN.md`](docs/UAT_TEST_PLAN.md) for v0.3.0. The v0.3.0 plan covers validation, Flows, approval, roll-ups, duplicate management, security, reports, and the Account record page. Day 11 cases cover the sales process, Distribution Program record type, Path key fields and guidance, the Opportunity Lightning record page, and the Closed Won onboarding Task. Day 12 cases cover `Retailer_Tier_SLA__mdt`, the three tier records, permission set access, and positive and negative live escalation Flow checks on Bronze and Gold accounts. Day 13 cases UAT-101 through UAT-105 cover Dynamic Forms sections, the Gold Tier banner on Harbor & Vine Markets and Copper Kettle Grocers, the Visit Follow-Up Alert banner, and both Account Flow Quick Actions. The Dec 25, 2026 read-only live pass recorded PASS for UAT-101, UAT-102, UAT-103, UAT-104 Follow-Up Due visibility, and UAT-105 launch verification. The Active (&lt;30d) banner-hidden check and Flow submit path were not run, and no test records were created, edited, or deleted. Day 14 cases UAT-106 through UAT-111 cover the Case support process and record type, queues and assignment rule, Cold Chain Temp validation, Resolution Summary on Close validation, Cold-Chain Urgent Escalation Flow, and Case record page / list views. The Dec 26, 2026 live pass on Deploy ID `0Afg800000RsF5lCAF` recorded PASS for UAT-106 through UAT-111. Day 15 cases UAT-112 through UAT-119 cover Lead assignment, weekly-cases validation, high-volume intake Task, list views, record page, and Lead FLS. The Dec 27, 2026 live pass on Deploy ID `0Afg800000RxWFdCAN` recorded PASS for UAT-112, UAT-113, UAT-114, UAT-115, UAT-116, UAT-117, and UAT-119. Screenshots `20` and `21` verify the Lead record page and list view. UAT-118 FLS review was not part of this pass. Day 16 cases UAT-120 through UAT-124 cover the four service and intake reports, the four dashboard components, and public folder sharing. The Dec 28, 2026 live pass on Deploy ID `0Afg800000S5u6JCAR` recorded PASS for UAT-120, UAT-121, UAT-122, UAT-123, and UAT-124. Screenshots `22` and `23` verify the FreshPath Service & Intake Dashboard and the Leads by Retailer Segment report. Day 17 cases UAT-125 through UAT-130 cover the active escalation rule, both rule entries, template merge fields, the High Priority Open Retailer Cases list view, and Escalated field visibility. The Dec 29, 2026 live pass on Deploy ID `0Afg800000SFcb8CAD` recorded PASS for UAT-125, UAT-126, UAT-127, UAT-128, and UAT-129. Screenshots `24` and `25` verify the escalation rule and the High Priority Open Retailer Cases list view. UAT-130 timer pass was not run. Day 18 cases UAT-131 through UAT-135 cover the Resolve Retailer Case quick action happy path, Resolution Summary close validation, the manual auto-response Setup follow-up, Case page action visibility, and the fault path. The Dec 30, 2026 live pass on Deploy ID `0Afg800000SQakTCAT` recorded PASS for UAT-131, UAT-132, and UAT-134. Screenshots `26` and `27` verify the Resolve Retailer Case Flow modal and Case `00001031` after close. UAT-133 is Not run - requires verified Org-Wide Email Address. Day 19 cases UAT-136 through UAT-142 cover Resolution Summary visibility, Case History, Product Order Request History, Account History, History related lists, Resolution Summary FLS, and the manual Case History report. The Dec 31, 2026 live pass on Deploy ID `0Afg800000SYprBCAT` confirmed tracked fields in FieldDefinition, a CaseHistory row for Case `00001027` Priority Medium to Low, and Product Order Request History for POR-00000 Requested Quantity 48 to 53. Screenshots `28` and `29` verify Case History and Product Order Request History. Day 20 cases UAT-143 through UAT-155 cover Contact validation, cert-expiry Flow Task creation, list views, compact layout, FLS, sample Contact load, and Contact field history. The Jan 1, 2027 live pass on Deploy ID `0Afg800000Sbk8bCAB` loaded 12/12 fictional Contacts, confirmed all 3 Contact validation rules blocked bad saves and allowed good ones, and confirmed Flow `Contact_Cold_Chain_Cert_Expiry_Task` created 4 High-priority renewal Tasks with the correct due dates, including Lila Brennan due Jan 11 for certification expiration `2027-01-18`. Screenshots `30` and `31` verify the Cold Chain Certified Contacts list view and Lila Brennan’s Contact record.
 
 Existing sample CSV rows still pass the expanded validation rules: follow-up and low-score visits already have notes, and every sample order request has a positive quantity.
 
@@ -440,7 +476,7 @@ sf project deploy start --source-dir force-app --target-org freshpath-dev
 sf org assign permset --name Distribution_CRM_Admin --target-org freshpath-dev
 ```
 
-6. In Setup, confirm all ten Flows are Active. If a Flow is inactive after deploy, activate it. After a verified Organization-Wide Email Address exists, create Case auto-response rule FreshPath Retailer Case Acknowledgment in Setup as a manual follow-up. Assign FreshPath Retailer Account Layout and FreshPath Retailer Support Layout in Page Layout Assignment so History related lists appear.
+6. In Setup, confirm all eleven Flows are Active. If a Flow is inactive after deploy, activate it. After a verified Organization-Wide Email Address exists, create Case auto-response rule FreshPath Retailer Case Acknowledgment in Setup as a manual follow-up. Assign FreshPath Retailer Account Layout, FreshPath Retailer Support Layout, and FreshPath Retailer Contact Layout in Page Layout Assignment so History related lists appear. For Contact, assign `FreshPath Retailer Contact Layout` to the System Administrator profile. Profiles stay out of this repository.
 7. Open the App Launcher and switch to **FreshPath Distribution CRM**.
 8. Import sample data with Data Loader in this order:
    - `data/sample_retail_accounts.csv` → Account
@@ -451,6 +487,7 @@ sf org assign permset --name Distribution_CRM_Admin --target-org freshpath-dev
    - `data/sample_opportunities.csv` → Opportunity
    - `data/sample_cases.csv` → Case
    - `data/sample_leads.csv` → Lead
+   - `data/sample_contacts.csv` → Contact
 
 After each later change in the org, retrieve the metadata and commit it:
 
@@ -463,14 +500,14 @@ sf project retrieve start --source-dir force-app --target-org freshpath-dev
 - [Architecture](docs/ARCHITECTURE.md) — data model, security, and automation
 - [Security model](docs/SECURITY_MODEL.md) — profiles, permission sets, roles, OWD, and FLS
 - [Admin skills matrix](docs/ADMIN_SKILLS_MATRIX.md) — job requirements mapped to metadata files
-- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Dynamic Forms checks, Day 14 Service Cloud Case checks, Day 15 Lead Management checks, Day 16 Service and Lead Intake Reporting checks, Day 17 Case Escalation Rules and Support Email Templates checks, Day 18 Retailer Case Resolution Screen Flow and Quick Action checks, and Day 19 Field History Tracking, Audit Trail, and Case Resolution Summary visibility checks
+- [UAT test cases](docs/UAT_TEST_CASES.md) — starter validation, Flow, permission, Data Loader, Day 11 Path checks, Day 12 Custom Metadata Type checks, Day 13 Dynamic Forms checks, Day 14 Service Cloud Case checks, Day 15 Lead Management checks, Day 16 Service and Lead Intake Reporting checks, Day 17 Case Escalation Rules and Support Email Templates checks, Day 18 Retailer Case Resolution Screen Flow and Quick Action checks, Day 19 Field History Tracking, Audit Trail, and Case Resolution Summary visibility checks, and Day 20 Retailer Contact Management checks
 - [UAT test plan](docs/UAT_TEST_PLAN.md) — v0.3.0 end-to-end checks
-- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process, Day 12 tier SLA automation, Day 13 Account Dynamic Forms, Day 14 Service Cloud Case management, Day 15 Lead Management, Day 16 Service and Lead Intake Reporting, Day 17 Case Escalation Rules and Support Email Templates, Day 18 Retailer Case Resolution Screen Flow and Quick Action, and Day 19 Field History Tracking, Audit Trail, and Case Resolution Summary visibility
+- [Build plan](docs/DAILY_BUILD_PLAN.md) — completed milestones, including Day 11 Path and sales process, Day 12 tier SLA automation, Day 13 Account Dynamic Forms, Day 14 Service Cloud Case management, Day 15 Lead Management, Day 16 Service and Lead Intake Reporting, Day 17 Case Escalation Rules and Support Email Templates, Day 18 Retailer Case Resolution Screen Flow and Quick Action, Day 19 Field History Tracking, Audit Trail, and Case Resolution Summary visibility, and Day 20 Retailer Contact Management
 - [Changelog](CHANGELOG.md)
 
 ## Screenshots
 
-The full live-org gallery (`01` through `29`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
+The full live-org gallery (`01` through `31`) is in [Live Salesforce Dev Org Screenshots](#live-salesforce-dev-org-screenshots) and in [`docs/screenshots/`](docs/screenshots/).
 
 ## License and data note
 

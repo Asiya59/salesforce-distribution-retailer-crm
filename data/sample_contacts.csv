@@ -1,0 +1,13 @@
+FirstName,LastName,Account.External_Id__c,Title,Email,Phone,MobilePhone,Retailer_Contact_Role__c,Preferred_Contact_Method__c,Primary_Store_Contact__c,Cold_Chain_Receiving_Certified__c,Certification_Expiration_Date__c,Description
+Lila,Brennan,FPF-1001,Store Manager,lila.brennan@harborvine.example.com,404-555-0301,404-555-1301,Store Manager,Email,true,true,2027-01-18,Fictional Harbor & Vine Markets store manager and primary FreshPath Foods contact.
+Owen,Hart,FPF-1001,Receiving Lead,,404-555-0302,404-555-1302,Receiving Lead,Phone,false,true,2027-01-25,Fictional Harbor & Vine Markets receiving lead certified for cold-chain deliveries.
+Mira,Solano,FPF-1002,Category Buyer,mira.solano@lakesidegrocers.example.com,312-555-0303,,Category Buyer,Email,true,false,,Fictional Lakeside Grocers Cooperative category buyer and primary store contact.
+Theo,Lang,FPF-1003,Receiving Lead,theo.lang@pinecrestfoods.example.com,617-555-0304,617-555-1304,Receiving Lead,Mobile,true,true,2027-06-15,Fictional Pinecrest Family Foods receiving lead with a later certification expiration.
+June,Paredes,FPF-1005,Store Manager,june.paredes@blueheronfresh.example.com,206-555-0305,206-555-1305,Store Manager,Email,true,true,2027-01-20,Fictional Blue Heron Fresh Mart store manager certified for cold-chain receiving.
+Rafael,Kim,FPF-1005,Accounts Payable,rafael.kim@blueheronfresh.example.com,206-555-0306,,Accounts Payable,Email,false,false,,Fictional Blue Heron Fresh Mart accounts payable contact.
+Nora,Ellison,FPF-1006,Owner,nora.ellison@copperkettle.example.com,215-555-0307,215-555-1307,Owner/Executive,Phone,true,false,,Fictional Copper Kettle Grocers owner and primary store contact.
+Caleb,Dunn,FPF-1007,Receiving Lead,,612-555-0308,612-555-1308,Receiving Lead,Mobile,false,true,2027-03-01,Fictional Maple Street Market receiving lead reachable by mobile.
+Ivy,Sato,FPF-1010,Category Buyer,ivy.sato@cedarhollow.example.com,503-555-0309,,Category Buyer,Email,true,false,,Fictional Cedar Hollow Market category buyer and primary store contact.
+Marcus,Poe,FPF-1011,Receiving Lead,marcus.poe@willowcreek.example.com,615-555-0310,615-555-1310,Receiving Lead,Phone,false,true,2027-08-12,Fictional Willow Creek Grocery receiving lead with a later certification expiration.
+Elena,Brooks,FPF-1013,Store Manager,elena.brooks@sunfieldretail.example.com,602-555-0311,602-555-1311,Store Manager,Email,true,true,2027-01-28,Fictional Sunfield Retail Grocers store manager certified for cold-chain receiving.
+Jonah,Vale,FPF-1014,Accounts Payable,jonah.vale@eastgatecorner.example.com,804-555-0312,,Accounts Payable,Email,true,false,,Fictional Eastgate Corner Market accounts payable contact and primary store contact.

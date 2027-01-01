@@ -1,6 +1,6 @@
 # Screenshots
 
-Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are from v0.8.0 (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). Captures `22` and `23` are from v0.9.0 (Deploy ID `0Afg800000S5u6JCAR`, **172/172** components, Dec 28, 2026). Captures `24` and `25` are from v0.10.0 (Deploy ID `0Afg800000SFcb8CAD`, **178/178** components, Dec 29, 2026). Captures `26` and `27` are from v0.11.0 (Deploy ID `0Afg800000SQakTCAT`, **180/180** components, Dec 30, 2026). All records shown are fictional FreshPath Foods sample data.
+Live Salesforce Developer Edition screenshots from the verified FreshPath Foods deploys (`freshpath-dev`). Captures `01` through `10` are from v0.3.0 (Deploy ID `0Afg800000RPCBJCA5`). Captures `11` and `12` are from v0.4.0 (Deploy ID `0Afg800000RW1xWCAT`). Captures `13`, `13b`, and `14` are from v0.5.0 (Deploy ID `0Afg800000RiW6HCAV`, **128/128** components). Captures `15`, `15b`, `16`, and `17` are from v0.6.0 (Deploy ID `0Afg800000RnimjCAB`, **130/130** components, Dec 25, 2026). Captures `18` and `19` are from v0.7.0 (Deploy ID `0Afg800000RsF5lCAF`, **149/149** components, Dec 26, 2026). Captures `20` and `21` are from v0.8.0 (Deploy ID `0Afg800000RxWFdCAN`, **166/166** components, Dec 27, 2026). Captures `22` and `23` are from v0.9.0 (Deploy ID `0Afg800000S5u6JCAR`, **172/172** components, Dec 28, 2026). Captures `24` and `25` are from v0.10.0 (Deploy ID `0Afg800000SFcb8CAD`, **178/178** components, Dec 29, 2026). Captures `26` and `27` are from v0.11.0 (Deploy ID `0Afg800000SQakTCAT`, **180/180** components, Dec 30, 2026). Captures `28` and `29` are from v0.12.0 (Deploy ID `0Afg800000SYprBCAT`, **184/184** components, Dec 31, 2026). Captures `30` and `31` are from v0.13.0 (Deploy ID `0Afg800000Sbk8bCAB`, **198/198** components, Jan 1, 2027). All records shown are fictional FreshPath Foods sample data.
 
 | File | What it proves for a Salesforce Administrator |
 | --- | --- |
@@ -33,6 +33,10 @@ Live Salesforce Developer Edition screenshots from the verified FreshPath Foods 
 | `25-cases-high-priority-open-list.png` | `High Priority Open Retailer Cases` list view with Case `00001026` Harbor & Vine Markets New / High / Cold Chain Issue |
 | `26-resolve-retailer-case-flow.png` | Resolve Retailer Case Flow modal on Case `00001031` with Closing Outcome `Resolved - Replacement Shipped` and Resolution Summary filled |
 | `27-case-closed-via-flow.png` | Case `00001031` Maple Row Market Damaged Yogurt Case Pack Closed on FreshPath Case Record Page with Resolve Retailer Case highlights action |
+| `28-case-field-history.png` | Case `00001027` Case History showing Priority Medium to Low |
+| `29-por-field-history.png` | POR-00000 Product Order Request History showing Requested Quantity 48 to 53 |
+| `30-contact-cold-chain-list-view.png` | `FreshPath Cold Chain Certified Contacts` list view with 7 fictional certified Contacts |
+| `31-contact-record-cert-task.png` | Lila Brennan Contact record with Retailer Contact Details and renewal Task due Jan 11 |
 
 ## 01 — Retail Store Visits list
 
@@ -223,5 +227,17 @@ Proves v0.12.0 Case field history from Deploy ID `0Afg800000SYkujCAD` (183/183 c
 ![POR-00000 Product Order Request History showing Requested Quantity 48 to 53](29-por-field-history.png)
 
 Proves v0.12.0 Product Order Request field history from Deploy ID `0Afg800000SYprBCAT` (184/184 components). POR-00000 Product Order Request History shows Requested Quantity changed from 48 to 53 on `12/31/2026`.
+
+## 30 — FreshPath Cold Chain Certified Contacts list view
+
+![FreshPath Cold Chain Certified Contacts list view with 7 fictional Contacts](30-contact-cold-chain-list-view.png)
+
+Proves v0.13.0 Contact list views from Deploy ID `0Afg800000Sbk8bCAB` (198/198 components). `FreshPath Cold Chain Certified Contacts` shows 7 fictional certified Contacts with Account Name, Retailer Contact Role, Phone, Email, Cold Chain Receiving Certified, and Certification Expiration Date.
+
+## 31 — Contact record and cert-expiry Task
+
+![Lila Brennan Contact record with Retailer Contact Details and Renew cold-chain receiving certification Task due Jan 11](31-contact-record-cert-task.png)
+
+Proves v0.13.0 Contact layout, compact layout, and Flow `Contact_Cold_Chain_Cert_Expiry_Task`. Lila Brennan at Harbor & Vine Markets shows Retailer Contact Details, Certification Expiration Date `1/18/2027`, and activity Task `Renew cold-chain receiving certification` due Jan 11.
 
 Use fictional sample data only. Do not upload screenshots that contain real customer, employer, or personal information.

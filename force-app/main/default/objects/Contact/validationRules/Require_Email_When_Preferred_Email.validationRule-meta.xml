@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Email_When_Preferred_Email</fullName>
+    <active>true</active>
+    <description>Requires Email when Preferred Contact Method is Email for a FreshPath Foods retailer Contact.</description>
+    <errorConditionFormula>ISPICKVAL(Preferred_Contact_Method__c, &quot;Email&quot;) &amp;&amp; ISBLANK(Email)</errorConditionFormula>
+    <errorDisplayField>Email</errorDisplayField>
+    <errorMessage>Email is required when Preferred Contact Method is Email.</errorMessage>
+</ValidationRule>
