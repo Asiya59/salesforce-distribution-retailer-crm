@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Retailer_Contact_Role__c</fullName>
+    <description>Role of a fictional FreshPath Foods retailer Contact at the store or buying office.</description>
+    <label>Retailer Contact Role</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Store Manager</fullName>
+                <default>false</default>
+                <label>Store Manager</label>
+            </value>
+            <value>
+                <fullName>Category Buyer</fullName>
+                <default>false</default>
+                <label>Category Buyer</label>
+            </value>
+            <value>
+                <fullName>Receiving Lead</fullName>
+                <default>false</default>
+                <label>Receiving Lead</label>
+            </value>
+            <value>
+                <fullName>Accounts Payable</fullName>
+                <default>false</default>
+                <label>Accounts Payable</label>
+            </value>
+            <value>
+                <fullName>Owner/Executive</fullName>
+                <default>false</default>
+                <label>Owner/Executive</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

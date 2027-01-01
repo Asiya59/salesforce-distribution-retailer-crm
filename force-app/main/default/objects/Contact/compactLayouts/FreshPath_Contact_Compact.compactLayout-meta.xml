@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FreshPath_Contact_Compact</fullName>
+    <fields>Name</fields>
+    <fields>AccountId</fields>
+    <fields>Retailer_Contact_Role__c</fields>
+    <fields>Phone</fields>
+    <fields>Email</fields>
+    <fields>Primary_Store_Contact__c</fields>
+    <label>FreshPath Contact Compact</label>
+</CompactLayout>

@@ -16,11 +16,11 @@ Least privilege stays easier to review when profile clones are avoided. A recrui
 
 | Permission set | Intended user | Access pattern |
 | --- | --- | --- |
-| `Distribution_CRM_Admin` | Salesforce Admin | Create, read, edit, delete, view all, and modify all on CRM objects, including Lead. Can edit credit limit and distributor tier. |
-| `FreshPath_Operations_Admin` | Operations admin | Same administration pattern as Distribution CRM Admin, including Product Line, Store Product Assortment, and Lead. |
+| `Distribution_CRM_Admin` | Salesforce Admin | Create, read, edit, delete, view all, and modify all on CRM objects, including Lead and Contact. Can edit credit limit and distributor tier. |
+| `FreshPath_Operations_Admin` | Operations admin | Same administration pattern as Distribution CRM Admin, including Product Line, Store Product Assortment, Lead, and Contact. |
 | `Field_Sales_Rep_Access` | Field sales | Create, read, and edit. Cannot delete. Credit Limit, Distributor Tier, and External Id stay read-only. |
-| `FreshPath_Field_Rep` | Field sales | Same least-privilege pattern as Field Sales Rep Access, including the v0.3.0 objects and Lead. Included in the permission set group. |
-| `FreshPath_Executive_Read_Only` | Executives and reviewers | Read-only across FreshPath objects, fields, and tabs, including Lead. View All on CRM objects so leadership can review pipeline, Leads, and visits. |
+| `FreshPath_Field_Rep` | Field sales | Same least-privilege pattern as Field Sales Rep Access, including the v0.3.0 objects, Lead, and Contact. Included in the permission set group. |
+| `FreshPath_Executive_Read_Only` | Executives and reviewers | Read-only across FreshPath objects, fields, and tabs, including Lead and Contact. View All on CRM objects so leadership can review pipeline, Leads, Contacts, and visits. |
 
 Required fields and master-detail relationship fields are omitted from field permissions because Salesforce does not allow field-level security on those fields. Roll-up summary and formula fields are readable and not editable.
 
@@ -29,6 +29,8 @@ Each FreshPath permission set grants `recordTypeVisibilities` for `Opportunity.D
 Case object permissions follow the same pattern as the other CRM objects: admins and operations admins receive create, read, edit, delete, view all, and modify all; field reps receive create, read, and edit; executives receive read-only access with View All. The four Case custom fields, including `Resolution_Summary__c`, are editable for admins, operations, and field reps, and read-only for executives.
 
 Lead object permissions follow that same pattern. The five Lead custom fields `Retailer_Segment__c`, `Estimated_Weekly_Cases__c`, `Store_Count__c`, `Cold_Chain_Required__c`, and `Preferred_Distributor_Tier__c` are editable for admins, operations, and field reps, and read-only for executives. Required Lead fields such as Last Name, Company, and Status are omitted from field permissions because Salesforce does not allow field-level security on those fields.
+
+Contact object permissions follow that same pattern. The five Contact custom fields `Retailer_Contact_Role__c`, `Preferred_Contact_Method__c`, `Primary_Store_Contact__c`, `Cold_Chain_Receiving_Certified__c`, and `Certification_Expiration_Date__c` are editable for admins, operations, and field reps, and read-only for executives. Required Contact fields such as Last Name are omitted from field permissions because Salesforce does not allow field-level security on those fields.
 
 Each FreshPath permission set also grants `customMetadataTypeAccesses` for `Retailer_Tier_SLA__mdt`. That access lets assigned users read the Gold, Silver, and Bronze SLA records used by `Order_Request_Tier_SLA_Escalation`.
 
@@ -57,6 +59,7 @@ Users higher in the hierarchy inherit access to records owned by users below the
 | Account | Org default (typically Public Read/Write in Developer Edition) | Org default | Standard Sales Cloud account |
 | Opportunity | Controlled by parent Account or org default | Org default | Follows Account ownership |
 | Lead | Org default | Org default | Standard Sales Cloud Lead; assignment rules route new retailer Leads to `New_Retailer_Leads_Queue` |
+| Contact | Controlled by Parent or org default | Org default | Standard Sales Cloud Contact related to the retailer Account |
 | Case | Org default | Org default | Standard Service Cloud Case; assignment rules route retailer Cases to queues, and the escalation rule reassigns overdue High Priority Cases to those queues |
 | `Retail_Store_Visit__c` | Controlled by Parent | Controlled by Parent | Master-detail to Account |
 | `Product_Order_Request__c` | Public Read/Write | Private | Lookup to Account so requests can be tracked independently |
@@ -89,7 +92,8 @@ Sharing rule metadata lives in `sharingRules/Account.sharingRules-meta.xml`. No 
 - Dashboard `FreshPath_Service_Intake_Dashboard` uses the same `LoggedInUser` pattern for Case and Lead intake reports in public folder `FreshPath_Service_Reports`.
 - Escalation rule `FreshPath Retailer Case Escalation` reassigns Cases to queues and uses Classic template `FreshPath_Case_Escalation_Notice`. The rule does not store a notify-to username or notify email.
 - Case auto-response rule `FreshPath Retailer Case Acknowledgment` is a manual Setup follow-up. It uses Classic template `FreshPath_Case_Received_Acknowledgment`. The rule does not store a username or a personal email. Create it only after a verified Organization-Wide Email Address exists.
-- Field history tracking records who changed tracked Account, Case, Lead, and Product Order Request fields. History rows are visible on the History related lists after the FreshPath page layouts are assigned.
+- Field history tracking records who changed tracked Account, Case, Contact, Lead, and Product Order Request fields. History rows are visible on the History related lists after the FreshPath page layouts are assigned.
+- Contact page layout assignment for `FreshPath Retailer Contact Layout` is a manual Setup follow-up because profiles are excluded from this repository.
 
 ## Assignment after deploy
 

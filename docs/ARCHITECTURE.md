@@ -1,6 +1,6 @@
 # Architecture
 
-FreshPath Foods is a fictional regional food distributor. This Salesforce org model supports the sales team that intakes new retailer Leads, manages grocery and retail accounts, logs store visits, tracks product order requests, and handles retailer support cases.
+FreshPath Foods is a fictional regional food distributor. This Salesforce org model supports the sales team that intakes new retailer Leads, manages retailer Contacts, manages grocery and retail accounts, logs store visits, tracks product order requests, and handles retailer support cases.
 
 No real customer, employer, or confidential data is used in this project.
 
@@ -12,6 +12,8 @@ Standard Sales Cloud objects hold the core commercial relationship. Custom objec
 erDiagram
     LEAD ||--o{ TASK : "high-volume intake"
     LEAD }o--o| ACCOUNT : "converts to"
+    ACCOUNT ||--o{ CONTACT : "has"
+    CONTACT ||--o{ TASK : "cert renewal"
     ACCOUNT ||--o{ OPPORTUNITY : "has"
     ACCOUNT ||--o{ RETAIL_STORE_VISIT : "master-detail"
     ACCOUNT ||--o{ PRODUCT_ORDER_REQUEST : "lookup"
@@ -31,6 +33,15 @@ erDiagram
         number Store_Count__c
         boolean Cold_Chain_Required__c
         picklist Preferred_Distributor_Tier__c
+    }
+
+    CONTACT {
+        string LastName
+        picklist Retailer_Contact_Role__c
+        picklist Preferred_Contact_Method__c
+        boolean Primary_Store_Contact__c
+        boolean Cold_Chain_Receiving_Certified__c
+        date Certification_Expiration_Date__c
     }
 
     ACCOUNT {
@@ -115,6 +126,14 @@ Validation rule `Require_Weekly_Cases_When_Qualified` requires Estimated Weekly 
 
 Lead conversion field mapping is a manual Setup step. Restricted picklist `Account.Distributor_Tier__c` cannot receive `Preferred_Distributor_Tier__c` until that Account field is unrestricted. `Store_Count__c` can map to `Account.Active_Retail_Locations__c` after both Number fields share precision and scale.
 
+### Contact
+
+Contact stores fictional FreshPath Foods retailer people related to Account. Custom fields capture Retailer Contact Role, Preferred Contact Method, Primary Store Contact, Cold Chain Receiving Certified, and Certification Expiration Date. Field history tracks Role, Primary Store Contact, and the certification fields.
+
+Validation rule `Require_Email_When_Preferred_Email` requires Email when Preferred Contact Method is Email. Validation rule `Require_Cert_Expiration_When_Certified` requires Certification Expiration Date when Cold Chain Receiving Certified is checked. Validation rule `Receiving_Lead_Requires_Phone` requires Phone or Mobile when Retailer Contact Role is Receiving Lead.
+
+Page layout `FreshPath Retailer Contact Layout` includes a Retailer Contact Details section. Compact layout `FreshPath_Contact_Compact` is the Contact default. List views `FreshPath_Primary_Store_Contacts` and `FreshPath_Cold_Chain_Certified_Contacts` support store and cold-chain review. Contact page layout assignment is a manual Setup follow-up because profiles are excluded from this repository.
+
 ### Account
 
 Account is the distributor or retail customer. Custom fields capture:
@@ -177,11 +196,11 @@ This project uses permission sets for access instead of cloning profiles.
 
 | Permission set | Intended user | Access pattern |
 | --- | --- | --- |
-| Distribution CRM Admin | Salesforce Admin | Create, read, edit, delete, view all, and modify all on the CRM objects, including Lead and Case. Can edit credit limit and distributor tier. |
-| FreshPath Operations Admin | Operations admin | Same administration pattern, including Product Line, Store Product Assortment, Lead, and Case. |
-| Field Sales Rep Access | Field sales | Create, read, and edit accounts, Leads, opportunities, visits, order requests, and Cases. Cannot delete records. Can view credit limit and distributor tier, but cannot edit those fields. |
-| FreshPath Field Rep | Field sales | Least-privilege field access, including product lines, assortments, Leads, and Cases. Included in `FreshPath_Field_Operations_PSG`. |
-| FreshPath Executive Read Only | Executives | Read-only access across FreshPath objects, fields, and tabs, including Lead and Case. |
+| Distribution CRM Admin | Salesforce Admin | Create, read, edit, delete, view all, and modify all on the CRM objects, including Lead, Contact, and Case. Can edit credit limit and distributor tier. |
+| FreshPath Operations Admin | Operations admin | Same administration pattern, including Product Line, Store Product Assortment, Lead, Contact, and Case. |
+| Field Sales Rep Access | Field sales | Create, read, and edit accounts, Contacts, Leads, opportunities, visits, order requests, and Cases. Cannot delete records. Can view credit limit and distributor tier, but cannot edit those fields. |
+| FreshPath Field Rep | Field sales | Least-privilege field access, including product lines, assortments, Leads, Contacts, and Cases. Included in `FreshPath_Field_Operations_PSG`. |
+| FreshPath Executive Read Only | Executives | Read-only access across FreshPath objects, fields, and tabs, including Lead, Contact, and Case. |
 
 Role hierarchy, sharing rules, OWD, and FLS details are in [Security model](SECURITY_MODEL.md).
 
@@ -220,9 +239,11 @@ Case auto-response rule `FreshPath Retailer Case Acknowledgment` is a manual Set
 
 `Lead_High_Volume_Intake_Task` is a record-triggered after-save Flow on Lead. It runs on create when Estimated Weekly Cases is 200 or more. The Flow creates a high-priority Task with subject `High-Volume Retailer Lead — call within 1 business day`, related to the Lead through WhoId, due one day after today. The Task owner is left as the running user so queue-owned Leads do not fail Task create.
 
+`Contact_Cold_Chain_Cert_Expiry_Task` is a record-triggered after-save Flow on Contact. It runs on create and update when Cold Chain Receiving Certified is true and Certification Expiration Date is within the next 30 days, and only when the Contact newly meets those conditions. The Flow creates a high-priority Task with subject `Renew cold-chain receiving certification` for the Contact owner, related to the Contact through WhoId and to the Account through WhatId. The due date is 7 days before expiration, or today if that date is sooner. The Task create fault path captures `$Flow.FaultMessage`.
+
 Approval process `Large_Order_Request_Approval` routes Submitted requests with quantity 50 or more. The submitter picks the approver, so no username is stored in metadata.
 
-The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Leads, Opportunities, Cases, Retail Store Visits, Product Order Requests, Product Lines, Store Product Assortments, Tasks, Reports, and Dashboards. Permission sets grant visibility to that app.
+The Lightning app `FreshPath Distribution CRM` groups Home, Accounts, Contacts, Leads, Opportunities, Cases, Retail Store Visits, Product Order Requests, Product Lines, Store Product Assortments, Tasks, Reports, and Dashboards. Permission sets grant visibility to that app.
 
 ## Reports and dashboards
 
@@ -237,7 +258,7 @@ Dashboard `FreshPath_Field_Snapshot` and dashboard `FreshPath_Service_Intake_Das
 
 ## Field history tracking
 
-Account history tracking covers `Distributor_Tier__c`, `Distribution_Region__c`, `Credit_Limit__c`, and `Active_Retail_Locations__c`. Case history tracking covers Status, Priority, `Issue_Category__c`, `Cold_Chain_Temp_F__c`, `Affected_Order_Request__c`, and `Resolution_Summary__c`. Product Order Request history tracking covers `Request_Status__c`, `Requested_Quantity__c`, `Product_Category__c`, and `Requested_Delivery_Date__c`. Lead history tracking from v0.8.0 remains on Status, `Retailer_Segment__c`, and `Estimated_Weekly_Cases__c`. History related lists sit on the FreshPath Account, Case, and Product Order Request layouts. `FreshPath_Product_Order_Request_Record_Page` includes the related lists component and a Product Order Request History related list. A Case History report on standard report type `CaseAuditHistory` is a manual Setup follow-up.
+Account history tracking covers `Distributor_Tier__c`, `Distribution_Region__c`, `Credit_Limit__c`, and `Active_Retail_Locations__c`. Case history tracking covers Status, Priority, `Issue_Category__c`, `Cold_Chain_Temp_F__c`, `Affected_Order_Request__c`, and `Resolution_Summary__c`. Product Order Request history tracking covers `Request_Status__c`, `Requested_Quantity__c`, `Product_Category__c`, and `Requested_Delivery_Date__c`. Lead history tracking from v0.8.0 remains on Status, `Retailer_Segment__c`, and `Estimated_Weekly_Cases__c`. Contact history tracking covers `Retailer_Contact_Role__c`, `Primary_Store_Contact__c`, `Cold_Chain_Receiving_Certified__c`, and `Certification_Expiration_Date__c`. History related lists sit on the FreshPath Account, Case, Contact, and Product Order Request layouts. `FreshPath_Product_Order_Request_Record_Page` includes the related lists component and a Product Order Request History related list. A Case History report on standard report type `CaseAuditHistory` is a manual Setup follow-up.
 
 ## Deployment notes
 

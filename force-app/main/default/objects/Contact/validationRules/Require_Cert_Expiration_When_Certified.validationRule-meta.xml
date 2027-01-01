@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Cert_Expiration_When_Certified</fullName>
+    <active>true</active>
+    <description>Requires Certification Expiration Date when Cold Chain Receiving Certified is checked.</description>
+    <errorConditionFormula>Cold_Chain_Receiving_Certified__c &amp;&amp; ISBLANK(Certification_Expiration_Date__c)</errorConditionFormula>
+    <errorDisplayField>Certification_Expiration_Date__c</errorDisplayField>
+    <errorMessage>Certification Expiration Date is required when Cold Chain Receiving Certified is checked.</errorMessage>
+</ValidationRule>
