@@ -22,6 +22,7 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 
 - Granted Contact object permissions and the five Contact custom field permissions on `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only` (read/edit for admin, operations, and field-rep sets; read-only for Executive)
 - Documented Contact page layout assignment as a manual Setup follow-up because profiles are excluded from this repository
+- Changed Contact list view checkbox filters on `FreshPath_Primary_Store_Contacts` and `FreshPath_Cold_Chain_Certified_Contacts` from `True` to `1` after live deploy `0Afg800000Sbk3lCAB` failed with `Use "0" or "1"`
 - Updated README, skills matrix, architecture notes, security model, sample data notes, UAT plan, and the build plan for the v0.13.0 Retailer Contact Management release
 
 ## [0.12.0] - 2026-12-31

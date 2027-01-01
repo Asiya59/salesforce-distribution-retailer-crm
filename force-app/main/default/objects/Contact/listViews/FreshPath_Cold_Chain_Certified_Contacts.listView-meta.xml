@@ -12,7 +12,7 @@
     <filters>
         <field>Cold_Chain_Receiving_Certified__c</field>
         <operation>equals</operation>
-        <value>True</value>
+        <value>1</value>
     </filters>
     <label>FreshPath Cold Chain Certified Contacts</label>
 </ListView>
