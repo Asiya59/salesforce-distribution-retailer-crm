@@ -234,7 +234,7 @@ Lightning related lists, including History, follow the assigned page layout. Cas
 
 ## Day 20 — Retailer Contact Management
 
-Status: **Metadata prepared in v0.13.0**. Live deploy is pending.
+Status: **Live deploy succeeded in v0.13.0**. Deploy ID `0Afg800000Sbk8bCAB` (**198/198 components**, 0 errors, Jan 1, 2027). First deploy `0Afg800000Sbk3lCAB` failed on Contact list view checkbox filters.
 
 - Contact custom fields `Retailer_Contact_Role__c`, `Preferred_Contact_Method__c`, `Primary_Store_Contact__c`, `Cold_Chain_Receiving_Certified__c`, and `Certification_Expiration_Date__c`.
 - Field history tracking on Contact Role, Primary Store Contact, Cold Chain Receiving Certified, and Certification Expiration Date.
@@ -251,7 +251,7 @@ Status: **Metadata prepared in v0.13.0**. Live deploy is pending.
 
 Profiles are org-specific and excluded by `.forceignore`. After deploy:
 
-1. Open Setup > Object Manager > Contact > Page Layouts > Page Layout Assignment and assign `FreshPath Retailer Contact Layout`.
+1. Open Setup > Object Manager > Contact > Page Layouts > Page Layout Assignment and assign `FreshPath Retailer Contact Layout` to the System Administrator profile. The live Day 20 org had System Administrator on the standard Contact Layout until that assignment.
 2. Confirm compact layout `FreshPath_Contact_Compact` is the Contact default. The metadata sets `compactLayoutAssignment` on Contact.
 3. Open FreshPath Distribution CRM and confirm the Contacts tab is visible.
 
@@ -263,7 +263,7 @@ Create a Case History report in public folder `FreshPath Service Reports` after 
 
 ## Next verification
 
-- Day 20 v0.13.0 Retailer Contact Management metadata is in this repository. Live deploy and UAT-143 through UAT-155 are pending.
+- Day 20 live deploy ID `0Afg800000Sbk8bCAB` is recorded (**198/198 components**, 0 errors). 12/12 fictional Contacts loaded. All 3 Contact validation rules blocked bad saves and allowed good ones. Flow `Contact_Cold_Chain_Cert_Expiry_Task` created 4 High-priority renewal Tasks. Screenshots `30` and `31` are in `docs/screenshots/`.
 - Day 19 final live deploy ID `0Afg800000SYprBCAT` is recorded (**184/184 components**, 0 errors). FieldDefinition shows the tracked fields. Case `00001027` Priority Medium to Low created a CaseHistory row. POR-00000 Requested Quantity 48 to 53 is visible in Product Order Request History. Screenshots `28` and `29` are in `docs/screenshots/`. Custom object field history uses `RelatedEntityHistoryList`.
 - Day 18 live deploy ID `0Afg800000SQakTCAT` is recorded. UAT-131, UAT-132, and UAT-134 PASS. Screenshots `26` and `27` are in `docs/screenshots/`. UAT-133 is Not run - requires verified Org-Wide Email Address. UAT-135 fault path was not part of this pass. Day 19 addresses the Resolution Summary visibility follow-up.
 

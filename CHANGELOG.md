@@ -21,8 +21,11 @@ All notable changes to this Salesforce Admin portfolio are recorded here.
 ### Changed
 
 - Granted Contact object permissions and the five Contact custom field permissions on `Distribution_CRM_Admin`, `Field_Sales_Rep_Access`, `FreshPath_Field_Rep`, `FreshPath_Operations_Admin`, and `FreshPath_Executive_Read_Only` (read/edit for admin, operations, and field-rep sets; read-only for Executive)
-- Documented Contact page layout assignment as a manual Setup follow-up because profiles are excluded from this repository
+- Documented Contact page layout assignment as a manual Setup follow-up because profiles are excluded from this repository. After deploy, assign `FreshPath Retailer Contact Layout` to the System Administrator profile in Setup. The live org had System Administrator on the standard Contact Layout until that assignment
 - Changed Contact list view checkbox filters on `FreshPath_Primary_Store_Contacts` and `FreshPath_Cold_Chain_Certified_Contacts` from `True` to `1` after live deploy `0Afg800000Sbk3lCAB` failed with `Use "0" or "1"`
+- Documented the verified v0.13.0 live deploy to `freshpath-dev` (**198/198 components**, 0 errors, Deploy ID `0Afg800000Sbk8bCAB`, Jan 1, 2027)
+- Recorded Day 20 live UAT: 12/12 fictional Contacts loaded. All 3 Contact validation rules blocked bad saves and allowed good ones. Flow `Contact_Cold_Chain_Cert_Expiry_Task` created 4 High-priority `Renew cold-chain receiving certification` Tasks with the correct due dates. Lila Brennan’s Task is due Jan 11 for certification expiration `2027-01-18`
+- Added live Developer Edition screenshots `30` and `31` for the FreshPath Cold Chain Certified Contacts list view and Lila Brennan’s Contact record with the renewal Task
 - Updated README, skills matrix, architecture notes, security model, sample data notes, UAT plan, and the build plan for the v0.13.0 Retailer Contact Management release
 
 ## [0.12.0] - 2026-12-31
